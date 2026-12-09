@@ -1580,7 +1580,8 @@ $('#spLink').onclick=async()=>{const b=$('#spLink'),m=$('#spLinkMsg');if(b.disab
     const id=await driveUpload(tok,await packSeries(sr),`ShouGaYi-${sr.id}.zip`,sr.shareId);
     if(id!==sr.shareId){sr.shareId=id;await store.put('series',sr)}
     const url=location.origin+location.pathname+'#share='+id;m.hidden=true;
-    if(navigator.share){try{await navigator.share({title:sr.name,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);m.hidden=false;m.textContent=t('已複製連結');setTimeout(()=>{m.hidden=true},2000)}catch(_){}}
+    const mob=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    if(mob&&navigator.share){try{await navigator.share({title:sr.name,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);m.hidden=false;m.textContent=t('已複製連結');setTimeout(()=>{m.hidden=true},2000)}catch(_){}}
   }catch(e){console.warn(e);m.classList.add('err');m.textContent=e.st===403||e.st===401?t('需要重新授權 Google 雲端硬碟'):t('上傳失敗，請再試一次');if(e.st===403||e.st===401)setTimeout(()=>GAuth.login('link'),1200)}
   b.disabled=false};
 async function openShared(id){VIEW=true;document.documentElement.classList.add('viewer');showGate(false);
