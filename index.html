@@ -1250,7 +1250,7 @@ const adsOff=()=>{try{return localStorage.getItem('cv.noads')==='1'}catch(_){ret
 function applyAds(){const off=adsOff();document.body.classList.toggle('ads',!off);$('#adBar').hidden=off;$('#noAdsSt').textContent=off?t('已購買，感謝支持'):t('一次買斷，永久免廣告');$('#bNoAds').textContent=off?t('已購買'):t('即將推出')}
 applyAds();
 function renderHome(){
-  let shown=S().filter(x=>cur.sh.includes(x.id));cur.sh=shown.map(x=>x.id);const noshow=!VIEW&&series.length>0&&!shown.length;$('#pHome').classList.toggle('noshow',noshow);{let seen=0;try{seen=+localStorage.getItem('cv.tipShow')}catch(_){}$('#showTip').hidden=!noshow||!!seen}
+  let shown=S().filter(x=>cur.sh.includes(x.id));if(series.length)cur.sh=shown.map(x=>x.id);const noshow=!VIEW&&series.length>0&&!shown.length;$('#pHome').classList.toggle('noshow',noshow);{let seen=0;try{seen=+localStorage.getItem('cv.tipShow')}catch(_){}$('#showTip').hidden=!noshow||!!seen}
   const list=shown.flatMap(x=>inS(x.id).filter(i=>!i.want&&!i.ghost));let it=list.find(x=>x.id===cur.i)||list[0]||null;
   const s=(it&&S().find(x=>x.id===it.seriesId))||shown[0]||null;cur.s=s?.id||null;document.documentElement.style.setProperty('--cur',col(s?.id));
   $('#lSeries').textContent=s?s.name:(noshow?t('選擇展示系列'):'');$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
@@ -1278,10 +1278,10 @@ const grpOf=x=>(x.group||'').trim();
 function homeGrid(){const L=S(),gs=[...new Set(L.map(grpOf).filter(Boolean))];
   document.querySelector('#grid')?.classList.toggle('shelves',!!gs.length);
   if(!gs.length)return L.map(scCard).join('');
-  if(gFilt&&!gs.includes(gFilt)&&gFilt!=='\u0000')gFilt='';
+  if(gFilt&&!gs.includes(gFilt)&&gFilt!=='__none__')gFilt='';
   const un=L.filter(x=>!grpOf(x)),list=gs.map(g=>[g,L.filter(x=>grpOf(x)===g)]);if(un.length)list.push(['',un]);
-  const chips=`<div class="gchips">`+`<button type="button" class="gchip${gFilt?'':' on'}" data-f="">${t('全部')} <em>${L.length}</em></button>`+list.map(([g,l])=>`<button type="button" class="gchip${gFilt===(g||'\u0000')?' on':''}" data-f="${esc(g||'\u0000')}" data-g="${esc(g)}" style="--c:${col(l[0].id)}"><i></i>${esc(g||t('未分類'))} <em>${l.length}</em></button>`).join('')+`</div>`;
-  return chips+list.map(([g,l])=>{const tn=l.reduce((a,x)=>a+(prog(x).t?prog(x).n:0),0),tt=l.reduce((a,x)=>a+(prog(x).t||0),0);const hid=gFilt&&gFilt!==(g||'\u0000');
+  const chips=`<div class="gchips">`+`<button type="button" class="gchip${gFilt?'':' on'}" data-f="">${t('全部')} <em>${L.length}</em></button>`+list.map(([g,l])=>`<button type="button" class="gchip${gFilt===(g||'__none__')?' on':''}" data-f="${esc(g||'__none__')}" data-g="${esc(g)}" style="--c:${col(l[0].id)}"><i></i>${esc(g||t('未分類'))} <em>${l.length}</em></button>`).join('')+`</div>`;
+  return chips+list.map(([g,l])=>{const tn=l.reduce((a,x)=>a+(prog(x).t?prog(x).n:0),0),tt=l.reduce((a,x)=>a+(prog(x).t||0),0);const hid=gFilt&&gFilt!==(g||'__none__');
     return `<section class="shelf${hid?' hid':''}" data-g="${esc(g)}"><div class="sh-h"><b>${esc(g||t('未分類'))}</b><span>${t('{n} 個系列',{n:l.length})}${tt?'・'+Math.round(Math.min(1,tn/tt)*100)+'%':''}</span></div><div class="sh-wrap"><button type="button" class="sh-ar l" data-dir="-1" aria-label="${t('往左')}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sh-row">${l.map(scCard).join('')}</div><button type="button" class="sh-ar r" data-dir="1" aria-label="${t('往右')}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div><i class="sh-board"></i></section>`}).join('')}
 let fullV=null;
 /* 展覽中系列：點展台上方的系列名稱開啟，可多選 */
@@ -1291,13 +1291,13 @@ function pkBtn(x,sub){const on=cur.sh.includes(x.id),f=inS(x.id).find(i=>!i.want
 function renderPick(){const L=S(),gs=[...new Set(L.map(grpOf).filter(Boolean))];
   if(!gs.length){$('#pkList').innerHTML=L.map(x=>pkBtn(x)).join('');return}
   const list=gs.map(g=>[g,L.filter(x=>grpOf(x)===g)]),un=L.filter(x=>!grpOf(x));if(un.length)list.push(['',un]);
-  $('#pkList').innerHTML=list.map(([g,l])=>{const k=g||'\u0000',n=l.filter(x=>cur.sh.includes(x.id)).length,op=pkOpen.has(k),f=l.map(x=>inS(x.id).find(i=>!i.want&&!i.ghost)).find(Boolean);
+  $('#pkList').innerHTML=list.map(([g,l])=>{const k=g||'__none__',n=l.filter(x=>cur.sh.includes(x.id)).length,op=pkOpen.has(k),f=l.map(x=>inS(x.id).find(i=>!i.want&&!i.ghost)).find(Boolean);
     return `<div class="sh-g"><button type="button" class="${n===l.length?'on':n?'part':''}" data-pg="${esc(k)}"><span class="th" style="${f?bg(thumb(f)):''}"></span><span><b>${esc(g||t('未分類'))}</b><small>${t('{n} / {t} 個系列',{n,t:l.length})}</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></button><button type="button" class="sh-x${op?' op':''}" data-px="${esc(k)}" aria-label="${esc(g||t('未分類'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>`+(op?`<div class="sh-its">${l.map(x=>pkBtn(x)).join('')}</div>`:'')}).join('')}
 function tipSeen(){try{localStorage.setItem('cv.tipShow','1')}catch(_){}$('#showTip').hidden=true}
 $('#showTip').onclick=e=>{if(e.target.closest('.st-x')){e.stopPropagation();tipSeen()}else $('#lSeriesB').click()};
 $('#lSeriesB').onclick=()=>{if(!series.length)return;tipSeen();renderPick();$('#dShow').showModal()};
 $('#pkList').onclick=e=>{const x=e.target.closest('[data-px]');if(x){const k=x.dataset.px;pkOpen.has(k)?pkOpen.delete(k):pkOpen.add(k);renderPick();return}
-  const g=e.target.closest('[data-pg]');if(g){const k=g.dataset.pg,ids=S().filter(z=>(grpOf(z)||'\u0000')===k).map(z=>z.id),all=ids.every(id=>cur.sh.includes(id));cur.sh=all?cur.sh.filter(id=>!ids.includes(id)):[...new Set([...cur.sh,...ids])];renderPick();renderHome();return}
+  const g=e.target.closest('[data-pg]');if(g){const k=g.dataset.pg,ids=S().filter(z=>(grpOf(z)||'__none__')===k).map(z=>z.id),all=ids.every(id=>cur.sh.includes(id));cur.sh=all?cur.sh.filter(id=>!ids.includes(id)):[...new Set([...cur.sh,...ids])];renderPick();renderHome();return}
   const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
   if(cur.sh.includes(id))cur.sh=cur.sh.filter(x=>x!==id);else cur.sh=[...cur.sh,id];renderPick();renderHome()};
 $('#pkDone').onclick=()=>$('#dShow').close();
