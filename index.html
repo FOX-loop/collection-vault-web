@@ -1204,9 +1204,15 @@ async function build0(it){
   if(it.kind==='img'&&it.file)return photoCard(it.file);
   return null;
 }
+function hasAlpha(img){try{const n=64,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;let k=0;for(let i=3;i<d.length;i+=4)if(d[i]<200)k++;return k>n*n*.02}catch(_){return false}}
 async function photoCard(blob){
   const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(blob)});
   const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;const a=img.width/img.height;
+  // 去背圖（PNG／WebP 有透明）：做成像壓克力立牌的雙面薄片，不畫外框
+  if(hasAlpha(img)){const w=a>=1?1:a,h=a>=1?1/a:1,g=new THREE.Group();
+    const mat=()=>new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:THREE.FrontSide,toneMapped:false});
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat());f.position.z=.003;const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat());b.rotation.y=Math.PI;b.position.z=-.003;
+    g.add(f,b);g.userData.still=true;return g}
   const m=new THREE.Mesh(new THREE.BoxGeometry(a>=1?1:a,a>=1?1/a:1,.02),[...Array(4)].map(()=>new THREE.MeshStandardMaterial({color:0xdddddd})).concat([new THREE.MeshStandardMaterial({map:t,roughness:.6}),new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.8})]));
   m.userData.still=true;
   return m;
@@ -1805,7 +1811,7 @@ $('#fItem').onsubmit=async e=>{
     if(pend){it.kind=pend.kind;it.file=pend.file;if(pend.fname)it.fname=pend.fname;else delete it.fname;
       if(squeeze()&&it.file){$('#bSave').textContent=t('儲存中…');
         if(it.kind==='glb')it.file=await shrinkGlb(it.file).catch(()=>it.file);
-        else if(it.kind==='img'){const png=/png/.test(it.file.type);const o=await shrinkImg(it.file,2048,png).catch(()=>null);if(o)it.file=new File([o],(it.file.name||'photo').replace(/\.[^.]+$/,'')+(png?'.png':'.jpg'),{type:o.type})}}}
+        else if(it.kind==='img'){const png=/png|webp|gif/.test(it.file.type);const o=await shrinkImg(it.file,2048,png).catch(()=>null);if(o)it.file=new File([o],(it.file.name||'photo').replace(/\.[^.]+$/,'')+(png?'.png':'.jpg'),{type:o.type})}}}
     if(pend||(oriCh&&pv?.obj)){await new Promise(r=>setTimeout(r,it.kind==='gs'?700:120));it.thumb=pv.shot()}
     const ss=S().find(x=>x.id===sid),q0=ss?prog(ss):null;
     await store.put('items',it);$('#dItem').close();if(!it.want&&cur.sh.includes(sid)){cur.s=sid;cur.i=it.id}main&&(main.showing=null);const stay=itOpt.sp&&sid===spS;await reload();if(!stay)go('pHome');{const s2=S().find(x=>x.id===sid),q1=s2?prog(s2):null;if(q0&&q1&&q1.t&&q1.n>=q1.t&&q0.n<q0.t){if(!$('#pSeries').classList.contains('on')||spS!==sid)openSP(sid);setTimeout(()=>celebrate(sid),300)}}
@@ -1822,7 +1828,7 @@ async function packShare(sel,exp){const {zip,strToU8}=await import('three/addons
   for(const sr of series){const set=sel.get(sr.id);if(!set||!set.size)continue;const s0={...sr};delete s0.shareId;ss.push(s0);
     for(const it of items.filter(i=>i.seriesId===sr.id&&set.has(i.id))){const m={...it};delete m.file;delete m.price;delete m.place;
       if(it.file){const ext=it.kind==='glb'?'glb':it.kind==='gs'?(it.fname||'x.ply').split('.').pop().toLowerCase():((it.file.type||'').split('/')[1]||'jpg').replace('jpeg','jpg');const n=`files/${it.id}.${ext}`;
-        let f=it.file;if(it.kind==='glb')f=await shrinkGlb(f,2048).catch(()=>f);else if(it.kind==='img'){const png=/png/.test(f.type);const o=await shrinkImg(f,1600,png).catch(()=>null);if(o)f=o}
+        let f=it.file;if(it.kind==='glb')f=await shrinkGlb(f,2048).catch(()=>f);else if(it.kind==='img'){const png=/png|webp|gif/.test(f.type);const o=await shrinkImg(f,1600,png).catch(()=>null);if(o)f=o}
         files[n]=[new Uint8Array(await f.arrayBuffer()),{level:/^(glb|ply|splat|ksplat)$/.test(ext)?6:0}];m.fileName=n;m.fileType=f.type||it.file.type||''}
       meta.push(m)}
     for(const it of items.filter(i=>i.seriesId===sr.id&&!i.want&&!set.has(i.id)))meta.push({id:it.id,seriesId:sr.id,slot:it.slot,date:it.date,created:it.created,ghost:1})}
