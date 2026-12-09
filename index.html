@@ -613,7 +613,7 @@ nav #bAdd{width:auto}
 #grid.sorting .sc:not(.lift){opacity:.85}
 
 /* 底部只留＋氣泡（2026-12-09） */
-nav{left:auto;right:calc(16px + env(safe-area-inset-right));padding:0;z-index:30}
+nav{left:auto;right:calc(max(0px,50% - 260px) + 13px + env(safe-area-inset-right));padding:0;z-index:30}
 nav div,:root[data-skin] nav div{display:block;background:none;border:0;box-shadow:none;padding:0;max-width:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 nav #bAdd,nav div>#bAdd{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}
 nav #bAdd svg,:root[data-skin] nav #bAdd svg{width:56px;height:56px;padding:15px;stroke-width:2.4}
@@ -737,7 +737,7 @@ nav div>#toHome svg{width:22px;height:22px}
 body:has(#pSeries.on) nav div>#toHome{display:grid;animation:thIn .25s ease-out}
 html.viewer:not(.multi) nav div>#toHome{display:none}
 html.viewer nav{display:block!important}html.viewer #bAdd{display:none!important}
-.up-pill,body.ads .up-pill{right:calc(16px + env(safe-area-inset-right));bottom:calc(14px + 68px + env(safe-area-inset-bottom))}
+.up-pill,body.ads .up-pill{right:calc(max(0px,50% - 260px) + 13px + env(safe-area-inset-right));bottom:calc(14px + 68px + env(safe-area-inset-bottom))}
 body.ads .up-pill{bottom:calc(64px + 68px + env(safe-area-inset-bottom))}
 body:has(#upPill:not([hidden])) #spLink{visibility:hidden}
 </style>
