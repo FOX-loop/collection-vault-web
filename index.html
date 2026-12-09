@@ -699,6 +699,8 @@ body.ads .app{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 button.sw{width:52px;height:32px}button.sw::after{display:none}
 button.sw[aria-checked=true]{background:var(--acc)}
 
+#soon{display:none}html.prelaunch body>*:not(#soon):not(script){display:none!important}html.prelaunch #soon{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 38%,#eef4ff,#fff 60%)}
+.soon-c{text-align:center;padding:24px}.soon-c img{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 40px rgba(47,107,255,.18)}.soon-c h1{margin:22px 0 6px;font-size:34px;font-weight:900;letter-spacing:.04em}.soon-c p{display:inline-block;margin:6px 0 10px;padding:7px 18px;border-radius:99px;background:linear-gradient(135deg,#2f6bff,#16c2e0);color:#fff;font-weight:800;font-size:15px}.soon-c small{display:block;color:var(--mute,#8a96a8);font-weight:700}
 #pSet .ver{margin:18px 0 0;text-align:center;font:700 12px "Space Grotesk",sans-serif;color:#b3bdcc;letter-spacing:.04em}
 #arUi{position:fixed;inset:0;z-index:50;touch-action:none}
 #arUi .ar-pct{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(11,18,32,.55);color:#fff;font:800 14px "Space Grotesk",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}#arUi .ar-pct.on{opacity:1}
@@ -839,6 +841,12 @@ body:has(#upPill:not([hidden])) #spLink{visibility:hidden}
 </script>
 </head>
 <body>
+<script>/* 網頁版尚未開放：github.io 主網址只顯示「即將推出」，分享連結照常可看；網址加 ?dev=1 解鎖自己用（?dev=0 取消） */
+(function(){try{var q=new URLSearchParams(location.search),d=q.get('dev');if(d==='1')localStorage.setItem('cv.dev','1');if(d==='0')localStorage.removeItem('cv.dev');
+  if(d!==null){q.delete('dev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+  if(/\.github\.io$/.test(location.hostname)&&!/[#&](share|access_token|error)=/.test(location.hash)&&localStorage.getItem('cv.dev')!=='1')document.documentElement.classList.add('prelaunch')}catch(e){}})();</script>
+<div id="soon"><div class="soon-c"><img alt="" src="icons/icon-192.png"><h1>收尬意</h1><p id="soonT">即將推出</p><small id="soonS">你的 3D 收藏圖鑑</small></div></div>
+<script>(function(){if(!document.documentElement.classList.contains('prelaunch'))return;var l=(localStorage.getItem('cv.lang')||navigator.language||'').toLowerCase(),T=/^zh-(cn|sg|hans)/.test(l)?['即将推出','你的 3D 收藏图鉴']:/^zh/.test(l)?null:['Coming soon','Your 3D collection book'];if(T){document.getElementById('soonT').textContent=T[0];document.getElementById('soonS').textContent=T[1]}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
 <div id="shLoad"><img alt="" src="icons/icon-192.png"><i></i><b id="shLoadT">載入中…</b><a class="sh-cta" id="shCta2" hidden href="./"><img alt="" src="icons/icon-192.png"><span>用"收尬意"打造你的圖鑑!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
 <button type="button" id="upPill" class="up-pill" hidden><svg class="up-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24.5" class="bg"/><circle cx="28" cy="28" r="24.5" class="fg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span id="upTxt"></span><svg class="up-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><svg class="up-er" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg><b class="up-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b><em class="up-tip" id="upTip"></em></button>
@@ -2180,8 +2188,8 @@ $('#pfReset').onclick=()=>{try{localStorage.removeItem('cv.prof')}catch(_){}pain
 $('#gateGuest').onclick=()=>{setMode('guest');showGate(false);paintProf();paintAcct()};
 
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.09-r3';$('#appVer').textContent='v'+APP_VER;
-(async()=>{
+const APP_VER='2026.12.10-r1';$('#appVer').textContent='v'+APP_VER;
+(async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
   const shId=shareId();
