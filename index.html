@@ -703,6 +703,15 @@ html:has(#pSet.on) .up-pill{right:16px}
 .up-x svg{width:10px;height:10px}.up-pill.run .up-x{display:grid}
 .up-tip{position:absolute;right:64px;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 13px/1 system-ui,sans-serif;font-style:normal;padding:9px 12px;border-radius:99px;background:#0b1220;color:#fff}
 .up-tip:empty{display:none}.up-pill.err .up-tip{background:#d33}
+/* 捲軸：細、圓角、淡藍，融入科技白風格 */
+*{scrollbar-width:thin;scrollbar-color:rgba(47,107,255,.25) transparent}
+*:hover{scrollbar-color:rgba(47,107,255,.45) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(47,107,255,.25);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(47,107,255,.45)}
+::-webkit-scrollbar-corner{background:transparent}
+.strip{scrollbar-width:none}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
