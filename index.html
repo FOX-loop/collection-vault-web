@@ -686,20 +686,23 @@ html.sharing .app,html.sharing nav,html.sharing .adbar{visibility:hidden}
 dialog.lk[open]{display:flex;flex-direction:column;height:min(78vh,620px);height:min(78dvh,620px)}
 dialog.lk .pk-l{flex:1;overflow-y:auto;overscroll-behavior:contain;align-content:start}
 #lkCnt{display:block;font-size:13px;font-weight:700;color:#2f6bff;margin-top:4px}
-.up-pill{position:fixed;left:16px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(11,18,32,.16)}
-body.ads .up-pill{bottom:calc(72px + env(safe-area-inset-bottom))}
-.up-pill[hidden]{display:none}
-.up-pill i{width:18px;height:18px;border-radius:50%;border:2.5px solid #dbe5f5;border-top-color:#2f6bff;animation:shSpin .8s linear infinite}
-.up-pill svg{width:18px;height:18px;display:none}
-.up-pill:not(.run) i{display:none}.up-pill.done svg{display:block}
-.up-pill.done{background:linear-gradient(135deg,#2f6bff,#00c2ff);color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.35)}
-.up-pill.err{color:#d33}
-.up-pill{left:auto;right:calc(max(16px,calc(50vw - 244px)) + 66px);bottom:calc(20px + env(safe-area-inset-bottom))}
-body.ads .up-pill{bottom:calc(70px + env(safe-area-inset-bottom))}
-.up-x{display:none;width:22px;height:22px;border-radius:50%;background:var(--soft);place-items:center;margin-left:2px;color:var(--mute)}
-.up-x svg{display:block!important;width:12px;height:12px}
-.up-pill.run .up-x{display:grid}
+.up-pill{position:fixed;left:auto;right:calc(max(16px,calc(50vw - 244px)) + 66px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#2f6bff;box-shadow:0 8px 22px rgba(11,18,32,.16)}
+body.ads .up-pill{bottom:calc(64px + env(safe-area-inset-bottom))}
 html:has(#pSet.on) .up-pill{right:16px}
+.up-pill[hidden]{display:none}
+.up-pill>*{grid-area:1/1}
+.up-ring{width:56px;height:56px;transform:rotate(-90deg)}
+.up-ring circle{fill:none;stroke-width:4}.up-ring .bg{stroke:#e3ebf8}.up-ring .fg{stroke:url(#rgc);stroke-linecap:round;transition:stroke-dashoffset .3s}
+.up-pill.spin .up-ring{animation:shSpin 1s linear infinite}.up-pill.spin .fg{transition:none}
+#upTxt{font:800 13px/1 system-ui,sans-serif;color:var(--ink)}
+.up-lk,.up-er{width:22px;height:22px;display:none}
+.up-pill.done{background:linear-gradient(135deg,#2f6bff,#00c2ff);color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.35)}
+.up-pill.done .up-ring{display:none}.up-pill.done .up-lk,.up-pill.ok .up-lk{display:block}
+.up-pill.err{color:#d33}.up-pill.err .up-er{display:block}.up-pill.err .up-ring .bg{stroke:#f6d5d5}
+.up-x{display:none;position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--mute);place-items:center;box-shadow:0 2px 6px rgba(11,18,32,.2)}
+.up-x svg{width:10px;height:10px}.up-pill.run .up-x{display:grid}
+.up-tip{position:absolute;right:64px;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 13px/1 system-ui,sans-serif;font-style:normal;padding:9px 12px;border-radius:99px;background:#0b1220;color:#fff}
+.up-tip:empty{display:none}.up-pill.err .up-tip{background:#d33}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -709,7 +712,7 @@ html:has(#pSet.on) .up-pill{right:16px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
 <div id="shLoad"><img alt="" src="icons/icon-192.png"><i></i><b id="shLoadT">載入中…</b></div>
-<button type="button" id="upPill" class="up-pill" hidden><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span id="upTxt"></span><b class="up-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b></button>
+<button type="button" id="upPill" class="up-pill" hidden><svg class="up-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24.5" class="bg"/><circle cx="28" cy="28" r="24.5" class="fg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span id="upTxt"></span><svg class="up-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><svg class="up-er" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg><b class="up-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b><em class="up-tip" id="upTip"></em></button>
 <div class="app">
   <div class="top">
     <div class="ava" id="hAva" aria-hidden="true"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNmMyZTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImJnZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJmNmJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyYjhkZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjAuNSIgY3k9IjAuNDIiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U2ZjZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXR0ZXJuIGlkPSJicCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNNjQgMEgwVjY0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjZiZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDciIHN0cm9rZS13aWR0aD0iMiIvPjwvcGF0dGVybj4KPC9kZWZzPjxyZWN0IGZpbGw9InVybCgjZ2xvdykiLz48cmVjdCBmaWxsPSJ1cmwoI2JwKSIvPjxyZWN0IHg9IjE2Mi4wIiB5PSIxNjIuMCIgd2lkdGg9IjcwMCIgaGVpZ2h0PSI3MDAiIHJ4PSI3Ny4wIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjE2LjgiLz48ZyBzdHJva2U9IiMyZjZiZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjQyIiBzdHJva2Utd2lkdGg9IjcuMCIgc3Ryb2tlLWRhc2hhcnJheT0iMjMuOCAxOC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSI1MTIuMCIgeTE9IjE2Mi4wIiB4Mj0iNTEyLjAiIHkyPSI4NjIuMCIvPjxsaW5lIHgxPSIxNjIuMCIgeTE9IjUxMi4wIiB4Mj0iODYyLjAiIHkyPSI1MTIuMCIvPjwvZz48cGF0aCBkPSJNNTYyIDY3NEg5NzZWNTM3SDU2MlpNNTc0IDg1NiA3MjQgODMyUTcwOCA3MzAgNjgwLjUgNjMzLjVRNjUzIDUzNyA2MTMuNSA0NTQuNVE1NzQgMzcyIDUyMSAzMTFRNTExIDMyNyA0OTMuNSAzNTEuNVE0NzYgMzc2IDQ1Ni41IDQwMC41UTQzNyA0MjUgNDIxIDQzOVE0NjMgNDg2IDQ5My4wIDU1Mi4wUTUyMyA2MTggNTQzLjAgNjk1LjVRNTYzIDc3MyA1NzQgODU2Wk03OTEgNTk3IDkzMyA1NzlROTA4IDQxNiA4NjAuMCAyODYuNVE4MTIgMTU3IDczMy41IDYxLjBRNjU1IC0zNSA1MzkgLTEwMFE1MzEgLTg1IDUxNC41IC02Mi41UTQ5OCAtNDAgNDc5LjUgLTE3LjVRNDYxIDUgNDQ2IDE5UTU1MyA3MCA2MjMuMCAxNTEuMFE2OTMgMjMyIDczMy4wIDM0My41UTc3MyA0NTUgNzkxIDU5N1pNNjIyIDU1NVE2NTAgNDQxIDY5OC4wIDMzOS4wUTc0NiAyMzcgODE3LjAgMTU3LjBRODg4IDc3IDk4NCAyOVE5NjggMTYgOTQ5LjAgLTUuMFE5MzAgLTI2IDkxMy4wIC00OS4wUTg5NiAtNzIgODg1IC05MVE3ODMgLTMwIDcxMC41IDYyLjBRNjM4IDE1NCA1ODguNSAyNzIuNVE1MzkgMzkxIDUwNSA1MjlaTTMwMCA4NDBINDQ0Vi05NkgzMDBaTTk0IDYxIDc2IDE5NyAxMjkgMjQzIDM2OCAzMTBRMzc1IDI4MSAzODYuNSAyNDUuNVEzOTggMjEwIDQwOCAxODdRMzE4IDE1OCAyNjEuNSAxMzguMFEyMDUgMTE4IDE3Mi41IDEwNC4wUTE0MCA5MCAxMjIuNSA4MC4wUTEwNSA3MCA5NCA2MVpNOTQgNjFROTAgODAgODEuNSAxMDUuMFE3MyAxMzAgNjIuNSAxNTQuNVE1MiAxNzkgNDEgMTk0UTU2IDIwMyA2Ny4wIDIyMC4wUTc4IDIzNyA3OCAyNjhWNzQ5SDIyMVYxNjhRMjIxIDE2OCAyMDIuMCAxNTguNVExODMgMTQ5IDE1Ny41IDEzMy4wUTEzMiAxMTcgMTEzLjAgOTguMFE5NCA3OSA5NCA2MVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxMiA1MTIpIHNjYWxlKDAuNTQxOCAtMC41NDE4KSB0cmFuc2xhdGUoLTUxMi41IC0zNzguMCkiIGZpbGw9InVybCgjZykiLz48L3N2Zz4="></div>
@@ -1669,7 +1672,9 @@ $('#lkList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   renderShare()};
 /* 背景上傳：按下後關閉視窗，角落顯示進度，完成後點一下分享／複製 */
 let upBusy=false;
-function upPill(st,txt){const p=$('#upPill');p.hidden=!st;p.className='up-pill '+(st||'');$('#upTxt').textContent=txt||''}
+function upPill(st,txt,pct){const p=$('#upPill');p.hidden=!st;p.className='up-pill '+(st||'')+(st==='run'&&pct==null?' spin':'');p.setAttribute('aria-label',txt||'');
+  $('#upTxt').textContent=st==='run'&&pct!=null?Math.round(pct*100)+'%':'';$('#upTip').textContent=st==='ok'||st==='err'?(txt||''):'';
+  p.querySelector('.fg').style.strokeDashoffset=String(st==='run'?(pct==null?75:100-pct*100):st==='done'||st==='ok'?0:100)}
 $('#lkGo').onclick=async()=>{const b=$('#lkGo'),m=$('#lkMsg');if(b.disabled||upBusy)return;m.hidden=false;m.classList.remove('err');
   if(!(typeof GAuth!=='undefined'&&GAuth.linked())){m.classList.add('err');m.textContent=t('分享連結需要先登入 Google 雲端硬碟');return}
   const tok=await GAuth.token();if(!tok){GAuth.login('link');return}
@@ -1681,7 +1686,7 @@ $('#lkGo').onclick=async()=>{const b=$('#lkGo'),m=$('#lkMsg');if(b.disabled||upB
   try{const mp=shMap(),e0=mp[sig];let old=e0?.id||e0;if(!old){const one=/^([^:|]+):\*$/.exec(sig);if(one)old=series.find(x=>x.id===one[1])?.shareId}
     let id;
     if(old&&e0?.fp===fp){upPill('run',t('產生分享連結中…'));try{await driveMeta(tok,old,exp);id=old}catch(e){if(e.st!==404)throw e}}
-    if(!id){const blob=await packShare(sel,exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}));id=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,old,exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)})))}
+    if(!id){const blob=await packShare(sel,exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}),0);id=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,old,exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)}),f))}
     mp[sig]={id,exp,fp};try{localStorage.setItem('cv.shares',JSON.stringify(mp))}catch(_){}
     const url=location.origin+location.pathname+'#share='+id;upBusy=false;upPill('done',t('分享連結'));
     if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){const o={body:t('分享連結已準備好'),icon:'icons/icon-192.png',tag:'share'};
