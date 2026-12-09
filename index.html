@@ -677,6 +677,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:line
 .gmenu button:hover{background:#f3f6fb}.gmenu button.on{background:#eaf1ff;color:#2f6bff}.gmenu button.nw{color:#2f6bff}.gmenu i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 #sGroup{margin-top:8px}.grp-f .lb{font-size:13px;font-weight:700;color:var(--mute)}
 .grp-f{display:grid;gap:6px;margin:12px 0 4px}
+#grid .drag-ghost{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:visible;display:block;padding:0;margin:0;scroll-snap-type:none}#grid .sc.ghosted{opacity:.3!important}#grid .drag-ghost .sc{opacity:1!important;filter:none!important;transition:none!important}
 #grid .sc.lift{z-index:20;transition:box-shadow .2s!important;box-shadow:0 22px 44px rgba(11,18,32,.22)!important;cursor:grabbing}
 #grid.sorting .sc:not(.lift){opacity:.85}
 
@@ -1469,30 +1470,32 @@ let pickedS=null;
 /* 系列卡片：長按後拖移排序 */
 (()=>{
   const g=$('#grid');let lp=null,dr=null,justDragged=0;
-  const cards=()=>[...g.querySelectorAll('.sc[data-s]')];
+  const cards=()=>[...g.querySelectorAll('.sc[data-s]')].filter(c=>!c.closest('.drag-ghost'));
   const cancel=()=>{if(lp){clearTimeout(lp.t);lp=null}};
   function start(card,x,y){
     if(!series.length)return;
     pickedS=null;g.querySelectorAll('.sc.on-pick').forEach(c=>c.classList.remove('on-pick'));
     const r=card.getBoundingClientRect();dr={card,fx:x-r.left,fy:y-r.top};
     card.classList.add('lift');g.classList.add('sorting');navigator.vibrate?.(12);
+    // 架子會裁切超出範圍的卡片，拖到別層時改用浮在最上層的分身
+    const row=card.closest('.sh-row');if(row){const w=document.createElement('div');w.className='sh-row drag-ghost';const gh=card.cloneNode(true);gh.classList.remove('lift');gh.style.cssText=`position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;margin:0;transform:translate(${r.left}px,${r.top}px) scale(1.06);border-radius:${getComputedStyle(card).borderRadius};box-shadow:0 22px 44px rgba(11,18,32,.25)`;w.append(gh);g.append(w);dr.gh=gh;dr.gw=w;card.classList.add('ghosted')}
   }
   function move(x,y){
-    const {card}=dr;const place=()=>{card.style.transform='';const r=card.getBoundingClientRect();card.style.transform=`translate(${x-dr.fx-r.left}px,${y-dr.fy-r.top}px) scale(1.06)`};place();
+    const {card}=dr;if(dr.gh)dr.gh.style.transform=`translate(${x-dr.fx}px,${y-dr.fy}px) scale(1.06)`;const place=()=>{if(dr.gh)return;card.style.transform='';const r=card.getBoundingClientRect();card.style.transform=`translate(${x-dr.fx-r.left}px,${y-dr.fy-r.top}px) scale(1.06)`};place();
     card.style.visibility='hidden';const ue=document.elementFromPoint(x,y),under=ue?.closest('.sc[data-s]'),stk=ue?.closest('.gchip[data-g],.shelf[data-g],.stk[data-g]');card.style.visibility='';
     g.querySelectorAll('.drop').forEach(z=>z!==stk&&z.classList.remove('drop'));const sg=(series.find(z=>z.id===card.dataset.s)?.group||'').trim();dr.stk=stk&&stk.dataset.g!==sg?stk:null;dr.stk?.classList.add('drop');
     // 交換後其他卡片還在滑動（FLIP 動畫），動畫期間不再判斷，避免來回互換
     if(under&&under!==card&&under.parentNode===card.parentNode&&performance.now()-(dr.sw||0)>260){dr.sw=performance.now();
       const before=cards().map(c=>[c,c.getBoundingClientRect()]);
       const ci=cards().indexOf(card),ui=cards().indexOf(under);
-      g.insertBefore(card,ci<ui?under.nextSibling:under);
+      card.parentNode.insertBefore(card,ci<ui?under.nextSibling:under);
       place();
       for(const [c,b] of before){if(c===card)continue;const a=c.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;if(dx||dy){c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>{c.style.transition='transform .22s ease';c.style.transform=''})}}
     }
     const vh=innerHeight;if(y<90)scrollBy(0,-8);else if(y>vh-150)scrollBy(0,8);
   }
   async function end(){
-    if(!dr)return;const {card}=dr,dr0stk=dr.stk;dr=null;justDragged=Date.now();
+    if(!dr)return;const {card}=dr,dr0stk=dr.stk;dr.gw?.remove();card.classList.remove('ghosted');dr=null;justDragged=Date.now();
     card.classList.remove('lift');card.style.transform='';g.classList.remove('sorting');const tgt=dr0stk;g.querySelectorAll('.drop').forEach(z=>z.classList.remove('drop'));
     if(VIEW)return;
     if(tgt){const s0=series.find(z=>z.id===card.dataset.s);if(s0){if(tgt.dataset.g)s0.group=tgt.dataset.g;else delete s0.group;await store.put('series',s0);navigator.vibrate?.(15);renderHome()}return}const ids=cards().map(c=>c.dataset.s);let ch=false;
