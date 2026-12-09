@@ -631,8 +631,8 @@ button.sw[aria-checked=true]{background:var(--acc)}
 .sp-lmsg.err{color:#d33}
 html.viewer nav,html.viewer #spBack,html.viewer #spEdit,html.viewer #spLink,html.viewer .top,html.viewer #gate{display:none!important}
 html.viewer .slot[data-empty]{pointer-events:none}html.viewer .slot[data-empty] em{display:none}
-#pHome.empty #hmStick,#pHome.empty .wave,#pHome.empty .search{display:none}
-#pHome.empty #seriesBlock{margin-top:8px}
+#pHome.blank #hmStick,#pHome.blank .wave,#pHome.blank .search{display:none}
+#pHome.blank #seriesBlock{margin-top:8px}
 
 .guide{position:relative;margin:10px 0 22px;padding:24px 20px 20px;border-radius:30px;background:linear-gradient(160deg,#fff 0%,#e8f1ff 100%);box-shadow:0 10px 30px rgba(11,18,32,.07)}
 .guide h2{font-size:22px;font-weight:900;margin:0 0 16px}
@@ -1073,7 +1073,7 @@ function renderHome(){
   let shown=S().filter(x=>cur.sh.includes(x.id));if(!shown.length&&S()[0])shown=[S()[0]];cur.sh=shown.map(x=>x.id);
   const list=shown.flatMap(x=>inS(x.id).filter(i=>!i.want));let it=list.find(x=>x.id===cur.i)||list[0]||null;
   const s=(it&&S().find(x=>x.id===it.seriesId))||shown[0]||null;cur.s=s?.id||null;document.documentElement.style.setProperty('--cur',col(s?.id));
-  $('#lSeries').textContent=s?s.name:'';$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('empty',!series.length);
+  $('#lSeries').textContent=s?s.name:'';$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
   $('#lName').textContent=it?it.name:(s?t('這個系列還沒有藏品'):'');
   const p=s?prog(s):{n:0,t:0,p:0};
   $('#lProg').textContent=s?(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n})):'';$('#lProg').hidden=!s;$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
