@@ -1489,15 +1489,26 @@ function render(){document.body.classList.toggle('has-items',items.length>0);pai
 
 /* ---------- 互動 ---------- */
 let homePos=null;
-function go(p,o={}){const fromHome=$('#pHome').classList.contains('on');if(fromHome&&p!=='pHome')homePos={y:scrollY,rows:Object.fromEntries([...document.querySelectorAll('#grid .shelf')].map(sh=>[sh.dataset.g,sh.querySelector('.sh-row')?.scrollLeft||0]))};if(fromHome&&p==='pSeries')try{history.pushState({cv:'sp'},'')}catch(_){}if(!VIEW)try{sessionStorage.setItem('cv.page',p==='pSeries'?'pSeries:'+spS:p);sessionStorage.removeItem('cv.y')}catch(_){}$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');if(p==='pSet')renderShl();if(p==='pHome'&&homePos&&!o.top){const hp=homePos;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#grid .shelf').forEach(sh=>{const r=sh.querySelector('.sh-row');if(r&&hp.rows[sh.dataset.g])r.scrollLeft=hp.rows[sh.dataset.g]});const hs=$('#hmStick');if(hp.y>90){hs.classList.add('notr','mini');void hs.offsetHeight}scrollTo(0,hp.y);requestAnimationFrame(()=>hs.classList.remove('notr'));typeof shArrows==='function'&&shArrows()}))}else scrollTo(0,0);if(p==='pHome')homePos=null}
+function go(p,o={}){const fromHome=$('#pHome').classList.contains('on');if(fromHome&&p!=='pHome')homePos={y:scrollY,rows:Object.fromEntries([...document.querySelectorAll('#grid .shelf')].map(sh=>[sh.dataset.g,sh.querySelector('.sh-row')?.scrollLeft||0]))};if(!VIEW&&p!=='pHome'&&!o.noHist)navPush({cv:p});if(!VIEW)try{sessionStorage.setItem('cv.page',p==='pSeries'?'pSeries:'+spS:p);sessionStorage.removeItem('cv.y')}catch(_){}$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');if(p==='pSet')renderShl();if(p==='pHome'&&homePos&&!o.top){const hp=homePos;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#grid .shelf').forEach(sh=>{const r=sh.querySelector('.sh-row');if(r&&hp.rows[sh.dataset.g])r.scrollLeft=hp.rows[sh.dataset.g]});const hs=$('#hmStick');if(hp.y>90){hs.classList.add('notr','mini');void hs.offsetHeight}scrollTo(0,hp.y);requestAnimationFrame(()=>hs.classList.remove('notr'));typeof shArrows==='function'&&shArrows()}))}else scrollTo(0,0);if(p==='pHome')homePos=null}
 function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}}
 let miniRaf=0;addEventListener('scroll',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(()=>{miniRaf=0;miniTick()})},{passive:true});
-function goHome(){if(history.state?.cv==='sp')history.back();else{go('pHome');renderHome()}}
-addEventListener('popstate',()=>{if(!$('#pHome').classList.contains('on')){go('pHome');renderHome()}});
+/* 瀏覽器歷史：每換一頁、每開一個視窗都記一筆，返回鍵／側滑回上一層，在首頁才離開 */
+const PAGE_ST=c=>c&&c!=='dlg'&&c!=='base';
+let navIgn=0,navQ=[];
+function navPush(st){if(navIgn){navQ.push(()=>navPush(st));return}try{if(PAGE_ST(history.state?.cv)&&PAGE_ST(st.cv))history.replaceState(st,'');else history.pushState(st,'')}catch(_){}}
+function navBack(){navIgn++;history.back()}
+function goHome(){if(navIgn){navQ.push(goHome);return}if(PAGE_ST(history.state?.cv))history.back();else{go('pHome');renderHome()}}
+addEventListener('popstate',e=>{
+  if(navIgn){navIgn--;if(!navIgn){const q=navQ;navQ=[];q.forEach(f=>f())}return}
+  const d=[...document.querySelectorAll('dialog[open]')].pop();
+  if(d){d.dispatchEvent(new Event('cancel',{cancelable:true}));if(d.open&&!d._hasCancel)d.close();if(d.open)try{history.pushState({cv:'dlg',id:d._hist},'')}catch(_){}return}
+  const c=e.state?.cv;if(PAGE_ST(c))return;
+  if(!$('#pHome').classList.contains('on')){go('pHome');renderHome()}});
+let dlgN=0;{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const r=sm.call(this);if(!VIEW&&!this._hist){const id=++dlgN;this._hist=id;navPush({cv:'dlg',id});this.addEventListener('close',()=>{this._hist=0;if(history.state?.cv==='dlg'&&history.state.id===id)navBack()},{once:true})}return r}}
 $('#toHome').onclick=goHome;
 document.querySelectorAll('nav [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
-$('#bSet').onclick=()=>{if($('#pSet').classList.contains('on')){go('pHome');renderHome()}else go('pSet')};
-$('#hAva').onclick=$('#hTitle').onclick=()=>{if(!$('#pHome').classList.contains('on')){go('pHome');renderHome()}};
+$('#bSet').onclick=()=>{if($('#pSet').classList.contains('on'))goHome();else go('pSet')};
+$('#hAva').onclick=$('#hTitle').onclick=()=>{if(!$('#pHome').classList.contains('on'))goHome()};
 let pickedS=null;
 
 /* 系列卡片：長按後拖移排序 */
@@ -1609,7 +1620,7 @@ $('#alb').onclick=e=>{
   if(sl.dataset.empty){cur.s=spS;openItem(null,{slot:+sl.dataset.k||0,sp:true});return}
   const it=I().find(i=>i.id===sl.dataset.aId);if(!it)return;
   const a=e.target.closest('[data-a]')?.dataset.a;
-  if(a==='show'&&pickedA===it.id){pickedA=null;showS(it.seriesId);cur.s=it.seriesId;cur.i=it.id;if(history.state?.cv==='sp')try{history.replaceState(null,'')}catch(_){}go('pHome',{top:true});renderHome();return}
+  if(a==='show'&&pickedA===it.id){pickedA=null;showS(it.seriesId);cur.s=it.seriesId;cur.i=it.id;if(PAGE_ST(history.state?.cv)){navBack();navQ.push(()=>{go('pHome',{top:true});renderHome()})}else{go('pHome',{top:true});renderHome()}return}
   if(a==='edit'&&pickedA===it.id){pickedA=null;renderSP();openItem(it,{sp:true});return}
   pickedA=pickedA===it.id?null:it.id;renderSP();
 };
@@ -1698,7 +1709,7 @@ for(const d of [$('#dItem'),$('#dSeries')]){
   d.addEventListener('close',()=>dirty.set(d,false));
   const tryClose=()=>{if(!dirty.get(d)){d.close();return}askFor=d;$('#dAsk').showModal()};
   d.addEventListener('click',e=>{if(e.target===d)tryClose()});
-  d.addEventListener('cancel',e=>{e.preventDefault();tryClose()});
+  d._hasCancel=true;d.addEventListener('cancel',e=>{e.preventDefault();tryClose()});
 }
 let askFor=null;
 $('#dAsk').addEventListener('click',e=>{
@@ -1814,7 +1825,7 @@ $('#oNum').onchange=e=>{let v=parseFloat(e.target.value);if(!isFinite(v)){oUI();
 $('#oUndo').onclick=()=>{if(oPos>0)oLoad(oPos-1)};$('#oRedo').onclick=()=>{if(oPos<oHist.length-1)oLoad(oPos+1)};
 $('#oReset').onclick=()=>{dRot=[0,0,0];dSz=1;oApply();oPush()};
 $('#oCancel').onclick=()=>closeOri(false);$('#oDone').onclick=()=>closeOri(true);
-$('#dOri').addEventListener('cancel',e=>{e.preventDefault();closeOri(false)});
+$('#dOri')._hasCancel=true;$('#dOri').addEventListener('cancel',e=>{e.preventDefault();closeOri(false)});
 
 
 /* 新手引導：第一次使用、還沒有藏品時顯示；可略過，加入第一件後不再出現 */
@@ -1888,7 +1899,7 @@ $('#fItem').onsubmit=async e=>{
     if(it.kind==='img'&&pvCut&&curBack()){let bk=curBack();if(backPend&&squeeze()){const o=await shrinkImg(bk,2048,true).catch(()=>null);if(o)bk=new File([o],'back.png',{type:o.type})}it.back=bk}else delete it.back;
     if(pend||(oriCh&&pv?.obj)||backPend!==undefined){await new Promise(r=>setTimeout(r,it.kind==='gs'?700:120));it.thumb=pv.shot()}
     const ss=S().find(x=>x.id===sid),q0=ss?prog(ss):null;
-    await store.put('items',it);$('#dItem').close();if(!it.want&&cur.sh.includes(sid)){cur.s=sid;cur.i=it.id}main&&(main.showing=null);const stay=itOpt.sp&&sid===spS;await reload();if(!stay)go('pHome');{const s2=S().find(x=>x.id===sid),q1=s2?prog(s2):null;if(q0&&q1&&q1.t&&q1.n>=q1.t&&q0.n<q0.t){if(!$('#pSeries').classList.contains('on')||spS!==sid)openSP(sid);setTimeout(()=>celebrate(sid),300)}}
+    await store.put('items',it);$('#dItem').close();if(!it.want&&cur.sh.includes(sid)){cur.s=sid;cur.i=it.id}main&&(main.showing=null);const stay=itOpt.sp&&sid===spS;await reload();if(!stay){if(navIgn||PAGE_ST(history.state?.cv))goHome();else go('pHome')}{const s2=S().find(x=>x.id===sid),q1=s2?prog(s2):null;if(q0&&q1&&q1.t&&q1.n>=q1.t&&q0.n<q0.t){if(!$('#pSeries').classList.contains('on')||spS!==sid)openSP(sid);setTimeout(()=>celebrate(sid),300)}}
   }catch(err){$('#iMsg').textContent=t('儲存失敗：')+(err?.message||err)}
   $('#bSave').disabled=false;$('#bSave').textContent=t('儲存');
 };
