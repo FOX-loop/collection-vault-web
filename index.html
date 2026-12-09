@@ -1263,7 +1263,7 @@ $('#bImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
 function render(){paintGuide();renderHome();renderTiles();renderSet();if($('#pSeries').classList.contains('on'))renderSP()}
 
 /* ---------- 互動 ---------- */
-function go(p){$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');scrollTo(0,0)}
+function go(p){if(!VIEW)try{sessionStorage.setItem('cv.page',p==='pSeries'?'pSeries:'+spS:p);sessionStorage.removeItem('cv.y')}catch(_){}$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');scrollTo(0,0)}
 function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}}
 let miniRaf=0;addEventListener('scroll',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(()=>{miniRaf=0;miniTick()})},{passive:true});
 document.querySelectorAll('nav [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -1831,7 +1831,12 @@ $('#gateGuest').onclick=()=>{setMode('guest');showGate(false);paintProf();paintA
   window.__store=()=>{$('#storeNote').textContent=ok?t('資料只存在這個瀏覽器裡，不會上傳到任何伺服器。換手機或清除瀏覽器資料前，請記得備份（之後版本會加上雲端備份）。'):t('這個瀏覽器不能長期存資料，重新整理後藏品會消失。');};window.__store();
   main=new Viewer($('#mainView'),{fill:1.3});
   if(shId){try{await openShared(shId)}catch(e){console.warn(e);VIEW=true;document.documentElement.classList.add('viewer');const em=e?.expired?t('這個分享已過期'):t('找不到這個分享，可能已被移除');$('#mainMsg').textContent=em;document.documentElement.classList.remove('sharing');$('#shLoad').classList.add('bad');$('#shLoadT').textContent=em;document.documentElement.classList.add('sharing')}}
-  else{await reload();setTimeout(()=>cleanShares().catch(()=>{}),4000)}
+  else{await reload();setTimeout(()=>cleanShares().catch(()=>{}),4000);
+    // 重新整理後回到原本的頁面與捲動位置
+    try{const pg=sessionStorage.getItem('cv.page')||'',y=+sessionStorage.getItem('cv.y')||0;
+      if(pg==='pSet')go('pSet');else if(pg.startsWith('pSeries:')&&series.some(x=>x.id===pg.slice(8)))openSP(pg.slice(8));
+      if(y)requestAnimationFrame(()=>{scrollTo(0,y);try{sessionStorage.setItem('cv.y',y)}catch(_){}})}catch(_){}
+    let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{try{sessionStorage.setItem('cv.y',Math.round(scrollY))}catch(_){}},150)},{passive:true})}
 })().catch(e=>{$('#mainMsg').textContent=t('3D 引擎載入失敗，請重新整理');console.error(e)});
 </script>
 </body>
