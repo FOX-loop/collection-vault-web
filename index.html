@@ -1683,11 +1683,16 @@ $('#lkGo').onclick=async()=>{const b=$('#lkGo'),m=$('#lkMsg');if(b.disabled||upB
   $('#dSh').close();upBusy=true;upStop=false;upPill('run',t('產生分享連結中…'));
   $('#upPill').onclick=()=>{if(!upBusy)return;upStop=true;try{upCur?.abort()}catch(_){}upPill(null)};
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(_){}
-  try{const mp=shMap(),e0=mp[sig];let old=e0?.id||e0;if(!old){const one=/^([^:|]+):\*$/.exec(sig);if(one)old=series.find(x=>x.id===one[1])?.shareId}
-    let id;
-    if(old&&e0?.fp===fp){upPill('run',t('產生分享連結中…'));try{await driveMeta(tok,old,exp);id=old}catch(e){if(e.st!==404)throw e}}
-    if(!id){const blob=await packShare(sel,exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}),0);id=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,old,exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)}),f))}
-    mp[sig]={id,exp,fp};try{localStorage.setItem('cv.shares',JSON.stringify(mp))}catch(_){}
+  try{const mp=shMap();let id,reuse=false;
+    // 勾選內容一樣、期限選項也一樣，而且舊連結還沒過期 → 直接給舊連結（不延長期限）
+    const same=Object.values(mp).filter(v=>v&&v.fp===fp&&v.dur===shExp&&(!v.exp||v.exp>Date.now()+6e4)).sort((x,y)=>(y.t||0)-(x.t||0))[0];
+    if(same){try{const f=await xhr('GET',`https://www.googleapis.com/drive/v3/files/${same.id}?fields=id,trashed`,tok);if(!f.trashed){id=same.id;reuse=true}}catch(e){if(e.cancel)throw e}}
+    // 每次都產生新連結；內容沒變時直接在雲端複製上一份，不用重新上傳
+    const src=Object.values(mp).filter(v=>v&&v.fp===fp&&(!v.exp||v.exp>Date.now())).sort((x,y)=>(y.t||0)-(x.t||0))[0];
+    if(!id&&src){upPill('run',t('產生分享連結中…'));try{id=(await xhr('POST',`https://www.googleapis.com/drive/v3/files/${src.id}/copy?fields=id`,tok,JSON.stringify({name:`ShouGaYi-share-${Date.now().toString(36)}.zip`,appProperties:{exp:String(exp||0)}}),'application/json')).id;
+      await xhr('POST',`https://www.googleapis.com/drive/v3/files/${id}/permissions`,tok,JSON.stringify({role:'reader',type:'anyone'}),'application/json')}catch(e){if(e.cancel)throw e;id=null}}
+    if(!id){const blob=await packShare(sel,exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}),0);id=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,null,exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)}),f))}
+    if(!reuse)mp[id]={id,exp,fp,dur:shExp,t:Date.now()};try{localStorage.setItem('cv.shares',JSON.stringify(mp))}catch(_){}
     const url=location.origin+location.pathname+'#share='+id;upBusy=false;upPill('done',t('分享連結'));
     if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){const o={body:t('分享連結已準備好'),icon:'icons/icon-192.png',tag:'share'};
       (navigator.serviceWorker?.getRegistration?.()||Promise.resolve(null)).then(r=>r?r.showNotification(t('收尬意'),o):new Notification(t('收尬意'),o)).catch(()=>{})}
