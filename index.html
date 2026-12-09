@@ -628,6 +628,9 @@ nav #bAdd{width:auto}
 .fan{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;margin:-4px -18px 4px;padding:8px 18px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}.fan::-webkit-scrollbar{display:none}
 .fan .sc{flex:none;width:calc(50% - 24px);min-width:140px;scroll-snap-align:start;animation:fanIn .4s cubic-bezier(.3,1.3,.5,1) both}
 .fan .sc[data-d="1"]{animation-delay:.04s}.fan .sc[data-d="2"]{animation-delay:.08s}.fan .sc[data-d="3"]{animation-delay:.12s}.fan .sc[data-d="4"]{animation-delay:.16s}.fan .sc[data-d="5"]{animation-delay:.2s}.fan .sc[data-d="6"],.fan .sc[data-d="7"],.fan .sc[data-d="8"]{animation-delay:.24s}
+.fan.closing{overflow:hidden;transition:height .32s ease .06s,padding .32s ease .06s,margin .32s ease .06s;padding-top:0;padding-bottom:0;margin-bottom:-12px}
+.fan.closing .sc{animation:fanOut .3s ease-in both}.fan.closing .sc[data-d]{animation-delay:0s}
+@keyframes fanOut{from{opacity:1;transform:none}to{opacity:0;transform:translate(-30px,-50px) rotate(-8deg) scale(.75)}}
 @keyframes fanIn{from{opacity:0;transform:translate(-30px,-40px) rotate(-8deg) scale(.8)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fan .sc{animation:none}.stk .ly{transition:none}}
 .grp-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:#eaf1ff;color:#2f6bff;font-style:normal;font-size:12px;font-weight:800;vertical-align:1px}.grp-tag[hidden]{display:none}
@@ -1410,7 +1413,7 @@ let pickedS=null;
 })();
 $('#grid').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-s],[data-g]')){e.preventDefault();e.target.click()}};
 // 點一下系列卡片就直接進系列展示頁（長按仍是拖移排序）
-$('#grid').onclick=e=>{const st=e.target.closest('.stk[data-g]');if(st){const g=st.dataset.g;openG.has(g)?openG.delete(g):openG.add(g);saveOG();renderHome();return}const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
+$('#grid').onclick=e=>{const st=e.target.closest('.stk[data-g]');if(st){const g=st.dataset.g;if(st.dataset.busy)return;if(openG.has(g)){openG.delete(g);saveOG();const fan=st.nextElementSibling?.matches?.('.fan')?st.nextElementSibling:null;st.classList.remove('open');st.setAttribute('aria-expanded','false');if(fan&&!matchMedia('(prefers-reduced-motion:reduce)').matches){st.dataset.busy=1;fan.style.height=fan.offsetHeight+'px';fan.classList.add('closing');requestAnimationFrame(()=>{fan.style.height='0px'});setTimeout(()=>renderHome(),340)}else renderHome()}else{openG.add(g);saveOG();renderHome()}return}const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
   openSP(id)};
 /* 系列展示頁 */
 let spS=null,pickedA=null;
