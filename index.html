@@ -730,6 +730,18 @@ html.viewer .slot[data-empty]{pointer-events:none}html.viewer .slot[data-empty] 
 #pHome.noshow #bFull,#pHome.noshow .label .meta{display:none}
 #pHome.blank #hmStick,#pHome.blank .wave,#pHome.blank .search{display:none}
 #pHome.blank #seriesBlock{margin-top:8px}
+#grid.empty{display:block}.emp{padding:6px 0 10px}.emp-st{display:grid;place-items:center;margin:4px 0 18px}.emp-st svg{width:min(70%,260px);height:auto;overflow:visible}
+.emp-k{transform-box:fill-box;transform-origin:center;animation:empTw 2.6s ease-in-out infinite}.emp-k.k2{animation-delay:.9s}.emp-k.k3{animation-delay:1.7s}
+@keyframes empTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.emp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 2px}
+.emp-c{position:relative;aspect-ratio:3/4;border-radius:22px;border:2px dashed #d7e0ee;background:linear-gradient(180deg,#fbfcff,#f3f6fb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d3dceb;padding:0}
+.emp-c svg{width:54%;height:auto}.emp-c i{display:block;width:52%;height:8px;border-radius:99px;background:#e7edf6}.emp-c i.s{width:30%;height:6px}
+.emp-c:nth-child(2){border-radius:26px 18px 26px 18px}.emp-c:nth-child(3){border-radius:18px 28px 18px 28px}
+.emp-c.add{border:2px dashed #2f6bff;background:linear-gradient(180deg,#f3f7ff,#e8f0ff);cursor:pointer;animation:empB 2.4s ease-in-out infinite}.emp-c.add i{background:#cfdcff}
+.emp-p{width:54%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2f6bff,#16c2e0);color:#fff;box-shadow:0 10px 24px rgba(47,107,255,.3)}.emp-p svg{width:46%}
+.emp-c.add:active{transform:scale(.96)}@keyframes empB{0%,100%{box-shadow:0 0 0 0 rgba(47,107,255,0)}50%{box-shadow:0 0 0 6px rgba(47,107,255,.10)}}
+.emp-sh{height:10px;margin:10px -4px 0;border-radius:99px;background:linear-gradient(180deg,#e9eff8,#dbe4f1);box-shadow:0 8px 16px rgba(11,18,32,.06)}
+@media(prefers-reduced-motion:reduce){.emp-k,.emp-c.add{animation:none}}
 
 .guide{position:relative;margin:10px 0 22px;padding:24px 20px 20px;border-radius:30px;background:linear-gradient(160deg,#fff 0%,#e8f1ff 100%);box-shadow:0 10px 30px rgba(11,18,32,.07)}
 .guide h2{font-size:22px;font-weight:900;margin:0 0 16px}
@@ -1308,7 +1320,8 @@ function stackHTML(g,l){const open=openG.has(g),f=l.map(x=>inS(x.id).find(i=>!i.
 let gFilt=(()=>{try{return sessionStorage.getItem('cv.gf')||''}catch(_){return ''}})();
 const grpOf=x=>(x.group||'').trim();
 function homeGrid(){const L=S(),gs=[...new Set(L.map(grpOf).filter(Boolean))];
-  document.querySelector('#grid')?.classList.toggle('shelves',!!gs.length);
+  document.querySelector('#grid')?.classList.toggle('shelves',!!gs.length);document.querySelector('#grid')?.classList.toggle('empty',!L.length&&!VIEW);
+  if(!L.length&&!VIEW)return emptyHome();
   if(!gs.length)return L.map(scCard).join('');
   if(gFilt&&!gs.includes(gFilt)&&gFilt!=='__none__')gFilt='';
   const un=L.filter(x=>!grpOf(x)),list=gs.map(g=>[g,L.filter(x=>grpOf(x)===g)]);if(un.length)list.push(['',un]);
@@ -1316,6 +1329,14 @@ function homeGrid(){const L=S(),gs=[...new Set(L.map(grpOf).filter(Boolean))];
   return chips+list.map(([g,l])=>{const tn=l.reduce((a,x)=>a+(prog(x).t?prog(x).n:0),0),tt=l.reduce((a,x)=>a+(prog(x).t||0),0);const hid=gFilt&&gFilt!==(g||'__none__');
     return `<section class="shelf${hid?' hid':''}" data-g="${esc(g)}"><div class="sh-h"><b>${esc(g||t('未分類'))}</b><span>${t('{n} 個系列',{n:l.length})}${tt?'・'+Math.round(Math.min(1,tn/tt)*100)+'%':''}</span></div><div class="sh-wrap"><button type="button" class="sh-ar l" data-dir="-1" aria-label="${t('往左')}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sh-row">${l.map(scCard).join('')}</div><button type="button" class="sh-ar r" data-dir="1" aria-label="${t('往右')}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div><i class="sh-board"></i></section>`}).join('')}
 let fullV=null;
+// 沒有任何系列時：空展台＋空展示架插圖，第一格是新增系列
+function emptyHome(){const ring=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="4 7" stroke-linecap="round"/></svg>`;
+  return `<div class="emp"><div class="emp-st" aria-hidden="true"><svg viewBox="0 0 240 150"><defs><linearGradient id="empG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#16c2e0"/></linearGradient><radialGradient id="empR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f6bff" stop-opacity=".16"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="120" cy="70" rx="70" ry="58" fill="url(#empR)"/><circle cx="120" cy="64" r="40" fill="#fff" stroke="url(#empG)" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+    <path class="emp-sp" d="M120 50v28M106 64h28" stroke="url(#empG)" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+    <g fill="url(#empG)"><path class="emp-k k1" d="M52 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="emp-k k2" d="M190 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="emp-k k3" d="M196 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+    <ellipse cx="120" cy="128" rx="78" ry="12" fill="#eef3fb"/><ellipse cx="120" cy="124" rx="62" ry="8" fill="#fff" stroke="#dfe7f3" stroke-width="2"/></svg></div>
+  <div class="emp-row"><button type="button" class="emp-c add" id="empAdd" aria-label="${t('新系列')}"><span class="emp-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><i></i><i class="s"></i></button><div class="emp-c" aria-hidden="true">${ring}<i></i><i class="s"></i></div><div class="emp-c" aria-hidden="true">${ring}<i></i><i class="s"></i></div></div><div class="emp-sh" aria-hidden="true"></div></div>`}
 /* 展覽中系列：點展台上方的系列名稱開啟，可多選 */
 let pkOpen=new Set();
 function pkBtn(x,sub){const on=cur.sh.includes(x.id),f=inS(x.id).find(i=>!i.want&&!i.ghost),q=prog(x);
@@ -1523,7 +1544,7 @@ $('#grid').addEventListener('scroll',e=>{if(e.target.classList?.contains('sh-row
   addEventListener('pointerup',()=>{if(!d)return;if(d.mv){d.r.classList.remove('grab');const r=d.r;r.dataset.dragged=Date.now()}d=null});
   g.addEventListener('click',e=>{const r=e.target.closest('.sh-row');if(r&&Date.now()-(+r.dataset.dragged||0)<300){e.stopPropagation();e.preventDefault()}},true);
   g.addEventListener('wheel',e=>{const r=e.target.closest('.sh-row');if(!r||!e.shiftKey)return;r.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});})();
-$('#grid').onclick=e=>{const ar=e.target.closest('.sh-ar');if(ar){const r=ar.parentNode.querySelector('.sh-row');r.scrollBy({left:+ar.dataset.dir*Math.max(140,r.clientWidth*.8),behavior:'smooth'});return}const ch=e.target.closest('.gchip');if(ch){gFilt=ch.dataset.f;try{sessionStorage.setItem('cv.gf',gFilt)}catch(_){}renderHome();return}const st=e.target.closest('.stk[data-g]');if(st){const g=st.dataset.g;if(st.dataset.busy)return;if(openG.has(g)){openG.delete(g);saveOG();const fan=st.nextElementSibling?.matches?.('.fan')?st.nextElementSibling:null;st.classList.remove('open');st.setAttribute('aria-expanded','false');if(fan&&!matchMedia('(prefers-reduced-motion:reduce)').matches){st.dataset.busy=1;fan.style.height=fan.offsetHeight+'px';fan.classList.add('closing');requestAnimationFrame(()=>{fan.style.height='0px'});setTimeout(()=>renderHome(),340)}else renderHome()}else{openG.add(g);saveOG();renderHome()}return}const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
+$('#grid').onclick=e=>{if(e.target.closest('#empAdd')){$('#bNewSeries').click();return}const ar=e.target.closest('.sh-ar');if(ar){const r=ar.parentNode.querySelector('.sh-row');r.scrollBy({left:+ar.dataset.dir*Math.max(140,r.clientWidth*.8),behavior:'smooth'});return}const ch=e.target.closest('.gchip');if(ch){gFilt=ch.dataset.f;try{sessionStorage.setItem('cv.gf',gFilt)}catch(_){}renderHome();return}const st=e.target.closest('.stk[data-g]');if(st){const g=st.dataset.g;if(st.dataset.busy)return;if(openG.has(g)){openG.delete(g);saveOG();const fan=st.nextElementSibling?.matches?.('.fan')?st.nextElementSibling:null;st.classList.remove('open');st.setAttribute('aria-expanded','false');if(fan&&!matchMedia('(prefers-reduced-motion:reduce)').matches){st.dataset.busy=1;fan.style.height=fan.offsetHeight+'px';fan.classList.add('closing');requestAnimationFrame(()=>{fan.style.height='0px'});setTimeout(()=>renderHome(),340)}else renderHome()}else{openG.add(g);saveOG();renderHome()}return}const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
   openSP(id)};
 /* 系列展示頁 */
 let spS=null,pickedA=null;
