@@ -1772,7 +1772,7 @@ $('#bNewSeries').onclick=()=>openSeries();
 let sColor=DEF_C;
 function drawSw(){const custom=!SW.includes(sColor);$('#sColor').innerHTML=SW.map(c=>`<button type="button" class="swb${c===sColor?' on':''}" data-c="${c}" style="--c:${c}" aria-label="${c}"></button>`).join('')+`<label class="swb cus${custom?' on':''}" style="--c:${custom?sColor:'#fff'}" aria-label="${t('自訂顏色')}"><input type="color" id="sColorIn" value="${sColor}"></label>`}
 $('#sColor').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;sColor=b.dataset.c;drawSw();dirty.set($('#dSeries'),true)};
-$('#sColor').oninput=e=>{if(e.target.id!=='sColorIn')return;sColor=e.target.value;const l=e.target.closest('.cus');l.style.setProperty('--c',sColor);$('#sColor').querySelectorAll('.swb').forEach(x=>x.classList.toggle('on',x===l))};$('#sDel').onclick=e=>{const b=e.currentTarget;if(!editS)return;if(inS(editS.id).length){b.textContent=t('請先刪除或移走藏品');return}if(!b.dataset.armed){b.dataset.armed='1';b.textContent=t('確定刪除？');return}const id=editS.id;store.del('series',id).then(()=>{$('#dSeries').close();if(spS===id)go('pHome');reload()})};
+$('#sColor').oninput=e=>{if(e.target.id!=='sColorIn')return;sColor=e.target.value;const l=e.target.closest('.cus');l.style.setProperty('--c',sColor);$('#sColor').querySelectorAll('.swb').forEach(x=>x.classList.toggle('on',x===l))};$('#sDel').onclick=e=>{const b=e.currentTarget;if(!editS)return;if(inS(editS.id).length){b.textContent=t('請先刪除或移走藏品');return}if(!b.dataset.armed){b.dataset.armed='1';b.textContent=t('確定刪除？');return}const id=editS.id;store.del('series',id).then(()=>{if(cur.sh.includes(id)||cur.s===id){cur.sh=cur.sh.filter(x=>x!==id);if(cur.s===id){cur.s=cur.sh[0]||null;cur.i=null}save();main&&(main.showing=null)}$('#dSeries').close();if(spS===id)goHome();reload()})};
 $('#fSeries').onsubmit=async e=>{
   e.preventDefault();const name=$('#sName').value.trim();if(!name)return;
   const s={...(editS||{id:uid(),created:Date.now()}),name,total:Math.max(0,parseInt($('#sTotal').value)||0)};
@@ -2238,7 +2238,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r8';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r9';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
