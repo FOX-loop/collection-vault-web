@@ -1340,7 +1340,7 @@ class FlatView{
     this.pic(src||this.fallback||'')}
   shot(px=240){if(this.im.hidden||!this.im.naturalWidth)return '';const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d'),w=this.im.naturalWidth,h=this.im.naturalHeight,k=Math.min(px/w,px/h)*.9;
     x.drawImage(this.im,(px-w*k)/2,(px-h*k)/2,w*k,h*k);return c.toDataURL('image/png')}
-  size(){}home(){}light(){}guide(){}orient(){}fit(){}loop(){}
+  size(){}home(){}light(){}guide(){}orient(){}fit(){}loop(){}setTurbo(){}
 }
 const loader=new GLTFLoader();
 // OBJ（+ .mtl + 貼圖，或整包 .zip）→ 轉成 .glb 存，之後顯示流程與 .glb 相同
@@ -2107,7 +2107,7 @@ function renderSP(){
     if(i)return `<div class="slot full${i.want?' want':''}${cls}${i.id===pickedA?' on':''}${i.id===gotFx?' got':''}" data-a-id="${esc(i.id)}" data-k="${k+1}"${st} role="button" tabindex="0" aria-label="${esc(i.name)}"><div class="sc-c"><i style="${bg(thumb(i))}"></i><span class="no">${String(k+1).padStart(2,'0')}</span>${i.want?`<span class="tag-w">${t('想要')}</span>`:i.dup?`<span class="bdg">+${i.dup}</span>`:''}<div class="pill">${i.want&&!i.file?'':`<button type="button" data-a="show" aria-label="${t('全螢幕放大檢視')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`}${i.want||VIEW?'':`<button type="button" data-a="ex" class="${onShow(i)?'on':''}" aria-pressed="${onShow(i)}" aria-label="${onShow(i)?t('移出展覽'):t('加入展覽')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 15.5h14M6.5 15.5 7.5 20h9l1-4.5"/></svg></button>`}${i.demo?'':`<button type="button" data-a="edit" aria-label="${t('編輯')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></button>`}</div></div><b>${esc(i.name)}</b>${i.want&&!i.demo&&!i.ex&&!VIEW?`<button type="button" class="got-b" data-a="got">${t('標記已收')}</button>`:''}</div>`;
     return `<div class="slot vac${cls}" data-empty="1" data-k="${k+1}"${st} role="button" tabindex="0" aria-label="${t('新增第 {n} 件',{n:k+1})}"><div class="sc-c"><span class="no">${String(k+1).padStart(2,'0')}</span><em>＋</em></div><b>${t('尚未收藏')}</b></div>`};
   let h=sl.map(one).join('');
-  if(!q.t)h+=`<div class="slot vac" data-empty="1" role="button" tabindex="0" aria-label="${t('新增藏品')}"><div class="sc-c"><em>＋</em></div><b>${t('新增')}</b></div>`;
+  if(!q.t&&!VIEW&&!s.ex)h+=`<div class="slot vac" data-empty="1" role="button" tabindex="0" aria-label="${t('新增藏品')}"><div class="sc-c"><em>＋</em></div><b>${t('新增')}</b></div>`;
   $('#alb').innerHTML=h;
   const wl=l.filter(i=>i.want),du=l.filter(i=>!i.want&&i.dup>0);
   $('#spWant').innerHTML=wl.map(i=>`<button type="button" data-e="${esc(i.id)}">${esc(i.name)}</button>`).join('');
@@ -2881,7 +2881,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r60';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r61';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2892,7 +2892,7 @@ const APP_VER='2026.12.10-r60';$('#appVer').textContent='v'+APP_VER;
   window.__store=()=>{const g=typeof gaOn!=='undefined'&&gaOn,in_=g&&GAuth.linked();$('#storeNote').textContent=!ok?t('這個瀏覽器不能長期存資料，重新整理後藏品會消失。'):in_?t('已登入 Google，藏品會自動備份到你的雲端硬碟，並在其他裝置同步。'):g?t('目前資料只存在這個瀏覽器。登入 Google 即可自動備份與同步；不登入的話，換裝置前請先匯出備份。'):t('這個版本沒有雲端備份，資料只存在這個瀏覽器。到網頁版登入 Google 才能自動備份與同步，搬資料可以用匯出／匯入。');};window.__store();
   main=VITRINE?new Viewer($('#mainView'),{fill:1.12,base:-.5}):new Viewer($('#mainView'),{fill:1.3});
   // 首頁展台：連點兩下高速旋轉，再點一下恢復
-  {const el=main.r.domElement;let d=null,last=0;el.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,t:performance.now()}});
+  if(!main.flat){const el=main.r.domElement;let d=null,last=0;el.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,t:performance.now()}});
    el.addEventListener('pointerup',e=>{if(!d||!main.obj)return;const tap=Math.hypot(e.clientX-d.x,e.clientY-d.y)<10&&performance.now()-d.t<350;d=null;if(!tap)return;const now=performance.now();
      if(main.turbo){main.setTurbo(false);last=0;return}
      if(now-last<350){main.setTurbo(true);last=0;try{navigator.vibrate?.(15)}catch(_){}}else last=now});
