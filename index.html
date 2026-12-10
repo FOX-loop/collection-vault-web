@@ -251,8 +251,8 @@ dialog.ask .foot{flex-wrap:wrap}
 /* 手機捲動修正：對話框內可捲動；3D 畫面上下滑可捲頁、左右滑轉模型 */
 dialog{max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .pv canvas{touch-action:pan-y !important}
-/* 首頁與系列頁的 3D 展示固定在上方，手指放上去只轉模型、不捲頁 */
-#mainView,#spView,#mainView canvas,#spView canvas{touch-action:none !important}
+/* 首頁與系列頁的 3D 展示：上下滑交給頁面捲動，左右滑轉模型 */
+#mainView,#spView,#mainView canvas,#spView canvas{touch-action:pan-y !important}
 
 /* 展台左右切換箭頭：灰白、細線、毛玻璃 */
 .stage{overflow:visible}
@@ -2686,7 +2686,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r37';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r38';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
