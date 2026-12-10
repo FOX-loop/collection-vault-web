@@ -1317,7 +1317,8 @@ function thumb(it){return it.demo?(urls.get('demo')||''):(it.thumb||'')}
 const bg=u=>u?`background-image:url('${esc(u)}')`:'';
 function prog(s){const n=inS(s.id).filter(i=>!i.want).length;return s.total>0?{n,t:s.total,p:Math.min(1,n/s.total)}:{n,t:0,p:0}}
 let VIEW=false;
-function save(){if(VIEW)return;try{localStorage.setItem('cv.cur',JSON.stringify({s:cur.s,i:cur.i,sh:cur.sh}))}catch(_){}}
+function save(){if(VIEW||!BOOTED)return;try{const v=JSON.stringify({s:cur.s,i:cur.i,sh:cur.sh}),o=localStorage.getItem('cv.cur');localStorage.setItem('cv.cur',v);if(o!==v&&JSON.stringify((JSON.parse(o||'{}').sh)||[])!==JSON.stringify(cur.sh)){localStorage.setItem('cv.curU',String(Date.now()));cloudDirty()}}catch(_){}}
+let BOOTED=false;
 const showS=id=>{if(id&&!cur.sh.includes(id))cur.sh=[...cur.sh,id]};
 
 const PALS={tech:['#dfe9ff','#dcf6ff','#e9e3ff','#dcf7ee','#e4ecf7','#e0f0ff','#ece6ff','#d9f3ff'],pastel:['#ffd6c2','#d9d0ff','#c8ecd9','#f9c6dd','#ffe9a8','#c9e4ff','#ffc9b5','#e2f0b8'],sun:['#ffd54f','#ffe9a8','#fff1c4','#ffc78a','#ffe08a','#fff6d6','#ffcf6b','#fde3b0']};
@@ -2103,7 +2104,7 @@ let gaOn=false;
 const Cloud=(()=>{
   const API='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
   let busy=null,again=false,tm=0,last=0,state='',err='';
-  const on=()=>!VIEW&&typeof GAuth!=='undefined'&&GAuth.linked();
+  const on=()=>BOOTED&&!VIEW&&typeof GAuth!=='undefined'&&GAuth.linked();
   const H=tok=>({Authorization:'Bearer '+tok});
   let tok0='';
   async function req(_,url,o={},retry){const r=await fetch(url,{...o,headers:{...H(tok0),...(o.headers||{})}});
@@ -2146,14 +2147,16 @@ const Cloud=(()=>{
           if(touch)await store.put(S,l,true)}
         if(lc)changed=true;out[S].push(o)}}
     const p=prof();let rp=rm.prof||{};if(rp.name&&!p.name){try{localStorage.setItem('cv.prof',JSON.stringify(rp))}catch(_){}paintProf()}else if(p.name&&p.name!==rp.name)changed=true;
-    let lc2=null;try{lc2=JSON.parse(localStorage.getItem('cv.cur')||'null')}catch(_){}if(!cur.sh.length&&rm.cur?.sh?.length&&pulled){cur.sh=rm.cur.sh;cur.s=rm.cur.s;try{localStorage.setItem('cv.cur',JSON.stringify(rm.cur))}catch(_){}}
+    // 展覽中的系列也跟著同步：比較誰最後改
+    const lu=+localStorage.getItem('cv.curU')||0,ru=+(rm.cur?.u||0);let curIn=false;
+    if(rm.cur?.sh&&(ru>lu||(!cur.sh.length&&!lu&&rm.cur.sh.length))){const ok=new Set((await store.all('series')).map(x=>x.id));cur.sh=rm.cur.sh.filter(id=>ok.has(id));cur.s=ok.has(rm.cur.s)?rm.cur.s:(cur.sh[0]||null);cur.i=rm.cur.i||null;try{localStorage.setItem('cv.cur',JSON.stringify({s:cur.s,i:cur.i,sh:cur.sh}));localStorage.setItem('cv.curU',String(ru))}catch(_){}curIn=true}else if(lu>ru)changed=true;
     for(const k of Object.keys(tb))if(!(k in (rm.tomb||{})))changed=true;
-    if(changed){const body=new Blob([JSON.stringify({app:'shougayi',v:1,t:Date.now(),series:out.series,items:out.items,tomb:tb,prof:prof().name?prof():rp,cur:cur.sh.length?{s:cur.s,i:cur.i,sh:cur.sh}:rm.cur})],{type:'application/json'});
+    if(changed){const body=new Blob([JSON.stringify({app:'shougayi',v:1,t:Date.now(),series:out.series,items:out.items,tomb:tb,prof:prof().name?prof():rp,cur:{s:cur.s,i:cur.i,sh:cur.sh,u:Math.max(lu,ru)}})],{type:'application/json'});
       await upload(tok,body,'cv-index.json','application/json',ixId);
       for(const id of kill)req(tok,`${API}/${id}`,{method:'DELETE',ok404:true}).catch(()=>{})}
     const nl=await (await req(tok,`${API}?spaces=appDataFolder&q=${encodeURIComponent("name='cv-index.json' and trashed=false")}&fields=files(id,version)`)).json();
     last=Date.now();try{localStorage.setItem('cv.synced',String(last));localStorage.setItem('cv.sync',JSON.stringify({rver:nl.files?.[0]?.version||'',dirty:dirty0}))}catch(_){}state='ok';err='';paint();
-    if(pulled){main&&(main.showing=null);await reload()}}
+    if(pulled||curIn){main&&(main.showing=null);await reload()}}
   function paint(){typeof paintAcct==='function'&&paintAcct()}
   function now(){if(!on())return Promise.resolve();if(busy){again=true;return busy}
     busy=run().catch(e=>{console.warn('sync',e);state=(e?.st===403&&/insufficient|scope|permission/i.test(e.rs||''))?'scope':'err';err=e?.st?String(e.st):(e?.message==='net'||e instanceof TypeError?t('網路'):'');try{localStorage.setItem('cv.syncErr',JSON.stringify({t:Date.now(),m:String(e?.message||e)}))}catch(_){}paint()}).finally(()=>{busy=null;if(again){again=false;soon(1500)}});return busy}
@@ -2224,7 +2227,7 @@ document.documentElement.dataset.light=LIGHT();
 $('#bLamp').onclick=e=>{e.stopPropagation();const k=LIGHTS[(LIGHTS.indexOf(LIGHT())+1)%LIGHTS.length];setLight(k,true)};
 $('#ltRow').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLight(b.dataset.l)};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r4';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r5';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2235,7 +2238,7 @@ const APP_VER='2026.12.10-r4';$('#appVer').textContent='v'+APP_VER;
   window.__store=()=>{$('#storeNote').textContent=ok?t('資料只存在這個瀏覽器裡，不會上傳到任何伺服器。換手機或清除瀏覽器資料前，請記得備份（之後版本會加上雲端備份）。'):t('這個瀏覽器不能長期存資料，重新整理後藏品會消失。');};window.__store();
   main=new Viewer($('#mainView'),{fill:1.3});
   if(shId){try{await openShared(shId)}catch(e){console.warn(e);VIEW=true;document.documentElement.classList.add('viewer');const em=e?.expired?t('這個分享已過期'):t('找不到這個分享，可能已被移除');$('#mainMsg').textContent=em;document.documentElement.classList.remove('sharing');$('#shLoad').classList.add('bad');$('#shLoadT').textContent=em;$('#shCta2').href=location.pathname;$('#shCta2').hidden=false;document.documentElement.classList.add('sharing')}}
-  else{await reload();Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);
+  else{await reload();BOOTED=true;Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);
     // 重新整理後回到原本的頁面與捲動位置
     try{const pg=sessionStorage.getItem('cv.page')||'',y=+sessionStorage.getItem('cv.y')||0;
       if(pg==='pSet')go('pSet');else if(pg.startsWith('pSeries:')&&series.some(x=>x.id===pg.slice(8)))openSP(pg.slice(8));
