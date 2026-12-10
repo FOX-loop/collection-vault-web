@@ -2371,12 +2371,18 @@ $('#lkGo').onclick=async()=>{const b=$('#lkGo'),m=$('#lkMsg');if(b.disabled||upB
     // 勾選內容一樣、期限選項也一樣，而且舊連結還沒過期 → 直接給舊連結（不延長期限）
     const same=Object.values(mp).filter(v=>v&&v.fp===fp&&v.dur===shExp&&(!v.exp||v.exp>Date.now()+6e4)).sort((x,y)=>(y.t||0)-(x.t||0))[0];
     if(same){try{const f=await xhr('GET',`https://www.googleapis.com/drive/v3/files/${same.id}?fields=id,trashed`,tok);if(!f.trashed){id=same.id;reuse=true}}catch(e){if(e.cancel)throw e}}
+    // 同樣的勾選、同樣的期限選項、舊連結還有效，但內容改過 → 覆蓋同一個檔案，網址不變（期限不延長）
+    let upd=null;if(!id){const pv0=Object.values(mp).filter(v=>v&&v.sig===sig&&v.dur===shExp&&(!v.exp||v.exp>Date.now()+6e4)).sort((x,y)=>(y.t||0)-(x.t||0))[0];
+      if(pv0){try{const f=await xhr('GET',`https://www.googleapis.com/drive/v3/files/${pv0.id}?fields=id,trashed`,tok);if(!f.trashed)upd=pv0}catch(e){if(e.cancel)throw e}}
+      if(upd){const blob=await packShare(sel,upd.exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}),0);
+        const nid=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,upd.id,upd.exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)}),f));
+        if(nid===upd.id){id=nid;reuse=true;Object.assign(mp[id]||(mp[id]={...upd}),{fp,ttl,n:[...sel.values()].reduce((a,v)=>a+v.size,0),sig})}else id=nid}}
     // 每次都產生新連結；內容沒變時直接在雲端複製上一份，不用重新上傳
     const src=Object.values(mp).filter(v=>v&&v.fp===fp&&(!v.exp||v.exp>Date.now())).sort((x,y)=>(y.t||0)-(x.t||0))[0];
     if(!id&&src){upPill('run',t('產生分享連結中…'));try{id=(await xhr('POST',`https://www.googleapis.com/drive/v3/files/${src.id}/copy?fields=id`,tok,JSON.stringify({name:`ShouGaYi-share-${Date.now().toString(36)}.zip`,appProperties:{exp:String(exp||0)}}),'application/json')).id;
       await xhr('POST',`https://www.googleapis.com/drive/v3/files/${id}/permissions`,tok,JSON.stringify({role:'reader',type:'anyone'}),'application/json')}catch(e){if(e.cancel)throw e;id=null}}
     if(!id){const blob=await packShare(sel,exp);if(upStop)throw Object.assign(new Error('cancel'),{cancel:true});upPill('run',t('產生分享連結中 {p}%',{p:0}),0);id=await driveUpload(tok,blob,`ShouGaYi-share-${Date.now().toString(36)}.zip`,null,exp,f=>upPill('run',t('產生分享連結中 {p}%',{p:Math.round(f*100)}),f))}
-    if(!reuse)mp[id]={id,exp,fp,dur:shExp,t:Date.now(),ttl,n:[...sel.values()].reduce((a,v)=>a+v.size,0)};try{localStorage.setItem('cv.shares',JSON.stringify(mp))}catch(_){}
+    if(!reuse)mp[id]={id,exp,fp,sig,dur:shExp,t:Date.now(),ttl,n:[...sel.values()].reduce((a,v)=>a+v.size,0)};try{localStorage.setItem('cv.shares',JSON.stringify(mp))}catch(_){}
     const url=location.origin+location.pathname+'#share='+id;upBusy=false;const mob0=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);upPill('done',mob0?t('連結好了，點我分享'):t('連結好了，點我複製'));try{navigator.vibrate?.([60,40,60])}catch(_){}clearTimeout(upPill.tt);upPill.tt=setTimeout(()=>$('#upPill').classList.add('tipoff'),6000);
     if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){const o={body:t('分享連結已準備好'),icon:'icons/icon-192.png',tag:'share'};
       (navigator.serviceWorker?.getRegistration?.()||Promise.resolve(null)).then(r=>r?r.showNotification(t('收尬意'),o):new Notification(t('收尬意'),o)).catch(()=>{})}
@@ -2680,7 +2686,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r36';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r37';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
