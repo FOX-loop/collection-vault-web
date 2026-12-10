@@ -1529,7 +1529,7 @@ function renderHome(){
   let shown=S().filter(x=>cur.sh.includes(x.id));if(series.length)cur.sh=shown.map(x=>x.id);const noshow=!VIEW&&series.length>0&&!shown.length;$('#pHome').classList.toggle('noshow',noshow);{let seen=0;try{seen=+localStorage.getItem('cv.tipShow')}catch(_){}$('#showTip').hidden=!noshow||!!seen||!realI().some(i=>!i.want)}
   const list=shown.flatMap(x=>inS(x.id).filter(i=>!i.want&&!i.ghost));let it=list.find(x=>x.id===cur.i)||list[0]||null;
   const s=(it&&S().find(x=>x.id===it.seriesId))||shown[0]||null;cur.s=s?.id||null;document.documentElement.style.setProperty('--cur',col(s?.id));
-  $('#lSeries').textContent=s?s.name:(noshow?t('選擇展示系列'):'');$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
+  $('#lSeries').textContent=s?((s.group||'').trim()||s.name):(noshow?t('選擇展示系列'):'');$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
   $('#lName').textContent=it?it.name:(s?t('這個系列還沒有藏品'):'');
   const p=s?prog(s):{n:0,t:0,p:0};
   $('#lProg').textContent=s?(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n})):'';$('#lProg').hidden=!s;$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
@@ -2740,7 +2740,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r41';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r42';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
