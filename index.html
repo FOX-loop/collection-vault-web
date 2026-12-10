@@ -952,6 +952,29 @@ nav #addMenu>button{width:auto;max-width:none;justify-self:auto;flex:none}
 @keyframes amIn{from{opacity:0;transform:translateX(12px) scale(.9)}to{opacity:1;transform:none}}
 nav #bAdd svg{transition:transform .2s}
 body.am nav #bAdd svg{transform:rotate(45deg)}
+
+/* ---------- 首頁展示櫃（html.vit）：底座、柔和投影、展品標籤，點綴色跟著系列代表色 --cur ---------- */
+html.vit .hm-stick .plinth{position:absolute;left:19%;right:19%;top:77.5%;height:15%;z-index:0;pointer-events:none}
+html.vit .hm-stick .plinth::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-16%;height:42%;border-radius:50%;background:radial-gradient(closest-side,rgba(11,18,32,.16),transparent);filter:blur(4px)}
+html.vit .hm-stick .plinth b{position:absolute;left:0;right:0;top:22%;bottom:0;border-radius:0 0 50% 50%/0 0 34% 34%;background:linear-gradient(90deg,color-mix(in srgb,var(--cur) 10%,#e4e0da) 0%,color-mix(in srgb,var(--cur) 6%,#f7f5f2) 45%,color-mix(in srgb,var(--cur) 12%,#dcd7d0) 100%);z-index:1}
+html.vit .hm-stick .plinth::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff 0%,color-mix(in srgb,var(--cur) 8%,#f1eee9) 70%,color-mix(in srgb,var(--cur) 14%,#e6e1da) 100%);box-shadow:inset 0 -2px 0 rgba(255,255,255,.7),0 1px 0 rgba(11,18,32,.05);z-index:2}
+html.vit .hm-stick .plinth b::after{content:"";position:absolute;left:22%;right:22%;top:-34%;height:40%;border-radius:50%;background:radial-gradient(closest-side,rgba(11,18,32,.18),transparent);z-index:3}
+html.vit .hm-stick.mini .plinth{display:none}
+html.vit #pHome.blank .plinth,html.vit #pHome.noshow .plinth{display:none}
+html.vit:root[data-light=night] .hm-stick .plank{display:none}
+html.vit:root[data-light=night] .hm-stick .plinth b{background:linear-gradient(90deg,#2a3140,#4a5163 45%,#232a38)}
+html.vit:root[data-light=night] .hm-stick .plinth::before{background:radial-gradient(ellipse at 50% 40%,#fff4d8 0%,#a89c80 55%,#5d5a55 100%);box-shadow:0 0 26px rgba(255,232,180,.35)}
+html.vit:root[data-light=night] .hm-stick .plinth::after{background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+html.vit .hm-stick .label{margin:14px auto 0;width:fit-content;max-width:100%;padding:10px 18px 11px 14px;border-radius:14px;background:#fff;border-left:4px solid var(--cur);box-shadow:0 8px 20px rgba(11,18,32,.07),inset 0 0 0 1px rgba(11,18,32,.05);transition:background .3s,padding .3s}
+html.vit .hm-stick .label h1{font-size:22px;line-height:1.2}
+html.vit .hm-stick .meta{gap:0;margin-top:4px}
+html.vit .hm-stick .label p{background:none!important;border:0!important;padding:0;border-radius:0;font-size:12.5px;font-weight:700;color:var(--mute)}
+html.vit .hm-stick .label p+p:not([hidden])::before{content:"·";margin:0 7px;color:#c3cad6}
+html.vit .hm-stick.mini .label{background:none;box-shadow:none;border-left-color:transparent;padding:0 8px}
+html.vit:root[data-light=night] .hm-stick .label{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html.vit:root[data-light=night] .hm-stick .label p{color:rgba(255,255,255,.7)}
+html.vit .chip::before{background:var(--cur)!important;box-shadow:0 0 8px var(--cur)!important}
+html.vit .wave{color:color-mix(in srgb,var(--cur) 35%,#e3e9f3)!important}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -994,6 +1017,7 @@ body.am nav #bAdd svg{transform:rotate(45deg)}
       <div class="hrow"><button type="button" class="chip" id="lSeriesB"><span id="lSeries">系列</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button><div class="show-tip" id="showTip" role="button" tabindex="0" hidden><span>點這裡把系列放上展台</span><b class="st-x" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b></div></div>
       <div class="stage">
         <button type="button" class="ex-show" id="exShow" data-exshow hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>看範例圖鑑</span></button>
+        <i class="plinth" aria-hidden="true"><b></b></i>
         <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="display:none"/></svg>
         <button class="nav-ar prev" id="bPrev" aria-label="上一件" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="nav-ar next" id="bNext" aria-label="下一件" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button><div class="hud"><i></i><i></i><i></i><i></i></div><div class="view" id="mainView"><div class="msg" id="mainMsg">載入 3D 引擎…</div></div>
         <button class="fs-b lamp" id="bLamp" aria-label="展示櫃燈光"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><b class="lamp-t" id="lampT"></b>
@@ -1217,8 +1241,8 @@ class Viewer{
   light(k){const L={def:[0xffffff,1.2,1,0],wood:[0xffd9a8,1.5,.75,0],glass:[0xeaf6ff,1.4,1.15,0],night:[0xfff1d6,.25,.22,7]}[k]||[0xffffff,1.2,1,0];
     this.dl.color.setHex(L[0]);this.dl.intensity=L[1];this.scene.environmentIntensity=L[2];
     if(L[3]){if(!this.spot){this.spot=new THREE.SpotLight(0xfff3dc,0,8,Math.PI/9,.55,0);this.spot.position.set(0,3.2,.9);this.spot.target.position.set(0,0,0);this.scene.add(this.spot,this.spot.target)}this.spot.intensity=L[3]}else if(this.spot)this.spot.intensity=0}
-  constructor(host,{keep=false,fill=1.1,still=false}={}){
-    this.host=host;this.fill=fill;this.noSpin=still;
+  constructor(host,{keep=false,fill=1.1,still=false,base=null}={}){
+    this.host=host;this.fill=fill;this.noSpin=still;this.base=base;
     // 瀏覽器不能用 WebGL（硬體加速關閉、驅動被封鎖等）→ 改用靜態圖片顯示
     try{this.r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:keep})}catch(e){console.warn(e);return new FlatView(host)}
     this.r.setPixelRatio(Math.min(devicePixelRatio,host.id==='fullView'?3:2));this.r.toneMapping=THREE.ACESFilmicToneMapping;this.r.outputColorSpace=THREE.SRGBColorSpace;
@@ -1253,7 +1277,9 @@ class Viewer{
   fit(){const g=this.obj;if(!g)return;const o=g.children[0];const r=o.userData.rot||[0,0,0];
     o.position.set(0,0,0);o.rotation.set(r[0]*Math.PI/180,r[1]*Math.PI/180,r[2]*Math.PI/180);g.scale.setScalar(1);g.updateMatrixWorld(true);
     const box=o.userData.gs?o.getBoundingBox(true).clone().applyMatrix4(o.matrixWorld):new THREE.Box3().setFromObject(o),s=new THREE.Vector3();box.getSize(s);const c=box.getCenter(new THREE.Vector3());
-    o.position.sub(c);g.scale.setScalar(this.fill*(o.userData.sz||1)/Math.max(s.x,s.y,s.z,1e-6))}
+    o.position.sub(c);g.scale.setScalar(this.fill*(o.userData.sz||1)/Math.max(s.x,s.y,s.z,1e-6));g.position.set(0,0,0);
+    // 展示櫃：物件底部貼齊底座上緣
+    if(this.base!=null&&!o.userData.gs){g.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(g);if(isFinite(b2.min.y))g.position.y=this.base-b2.min.y}}
   // 擺正用參考線：地面格線＋中心十字（不會出現在縮圖裡）
   guide(){const g=new THREE.GridHelper(1.6,8,0x9fb4d8,0xd6e0f0);g.position.y=-.55;g.material.transparent=true;g.material.opacity=.7;
     const ax=new THREE.Group();const l=(a,b,c)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.55}));
@@ -2742,7 +2768,9 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r44';$('#appVer').textContent='v'+APP_VER;
+// 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
+const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
+const APP_VER='2026.12.10-r45';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2751,7 +2779,8 @@ const APP_VER='2026.12.10-r44';$('#appVer').textContent='v'+APP_VER;
   const ok=await store.open();
   $('#status').textContent=ok?'':t('暫存模式');$('#status').hidden=ok;
   window.__store=()=>{const g=typeof gaOn!=='undefined'&&gaOn,in_=g&&GAuth.linked();$('#storeNote').textContent=!ok?t('這個瀏覽器不能長期存資料，重新整理後藏品會消失。'):in_?t('已登入 Google，藏品會自動備份到你的雲端硬碟，並在其他裝置同步。'):g?t('目前資料只存在這個瀏覽器。登入 Google 即可自動備份與同步；不登入的話，換裝置前請先匯出備份。'):t('這個版本沒有雲端備份，資料只存在這個瀏覽器。到網頁版登入 Google 才能自動備份與同步，搬資料可以用匯出／匯入。');};window.__store();
-  main=new Viewer($('#mainView'),{fill:1.3});
+  main=VITRINE?new Viewer($('#mainView'),{fill:1.12,base:-.5}):new Viewer($('#mainView'),{fill:1.3});
+  if(VITRINE&&main.ctl){const a=Math.atan2(3.4,.15);Object.assign(main.ctl,{minPolarAngle:a,maxPolarAngle:a,enableZoom:false})}
   if(shId){try{await openShared(shId)}catch(e){console.warn(e);VIEW=true;document.documentElement.classList.add('viewer');const em=e?.expired?t('這個分享已過期'):t('找不到這個分享，可能已被移除');$('#mainMsg').textContent=em;document.documentElement.classList.remove('sharing');$('#shLoad').classList.add('bad');$('#shLoadT').textContent=em;$('#shCta2').href=location.pathname;$('#shCta2').hidden=false;document.documentElement.classList.add('sharing')}}
   else{await reload();BOOTED=true;if(window.__afterShare){window.__afterShare=0;setTimeout(()=>{if(realI().some(i=>!i.want))linkPick()},400)}Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);setTimeout(()=>cleanArv().catch(()=>{}),6000);
     // 重新整理後回到原本的頁面與捲動位置
