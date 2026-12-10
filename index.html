@@ -1565,15 +1565,18 @@ async function arWeb(it){
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
   sc.add(new THREE.HemisphereLight(0xffffff,0x888888,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(.5,2,.8);sc.add(dl);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.18,depthWrite:false}));
-  const ret=new THREE.Mesh(new THREE.RingGeometry(.06,.075,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff}));ret.matrixAutoUpdate=false;ret.visible=false;sc.add(ret);
+  const ret=new THREE.Mesh(new THREE.RingGeometry(.022,.028,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,depthWrite:false}));ret.matrixAutoUpdate=false;ret.visible=false;sc.add(ret);
   let model=null;arObj(it).then(g=>{model=g;g.visible=false;const b=new THREE.Box3().setFromObject(g),v=b.getSize(new THREE.Vector3());shadow.scale.setScalar(Math.max(v.x,v.z)*.7/g.scale.x);shadow.position.y=.001/g.scale.x;g.add(shadow);sc.add(g)}).catch(()=>{msg.textContent=t('讀取失敗')});
   r.xr.setReferenceSpaceType('local');await r.xr.setSession(ses);
   const ref=await ses.requestReferenceSpace('viewer');const hts=await ses.requestHitTestSource({space:ref});
   // 手指點／拖的位置也做 hit-test：點地面＝放到那裡，按住拖＝跟著手指移動
   const tts=ses.requestHitTestSourceForTransientInput?await ses.requestHitTestSourceForTransientInput({profile:'generic-touchscreen'}).catch(()=>null):null;
-  const front=()=>{const c=r.xr.getCamera(),p=new THREE.Vector3(),q=new THREE.Quaternion();c.matrixWorld.decompose(p,q,new THREE.Vector3());const f=new THREE.Vector3(0,0,-1).applyQuaternion(q);f.y=0;if(f.lengthSq()<1e-4)f.set(0,0,-1);f.normalize();model.position.copy(p).addScaledVector(f,.5);model.position.y=p.y-.35;model.visible=true};
+  const front=()=>{const c=r.xr.getCamera(),p=new THREE.Vector3(),q=new THREE.Quaternion();c.matrixWorld.decompose(p,q,new THREE.Vector3());const f=new THREE.Vector3(0,0,-1).applyQuaternion(q);f.y=0;if(f.lengthSq()<1e-4)f.set(0,0,-1);f.normalize();model.position.copy(p).addScaledVector(f,.5);model.position.y=p.y-.35;model.visible=true;onSurf=false};
+  let onSurf=false,surfY=null;const putAt=v=>{model.position.copy(v);model.visible=true;seen=true;onSurf=true;surfY=v.y};
+  // 手指的射線打到「目前地面高度」的水平面：transient hit-test 沒結果時也能點哪放哪
+  const rayFloor=(fr,src)=>{const ps=fr.getPose(src.targetRaySpace,r.xr.getReferenceSpace());if(!ps)return null;const o=ps.transform.position,q=ps.transform.orientation,d=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion(q.x,q.y,q.z,q.w));const y=surfY??(model?model.position.y:o.y-.35);if(d.y>-1e-3)return null;const k=(y-o.y)/d.y;if(k<=0||k>8)return null;return new THREE.Vector3(o.x+d.x*k,y,o.z+d.z*k)};
   let seen=false;const T0=performance.now();
-  ses.addEventListener('select',()=>{if(tts){if(model&&!multi&&lastP){model.position.copy(lastP);model.visible=true;seen=true}return}if(!model)return;if(ret.visible){model.position.setFromMatrixPosition(ret.matrix);model.visible=true}else front()});
+  ses.addEventListener('select',e=>{if(!model||multi)return;let v=lastP;if(!v){try{v=rayFloor(e.frame,e.inputSource)}catch(_){}}if(v)putAt(v);else if(ret.visible)putAt(new THREE.Vector3().setFromMatrixPosition(ret.matrix))});
   // 一指：移動（交給 transient hit-test）；兩指：捏合縮放＋旋轉
   let nT=0,pin=null,base=0;const pct=document.createElement('div');pct.className='ar-pct';ui.append(pct);let pctT=0;
   const tw=e=>{const [a,b]=e.touches;return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}};
@@ -1583,10 +1586,11 @@ async function arWeb(it){
   ui.addEventListener('touchend',e=>{nT=e.touches.length;if(nT<2)pin=null},{passive:true});
   ui.addEventListener('touchcancel',()=>{nT=0;pin=null},{passive:true});
   let multi=false,lastP=null,t1=0;$('#arX').addEventListener('beforexrselect',e=>e.preventDefault());
-  r.setAnimationLoop((tm,fr)=>{try{if(fr){const h=fr.getHitTestResults(hts);const pose=h.length&&h[0].getPose(r.xr.getReferenceSpace());if(pose){ret.visible=true;ret.matrix.fromArray(pose.transform.matrix);if(model&&!seen&&!model.visible){seen=true;model.position.setFromMatrixPosition(ret.matrix);model.visible=true}}else ret.visible=false;
-      if(tts&&model){const tr=fr.getHitTestResultsForTransientInput(tts);let act=0;for(const x of tr)act+=1;if(act>1||nT>1||pin){multi=true;lastP=null}else if(!act&&!nT){multi=false;t1=0}if(act===1&&!t1)t1=tm;
-        if(!multi&&act===1){const x=tr[0];if(x.results.length){const p2=x.results[0].getPose(r.xr.getReferenceSpace());if(p2){lastP=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z);if(tm-t1>120){model.position.copy(lastP);model.visible=true;seen=true}}}}}}
-    if(model&&!model.visible&&performance.now()-T0>2500)front();r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
+  r.setAnimationLoop((tm,fr)=>{try{if(fr){const h=fr.getHitTestResults(hts);const pose=h.length&&h[0].getPose(r.xr.getReferenceSpace());if(pose){ret.matrix.fromArray(pose.transform.matrix);ret.visible=!onSurf;if(model&&!onSurf&&(!seen||!model.visible||performance.now()-T0<9000))putAt(new THREE.Vector3().setFromMatrixPosition(ret.matrix))}else ret.visible=false;
+      if(model){const srcs=[...ses.inputSources].filter(x=>x.targetRayMode==='screen'),act=srcs.length;if(act>1||nT>1||pin){multi=true;lastP=null}else if(!act&&!nT){multi=false;t1=0;lastP=null}if(act===1&&!t1)t1=tm;
+        if(!multi&&act===1){let v=null;if(tts){const tr=fr.getHitTestResultsForTransientInput(tts);const x=tr[0];const p2=x?.results[0]?.getPose(r.xr.getReferenceSpace());if(p2)v=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z)}
+          if(!v)v=rayFloor(fr,srcs[0]);if(v){lastP=v;if(tm-t1>120)putAt(v)}}}}
+    if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
   const end=()=>{r.setAnimationLoop(null);hts.cancel?.();tts?.cancel?.();pct.remove();ui.hidden=true;sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose();r.dispose()};
   ses.addEventListener('end',end,{once:true});$('#arX').onclick=()=>ses.end();
 }
@@ -2518,7 +2522,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r22';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r23';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
