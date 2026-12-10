@@ -944,7 +944,7 @@ body.am nav #bAdd svg{transform:rotate(45deg)}
         <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="display:none"/></svg>
         <button class="nav-ar prev" id="bPrev" aria-label="上一件" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="nav-ar next" id="bNext" aria-label="下一件" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button><div class="hud"><i></i><i></i><i></i><i></i></div><div class="view" id="mainView"><div class="msg" id="mainMsg">載入 3D 引擎…</div></div>
         <button class="fs-b lamp" id="bLamp" aria-label="展示櫃燈光"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><b class="lamp-t" id="lampT"></b>
-        <button class="fs-b" id="bFull" aria-label="全螢幕放大檢視"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="fs-b" id="bFull" aria-label="AR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></button>
       </div>
     </div>
     <div class="label">
@@ -1545,7 +1545,7 @@ async function openFull(pick){
 const arQL=(()=>{const a=document.createElement('a');return !!a.relList?.supports?.('ar')})();
 let arXR=false;navigator.xr?.isSessionSupported?.('immersive-ar').then(v=>{arXR=!!v;paintAR()}).catch(()=>{});
 let arIt=null;
-function paintAR(){$('#bAR').hidden=!(arIt&&(arIt.kind==='glb'||(arIt.kind==='img'&&arIt.file))&&(arXR||arQL))}
+function paintAR(){paintHomeAR?.();$('#bAR').hidden=!(arIt&&(arIt.kind==='glb'||(arIt.kind==='img'&&arIt.file))&&(arXR||arQL))}
 function arSize(o){// 掃描檔多半是公尺；太大或太小就當成 15 公分
   const b=new THREE.Box3().setFromObject(o),v=b.getSize(new THREE.Vector3()),m=Math.max(v.x,v.y,v.z);return m>.02&&m<1.5?1:.15/Math.max(m,1e-6)}
 async function arObj(it){const o=await build(it);const r=o.userData.rot||[0,0,0];o.rotation.set(r[0]*Math.PI/180,r[1]*Math.PI/180,r[2]*Math.PI/180);
@@ -1591,19 +1591,25 @@ async function arWeb(it){
         if(!multi&&act===1){let v=null;if(tts){const tr=fr.getHitTestResultsForTransientInput(tts);const x=tr[0];const p2=x?.results[0]?.getPose(r.xr.getReferenceSpace());if(p2)v=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z)}
           if(!v)v=rayFloor(fr,srcs[0]);if(v){lastP=v;if(tm-t1>120)putAt(v)}}}}
     if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
-  const end=()=>{r.setAnimationLoop(null);hts.cancel?.();tts?.cancel?.();pct.remove();ui.hidden=true;sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose();r.dispose()};
+  const end=()=>{setTimeout(()=>dispatchEvent(new Event('arend')),0);r.setAnimationLoop(null);hts.cancel?.();tts?.cancel?.();pct.remove();ui.hidden=true;sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose();r.dispose()};
   ses.addEventListener('end',end,{once:true});$('#arX').onclick=()=>ses.end();
 }
 $('#bAR').onclick=async()=>{const it=arIt;if(!it)return;$('#bAR').disabled=true;
   try{if(arXR)await arWeb(it);else await arQuick(it)}catch(e){console.warn(e);$('#fullMsg').textContent=t('這個環境無法使用 AR')}finally{$('#bAR').disabled=false}};
-$('#bFull').onclick=e=>{e.stopPropagation();openFull()};
+// 首頁展台右下：直接進 AR（全螢幕檢視改由系列頁的眼睛開）
+const arOK=it=>!!it&&(it.kind==='glb'||(it.kind==='img'&&!!it.file))&&(arXR||arQL)&&!main?.flat;
+function paintHomeAR(){const it=I().find(i=>i.id===main?.showing);$('#bFull').hidden=!arOK(it)}
+$('#bFull').onclick=async e=>{e.stopPropagation();const it=I().find(i=>i.id===main?.showing);if(!arOK(it))return;
+  if(!arXR){try{await arQuick(it)}catch(err){console.warn(err)}return}
+  openFull(it);addEventListener('arend',()=>$('#dFull').close(),{once:true});
+  try{await arWeb(it)}catch(err){console.warn(err);$('#fullMsg').textContent=t('這個環境無法使用 AR')}};
 $('#fullX').onclick=()=>$('#dFull').close();
 $('#dFull').addEventListener('close',()=>{if(fullV){fullV.set(null);fullV.live=false}});
 async function showMain(it){
   if(!main)return;main.showing=it?.id;$('#mainMsg').textContent='';
-  $('#bFull').hidden=!it;
+  paintHomeAR();
   if(!it){main.set(null);return}
-  if(main.flat){main.fallback=thumb(it);$('#bFull').hidden=true}
+  if(main.flat){main.fallback=thumb(it)}
   try{const o=await build(it);if(main.showing!==it.id)return;main.set(o)}
   catch(e){main.set(null);if(!main.flat)$('#mainMsg').textContent=t('這個模型讀不出來');console.warn(e)}
 }
@@ -1785,7 +1791,7 @@ function renderSP(){
   const sl=d.sl,cls='',st='';
   const one=(i,k)=>{
     if(i&&i.ghost)return `<div class="slot ghost${cls}" data-k="${k+1}"${st} aria-label="${t('已收藏')}"><div class="sc-c"><span class="no">${String(k+1).padStart(2,'0')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></div><b>${t('已收藏')}</b></div>`;
-    if(i)return `<div class="slot full${i.want?' want':''}${cls}${i.id===pickedA?' on':''}" data-a-id="${esc(i.id)}" data-k="${k+1}"${st} role="button" tabindex="0" aria-label="${esc(i.name)}"><div class="sc-c"><i style="${bg(thumb(i))}"></i><span class="no">${String(k+1).padStart(2,'0')}</span>${i.want?`<span class="bdg h" aria-label="${t('想要')}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span>`:i.dup?`<span class="bdg">+${i.dup}</span>`:''}<div class="pill">${i.want&&!i.file?'':`<button type="button" data-a="show" aria-label="${t('放上展台')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`}${i.demo?'':`<button type="button" data-a="edit" aria-label="${t('編輯')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></button>`}</div></div><b>${esc(i.name)}</b></div>`;
+    if(i)return `<div class="slot full${i.want?' want':''}${cls}${i.id===pickedA?' on':''}" data-a-id="${esc(i.id)}" data-k="${k+1}"${st} role="button" tabindex="0" aria-label="${esc(i.name)}"><div class="sc-c"><i style="${bg(thumb(i))}"></i><span class="no">${String(k+1).padStart(2,'0')}</span>${i.want?`<span class="bdg h" aria-label="${t('想要')}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span>`:i.dup?`<span class="bdg">+${i.dup}</span>`:''}<div class="pill">${i.want&&!i.file?'':`<button type="button" data-a="show" aria-label="${t('全螢幕放大檢視')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`}${i.demo?'':`<button type="button" data-a="edit" aria-label="${t('編輯')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></button>`}</div></div><b>${esc(i.name)}</b></div>`;
     return `<div class="slot vac${cls}" data-empty="1" data-k="${k+1}"${st} role="button" tabindex="0" aria-label="${t('新增第 {n} 件',{n:k+1})}"><div class="sc-c"><span class="no">${String(k+1).padStart(2,'0')}</span><em>＋</em></div><b>${t('尚未收藏')}</b></div>`};
   let h=sl.map(one).join('');
   if(!q.t)h+=`<div class="slot vac" data-empty="1" role="button" tabindex="0" aria-label="${t('新增藏品')}"><div class="sc-c"><em>＋</em></div><b>${t('新增')}</b></div>`;
@@ -1811,7 +1817,7 @@ $('#alb').onclick=e=>{
   if(sl.dataset.empty){if(S().find(x=>x.id===spS)?.ex)return;cur.s=spS;openItem(null,{slot:+sl.dataset.k||0,sp:true});return}
   const it=I().find(i=>i.id===sl.dataset.aId);if(!it)return;
   const a=e.target.closest('[data-a]')?.dataset.a;
-  if(a==='show'&&pickedA===it.id){pickedA=null;showS(it.seriesId);cur.s=it.seriesId;cur.i=it.id;if(PAGE_ST(history.state?.cv)){navBack();navQ.push(()=>{go('pHome',{top:true});renderHome()})}else{go('pHome',{top:true});renderHome()}return}
+  if(a==='show'&&pickedA===it.id){pickedA=null;renderSP();openFull(it);return}
   if(a==='edit'&&pickedA===it.id){pickedA=null;renderSP();openItem(it,{sp:true});return}
   pickedA=pickedA===it.id?null:it.id;renderSP();
 };
@@ -2522,7 +2528,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r23';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r24';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
