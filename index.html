@@ -541,7 +541,11 @@ dialog.share{max-width:440px}
 .fs-b svg{width:18px;height:18px}.fs-b.lamp{right:auto;left:2%}.hm-stick.mini .lamp-t{display:none}
 .lamp-t{position:absolute;left:50%;bottom:-4px;transform:translate(-50%,6px);padding:5px 12px;border-radius:99px;background:rgba(11,18,32,.75);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:3}.lamp-t.on{opacity:1;transform:translate(-50%,0)}
 .hm-stick .case{position:absolute;inset:0;border-radius:0 0 32px 32px;opacity:0;transition:opacity .45s,background .45s;pointer-events:none;z-index:0;overflow:hidden}
-.stage .view{z-index:1}.hm-stick>:not(.case){position:relative;z-index:1}.hm-stick.mini .case i{display:none}
+.stage .view{z-index:1}.hm-stick>:not(.case){position:relative;z-index:1}
+/* 展台按鈕移到展示區兩側邊緣，不擋住藏品 */
+.hm-stick .stage .nav-ar.prev{left:calc(-1 * var(--edge,0px))}.hm-stick .stage .nav-ar.next{right:calc(-1 * var(--edge,0px))}
+.hm-stick .stage .fs-b{right:calc(-1 * var(--edge,0px) + 4px);bottom:0}.hm-stick .stage .fs-b.lamp{right:auto;left:calc(-1 * var(--edge,0px) + 4px)}
+.hm-stick.mini .case i{display:none}
 :root[data-light=wood] .hm-stick .case::after{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;background:linear-gradient(180deg,rgba(150,95,45,.10),rgba(150,95,45,.22))}
 :root[data-light=night] .hm-stick .label h1{color:#f3f5fa}:root[data-light=night] .hm-stick .meta p{background:rgba(255,255,255,.12);color:#dfe5f0}
 :root[data-light=night] .hm-stick #lSeriesB{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
@@ -1722,7 +1726,9 @@ document.addEventListener('keydown',e=>{if(!$('#pHome').classList.contains('on')
 /* 縮圖列：左右滑動、兩端漸隱、選中的自動捲到中間；桌機可拖曳或用滾輪 */
 const stripEl=$('#strip');
 function stripFade(){const el=stripEl;el.classList.toggle('fl',el.scrollLeft>4);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-4)}
-function fitStage(){const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(120,st.offsetHeight-over)+'px')}
+function stageEdge(){const k=$('#hmStick'),st=k?.querySelector('.stage');if(!st||!k.clientWidth)return;st.style.setProperty('--edge',Math.max(0,(k.clientWidth-st.offsetWidth)/2-6)+'px')}
+addEventListener('resize',()=>requestAnimationFrame(stageEdge));
+function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(120,st.offsetHeight-over)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(fitStage));
 function stripFocus(smooth){const el=stripEl,b=el.querySelector('.on');if(b){const x=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2;el.scrollTo({left:Math.max(0,x),behavior:smooth&&!reduce?'smooth':'auto'})}stripFade()}
 stripEl.addEventListener('scroll',stripFade,{passive:true});addEventListener('resize',stripFade);
@@ -2245,7 +2251,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r6';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r7';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
