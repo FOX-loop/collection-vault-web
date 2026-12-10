@@ -118,6 +118,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
 input,select,textarea{min-height:48px;font-size:16px;border:0;border-radius:18px;background:var(--soft);padding:10px 14px;width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--pop);outline-offset:0}
 .two{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.flat-img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(20,40,90,.18))}
 .pv{position:relative;width:200px;aspect-ratio:1;margin:auto;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;overflow:hidden;background:var(--cur)}
 .pv canvas{width:100%;height:100%;display:block}
 .foot{display:flex;gap:10px;justify-content:flex-end}
@@ -1111,7 +1112,9 @@ class Viewer{
     this.dl.color.setHex(L[0]);this.dl.intensity=L[1];this.scene.environmentIntensity=L[2];
     if(L[3]){if(!this.spot){this.spot=new THREE.SpotLight(0xfff3dc,0,8,Math.PI/9,.55,0);this.spot.position.set(0,3.2,.9);this.spot.target.position.set(0,0,0);this.scene.add(this.spot,this.spot.target)}this.spot.intensity=L[3]}else if(this.spot)this.spot.intensity=0}
   constructor(host,{keep=false,fill=1.1,still=false}={}){
-    this.host=host;this.fill=fill;this.noSpin=still;this.r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:keep});
+    this.host=host;this.fill=fill;this.noSpin=still;
+    // 瀏覽器不能用 WebGL（硬體加速關閉、驅動被封鎖等）→ 改用靜態圖片顯示
+    try{this.r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:keep})}catch(e){console.warn(e);return new FlatView(host)}
     this.r.setPixelRatio(Math.min(devicePixelRatio,host.id==='fullView'?3:2));this.r.toneMapping=THREE.ACESFilmicToneMapping;this.r.outputColorSpace=THREE.SRGBColorSpace;
     host.prepend(this.r.domElement);
     this.scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(this.r);this.scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
@@ -1152,6 +1155,18 @@ class Viewer{
     this.guides=new THREE.Group();this.guides.add(g,ax);this.scene.add(this.guides)}
   orient(rot,sz){const o=this.obj?.children[0];if(!o)return;o.userData.rot=rot;o.userData.sz=sz;this.fit()}
   shot(px=240){const gv=this.guides?.visible;if(this.guides)this.guides.visible=false;this.r.render(this.scene,this.cam);if(this.guides)this.guides.visible=gv;const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(this.r.domElement,0,0,px,px);return c.toDataURL('image/png')}
+}
+// 沒有 WebGL 時的替代顯示：照片藏品顯示照片，其他顯示縮圖
+class FlatView{
+  constructor(host){this.host=host;this.flat=true;this.obj=null;this.live=false;this.im=document.createElement('img');this.im.className='flat-img';this.im.alt='';this.im.hidden=true;if(getComputedStyle(host).position==='static')host.style.position='relative';host.prepend(this.im);
+    this.ctl={target:new THREE.Vector3(),reset(){},update(){},saveState(){},addEventListener(){}}}
+  pic(u){if(u)this.im.src=u;this.im.hidden=!u}
+  set(o){let src='';o?.traverse?.(m=>{if(src)return;for(const mt of [].concat(m.material||[])){const im=mt?.map?.image;if(!im)continue;
+      if(im.src){src=im.src;break}try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);src=c.toDataURL('image/png');break}catch(_){}}});
+    this.pic(src||this.fallback||'')}
+  shot(px=240){if(this.im.hidden||!this.im.naturalWidth)return '';const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d'),w=this.im.naturalWidth,h=this.im.naturalHeight,k=Math.min(px/w,px/h)*.9;
+    x.drawImage(this.im,(px-w*k)/2,(px-h*k)/2,w*k,h*k);return c.toDataURL('image/png')}
+  size(){}home(){}light(){}guide(){}orient(){}fit(){}loop(){}
 }
 const loader=new GLTFLoader();
 // OBJ（+ .mtl + 貼圖，或整包 .zip）→ 轉成 .glb 存，之後顯示流程與 .glb 相同
@@ -1517,8 +1532,9 @@ async function showMain(it){
   if(!main)return;main.showing=it?.id;$('#mainMsg').textContent='';
   $('#bFull').hidden=!it;
   if(!it){main.set(null);return}
+  if(main.flat){main.fallback=thumb(it);$('#bFull').hidden=true}
   try{const o=await build(it);if(main.showing!==it.id)return;main.set(o)}
-  catch(e){main.set(null);$('#mainMsg').textContent=t('這個模型讀不出來');console.warn(e)}
+  catch(e){main.set(null);if(!main.flat)$('#mainMsg').textContent=t('這個模型讀不出來');console.warn(e)}
 }
 function renderTiles(){
   const q=$('#q').value.trim().toLowerCase();
@@ -2340,7 +2356,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r13';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r14';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
