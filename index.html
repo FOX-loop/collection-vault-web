@@ -1289,7 +1289,7 @@ class Viewer{
     this.scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(this.r);this.scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
     this.dl=new THREE.DirectionalLight(0xffffff,1.2);this.dl.position.set(2,3,4);this.scene.add(this.dl);this.light(LIGHT());
     this.cam=new THREE.PerspectiveCamera(30,1,.01,100);this.cam.position.set(0,.15,3.4);
-    this.ctl=new OrbitControls(this.cam,this.r.domElement);Object.assign(this.ctl,{enablePan:false,enableDamping:true,autoRotate:!reduce,autoRotateSpeed:1.2,minDistance:1.6,maxDistance:7});
+    this.ctl=new OrbitControls(this.cam,this.r.domElement);Object.assign(this.ctl,{enablePan:false,enableDamping:true,autoRotate:!reduce,autoRotateSpeed:1.8,minDistance:1.6,maxDistance:7});
     this.ctl.addEventListener('start',()=>{this.ctl.autoRotate=false;clearTimeout(this.t)});
     this.ctl.addEventListener('end',()=>{this.t=setTimeout(()=>{this.ctl.autoRotate=this.spin()},3000)});
     {let t0=0,x0=0,y0=0,dn=null;const el=this.r.domElement;
@@ -1304,7 +1304,7 @@ class Viewer{
   size(){const w=this.host.clientWidth||1,h=this.host.clientHeight||1;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
   spin(){return !reduce&&(!!this.turbo||!this.still&&(!this.noSpin||this.two))}
   // 彩蛋：高速旋轉（約 0.375 秒一圈，看得出是什麼），速度用緩動加減速
-  setTurbo(on){this.turbo=on;const c=this.ctl,v0=c.autoRotateSpeed,v1=on?160:1.2,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
+  setTurbo(on){this.turbo=on;const c=this.ctl,v0=c.autoRotateSpeed,v1=on?160:1.8,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
     const st=()=>{const k=Math.min(1,(performance.now()-T)/(on?900:600)),e=on?k*k:1-Math.pow(1-k,3);c.autoRotateSpeed=v0+(v1-v0)*e;if(k<1)this.tq=requestAnimationFrame(st);else c.autoRotate=this.spin()};st()}
   set(o){
     this.still=!!o?.userData?.still;this.two=!!o?.userData?.two;clearTimeout(this.t);this.ctl.autoRotate=this.spin();
@@ -2881,7 +2881,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r61';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r62';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
