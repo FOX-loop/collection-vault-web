@@ -1612,8 +1612,11 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 const svOK=()=>isAndroid&&typeof GAuth!=='undefined'&&GAuth.linked();
 const arvMap=()=>{try{return JSON.parse(localStorage.getItem('cv.arv')||'{}')}catch(_){return {}}};
 const svUrl=id=>`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
-function svGo(it,id){const f=encodeURIComponent(svUrl(id)),back=encodeURIComponent(location.href.split('#')[0]);
-  location.href=`intent://arvr.google.com/scene-viewer/1.0?file=${f}&mode=ar_preferred&title=${encodeURIComponent(it.name||'')}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${back};end;`}
+// 測試用：網址加 ?svtest=1 改開 Google 官方範例模型，?svtest=2 改用 Google App 開啟，用來判斷是連結還是開啟方式的問題
+const SVT=new URLSearchParams(location.search).get('svtest')||'';
+function svGo(it,id){const f=encodeURIComponent(SVT.includes('1')?'https://modelviewer.dev/shared-assets/models/Astronaut.glb':svUrl(id)),back=encodeURIComponent(location.href.split('#')[0]);
+  const pkg=SVT.includes('2')?'com.google.android.googlequicksearchbox':'com.google.ar.core',mode=SVT.includes('2')?'ar_preferred':'ar_only';
+  location.href=`intent://arvr.google.com/scene-viewer/1.0?file=${f}&mode=${mode}&resizable=true&title=${encodeURIComponent(it.name||'')}#Intent;scheme=https;package=${pkg};action=android.intent.action.VIEW;S.browser_fallback_url=${back};end;`}
 async function sceneViewer(it,btn,msgEl){const mp=arvMap(),c=mp[it.id],ver=String(it.upd||it.created||0);
   if(c&&c.v===ver){c.t=Date.now();try{localStorage.setItem('cv.arv',JSON.stringify(mp))}catch(_){}svGo(it,c.id);return}
   const tok=await GAuth.token().catch(()=>null);if(!tok)throw new Error('auth');
@@ -2569,7 +2572,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r27';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r28';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
