@@ -692,7 +692,7 @@ nav #bAdd{width:auto}
 
 #grid .sc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .grid.shelves{display:block}
-.gchips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px 6px;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}
+.gchips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent);margin:0 -18px 14px;padding:2px 18px 6px;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}
 .gchip{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;background:#f1f4f9;color:#5b6577;font-size:13px;font-weight:800;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
 .gchip i{width:8px;height:8px;border-radius:50%;background:var(--c);filter:saturate(1.6) brightness(.9)}.gchip em{font-style:normal;font-family:"Space Grotesk",sans-serif;opacity:.6}
 .gchip.on{background:var(--ink);color:#fff}.gchip.drop{background:#eaf1ff;color:#2f6bff;box-shadow:inset 0 0 0 2px #2f6bff;transform:scale(1.08)}
@@ -1632,7 +1632,7 @@ function renderHome(){
   $('#bPrev').hidden=$('#bNext').hidden=list.length<2;
   $('#strip').innerHTML=list.length>1?list.map(x=>`<button aria-label="${esc(x.name)}" data-i="${esc(x.id)}" class="${x===it?'on':''}" style="${bg(thumb(x))};--lc:${esc(S().find(y=>y.id===x.seriesId)?.color||'#2f6bff')}"></button>`).join(''):'';requestAnimationFrame(()=>{fitStage();stripFocus(true)});
   $('#exShow').hidden=!exAvail()||!series.length;
-  $('#grid').innerHTML=homeGrid();requestAnimationFrame(shArrows);
+  {const gl=$('#grid .gchips')?.scrollLeft||0;$('#grid').innerHTML=homeGrid();const gc=$('#grid .gchips');if(gc){gc.scrollLeft=gl;const on=gc.querySelector('.on');if(on&&(on.offsetLeft<gc.scrollLeft||on.offsetLeft+on.offsetWidth>gc.scrollLeft+gc.clientWidth))gc.scrollLeft=on.offsetLeft-gc.clientWidth/2+on.offsetWidth/2}}requestAnimationFrame(shArrows);
   if(it?.id!==cur.i||!main?.obj||main.showing!==it?.id){cur.i=it?.id||null;showMain(it)}
   save();
 }
@@ -2051,6 +2051,13 @@ $('#grid').addEventListener('scroll',e=>{if(e.target.classList?.contains('sh-row
   addEventListener('pointerup',()=>{if(!d)return;if(d.mv){d.r.classList.remove('grab');const r=d.r;r.dataset.dragged=Date.now()}d=null});
   g.addEventListener('click',e=>{const r=e.target.closest('.sh-row');if(r&&Date.now()-(+r.dataset.dragged||0)<300){e.stopPropagation();e.preventDefault()}},true);
   g.addEventListener('wheel',e=>{const r=e.target.closest('.sh-row');if(!r||!e.shiftKey)return;r.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});})();
+// 分類膠囊列：桌機可用滑鼠拖曳、滾輪左右捲
+{let d=null,mv=false;const G=$('#grid');
+ G.addEventListener('pointerdown',e=>{const r=e.target.closest('.gchips');mv=false;if(!r||e.pointerType!=='mouse')return;d={r,x:e.clientX,l:r.scrollLeft}});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4)mv=true;if(mv)d.r.scrollLeft=d.l-dx});
+ addEventListener('pointerup',()=>{d=null});
+ G.addEventListener('click',e=>{if(mv&&e.target.closest('.gchips')){e.stopPropagation();e.preventDefault();mv=false}},true);
+ G.addEventListener('wheel',e=>{const r=e.target.closest('.gchips');if(r&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}
 $('#grid').onclick=e=>{if(e.target.closest('#empAdd')){$('#bNewSeries').click();return}const ar=e.target.closest('.sh-ar');if(ar){const r=ar.parentNode.querySelector('.sh-row');r.scrollBy({left:+ar.dataset.dir*Math.max(140,r.clientWidth*.8),behavior:'smooth'});return}const ch=e.target.closest('.gchip');if(ch){gFilt=ch.dataset.f;try{sessionStorage.setItem('cv.gf',gFilt)}catch(_){}renderHome();return}const st=e.target.closest('.stk[data-g]');if(st){const g=st.dataset.g;if(st.dataset.busy)return;if(openG.has(g)){openG.delete(g);saveOG();const fan=st.nextElementSibling?.matches?.('.fan')?st.nextElementSibling:null;st.classList.remove('open');st.setAttribute('aria-expanded','false');if(fan&&!matchMedia('(prefers-reduced-motion:reduce)').matches){st.dataset.busy=1;fan.style.height=fan.offsetHeight+'px';fan.classList.add('closing');requestAnimationFrame(()=>{fan.style.height='0px'});setTimeout(()=>renderHome(),340)}else renderHome()}else{openG.add(g);saveOG();renderHome()}return}const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
   openSP(id)};
 /* 系列展示頁 */
@@ -2116,7 +2123,7 @@ $('#alb').onclick=e=>{
   if(a==='show'){pickedA=null;renderSP();openFull(it);return}
   if(a==='edit'){pickedA=null;renderSP();openItem(it,{sp:true});return}
   if(a==='got'){pickedA=null;markGot(it);return}
-  if(a==='ex'){const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome()});return}
+  if(a==='ex'){pickedA=null;const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome()});return}
   pickedA=pickedA===it.id?null:it.id;renderSP();
 };
 $('#spWant').onclick=$('#spDup').onclick=$('#spNeed').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const it=I().find(i=>i.id===b.dataset.e);if(!it)return;if(VIEW){if(it.file||it.thumb)openFull(it);return}if(!it.demo)openItem(it,{sp:true})};
@@ -2861,7 +2868,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r52';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r53';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
