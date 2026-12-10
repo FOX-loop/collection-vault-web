@@ -1573,7 +1573,9 @@ function nameCv(it,W=480,H=600){const c=document.createElement('canvas');c.width
   let sn=(sr?.name||'').trim();x.textAlign='left';x.font=`700 ${hf}px ${F}`;const sw=W-2*pad-nw;if(x.measureText(sn).width>sw){while(sn&&x.measureText(sn+'…').width>sw)sn=sn.slice(0,-1);sn+='…'}if(big)x.fillText(sn,pad,hy);
   // 品名：從大字開始縮，直到 4 行內放得下
   const nm=(it.name||'?').trim(),bw=W*.76,top=m+hb+H*.06,bh=H-m-H*.08-top;let fs=W*.3,L=[];
-  for(;fs>=W*.055;fs*=.92){x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=4&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break}
+  const mxL=big?4:2,mnF=big?W*.055:W*.15;for(;;fs*=.92){if(fs<mnF)fs=mnF;x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=mxL&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break;if(fs<=mnF)break}
+  // 圖鑑小縮圖最多兩行，超過就省略（完整品名在卡片下方）
+  if(L.length>mxL){L=L.slice(0,mxL);let z=L[mxL-1];while(z&&x.measureText(z+'…').width>bw)z=z.slice(0,-1);L[mxL-1]=z+'…'}
   x.fillStyle='#0d1424';x.textAlign='center';const lh=fs*1.22,cy=top+bh/2;L.forEach((l,i)=>x.fillText(l,W/2,cy+(i-(L.length-1)/2)*lh));
   // 底部小飾線
   x.fillStyle=cl;x.globalAlpha=.5;x.beginPath();x.roundRect(W/2-W*.08,H-m-H*.06,W*.16,H*.012,H*.006);x.fill();x.globalAlpha=1;return c}
@@ -2859,7 +2861,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r51';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r52';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
