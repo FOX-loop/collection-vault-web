@@ -1301,18 +1301,43 @@ function drawBack(ctx,B0,w,h,adj,flipOut){const Q=alQuad(w,h,adj);ctx.save();if(
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const u0=i/n,u1=(i+1)/n,v0=j/n,v1=(j+1)/n,S=(u,v)=>[(1-u)*bw,v*bh];
     const p00=H(u0,v0),p10=H(u1,v0),p11=H(u1,v1),p01=H(u0,v1);drawTri(ctx,B0,S(u0,v0),S(u1,v0),S(u1,v1),p00,p10,p11);drawTri(ctx,B0,S(u0,v0),S(u1,v1),S(u0,v1),p00,p11,p01)}
   ctx.restore()}
-function twoSided(fi,bi,adj){const F=cropAlpha(fi),B0=cropAlpha(bi),a=F.width/F.height,w=a>=1?1:a,h=a>=1?1/a:1,T=.035,N=14;
+// 去背輪廓：取最大的不透明區塊，描外框成多邊形（像素座標）
+function outline(F,max=200){const k=Math.min(1,max/Math.max(F.width,F.height)),W=Math.max(2,Math.round(F.width*k)),H=Math.max(2,Math.round(F.height*k));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(F,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H);for(let i=0;i<W*H;i++)m[i]=d[i*4+3]>128?1:0;
+  // 最大連通區
+  const lab=new Int32Array(W*H);let best=0,bestN=0,id=0;for(let i=0;i<W*H;i++)if(m[i]&&!lab[i]){id++;let n=0;const st=[i];lab[i]=id;
+    while(st.length){const j=st.pop();n++;const px=j%W,py=(j/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const qx=px+dx,qy=py+dy;if(qx<0||qy<0||qx>=W||qy>=H)continue;const q=qy*W+qx;if(m[q]&&!lab[q]){lab[q]=id;st.push(q)}}}
+    if(n>bestN){bestN=n;best=id}}
+  if(!best)return null;const on=(px,py)=>px>=0&&py>=0&&px<W&&py<H&&lab[py*W+px]===best;
+  let s0=-1;for(let i=0;i<W*H;i++)if(lab[i]===best){s0=i;break}
+  const D=[[-1,0],[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1]],sx=s0%W,sy=(s0/W)|0,pts=[[sx,sy]];
+  let cx=sx,cy=sy,bd=0,guard=W*H*4;
+  for(;guard--;){let found=false;for(let t=1;t<=8;t++){const di=(bd+t)%8,nx=cx+D[di][0],ny=cy+D[di][1];if(on(nx,ny)){const pd=(bd+t-1)%8;const bx=cx+D[pd][0],by=cy+D[pd][1];cx=nx;cy=ny;
+      bd=D.findIndex(v=>v[0]===bx-cx&&v[1]===by-cy);found=true;break}}
+    if(!found)break;if(cx===sx&&cy===sy)break;pts.push([cx,cy])}
+  // 簡化（Douglas-Peucker）
+  const dp=(a,e)=>{if(a.length<3)return a;const[A,B]=[a[0],a[a.length-1]];let mi=0,md=0;const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;
+    for(let i=1;i<a.length-1;i++){const dd=Math.abs((B[0]-A[0])*(A[1]-a[i][1])-(A[0]-a[i][0])*(B[1]-A[1]))/L;if(dd>md){md=dd;mi=i}}
+    return md>e?dp(a.slice(0,mi+1),e).slice(0,-1).concat(dp(a.slice(mi),e)):[A,B]};
+  const h=pts.length>>1,P=pts.length>8?dp(pts.slice(0,h+1),1).slice(0,-1).concat(dp(pts.slice(h).concat([pts[0]]),1).slice(0,-1)):pts;
+  return P.length>=3?{P,W,H}:null}
+function twoSided(fi,bi,adj){const F=cropAlpha(fi),B0=cropAlpha(bi),a=F.width/F.height,w=a>=1?1:a,h=a>=1?1/a:1,T=.05;
   const B=document.createElement('canvas');B.width=F.width;B.height=F.height;drawBack(B.getContext('2d'),B0,B.width,B.height,adj,true);
   // 側邊顏色：正面不透明像素的平均色再壓暗
   const s=document.createElement('canvas'),k=Math.min(1,256/Math.max(F.width,F.height));s.width=Math.max(1,Math.round(F.width*k));s.height=Math.max(1,Math.round(F.height*k));const sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(F,0,0,s.width,s.height);
   const d=sx.getImageData(0,0,s.width,s.height).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>128){r+=d[i];g+=d[i+1];b+=d[i+2];n++}n=n||1;
-  sx.globalCompositeOperation='source-in';sx.fillStyle=`rgb(${r/n*.7|0},${g/n*.7|0},${b/n*.7|0})`;sx.fillRect(0,0,s.width,s.height);
+  const side=new THREE.Color(`rgb(${r/n*.8|0},${g/n*.8|0},${b/n*.8|0})`);
   const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
   const mat=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.5,side:THREE.FrontSide,toneMapped:false});
-  const grp=new THREE.Group(),pg=new THREE.PlaneGeometry(w,h);
-  const f=new THREE.Mesh(pg,mat(tex(F)));f.position.z=T/2;const bk=new THREE.Mesh(pg,mat(tex(B)));bk.rotation.y=Math.PI;bk.position.z=-T/2;grp.add(f,bk);
-  const em=new THREE.MeshBasicMaterial({map:tex(s),transparent:true,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});
-  for(let i=1;i<N;i++){const m=new THREE.Mesh(pg,em);m.position.z=-T/2+T*i/N;grp.add(m)}
+  const grp=new THREE.Group(),pg=new THREE.PlaneGeometry(w,h),e=.0015;
+  const f=new THREE.Mesh(pg,mat(tex(F)));f.position.z=T/2+e;const bk=new THREE.Mesh(pg,mat(tex(B)));bk.rotation.y=Math.PI;bk.position.z=-T/2-e;grp.add(f,bk);
+  // 實心側邊：沿去背輪廓擠出厚度（像壓克力立牌／徽章）
+  const o=outline(F);
+  if(o){const sh=new THREE.Shape(o.P.map(([px,py])=>new THREE.Vector2((px+.5)/o.W*w-w/2,h/2-(py+.5)/o.H*h)));
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false,curveSegments:1});geo.translate(0,0,-T/2);
+    const edge=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:side,roughness:.55,metalness:.05}));grp.add(edge)}
+  else{const em=new THREE.MeshBasicMaterial({color:side,side:THREE.DoubleSide,toneMapped:false});for(let i=1;i<14;i++){const m=new THREE.Mesh(pg,em);m.position.z=-T/2+T*i/14;grp.add(m)}}
   grp.userData.cut=true;grp.userData.two=true;return grp}
 async function photoCard(blob,back,adj){
   const img=await blobImg(blob);
@@ -2309,7 +2334,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r11';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r12';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
