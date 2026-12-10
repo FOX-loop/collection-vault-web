@@ -5,14 +5,16 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>收尬意</title>
+<title>收尬意 ShouGaYi</title>
 <meta name="description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="收尬意">
+<meta property="og:site_name" content="收尬意 ShouGaYi">
+<meta name="application-name" content="收尬意 ShouGaYi">
+<meta name="apple-mobile-web-app-title" content="收尬意">
 <meta property="og:title" content="收尬意｜來看我的收藏圖鑑">
 <meta property="og:description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
-<meta property="og:url" content="https://fox-loop.github.io/collection-vault-web/">
-<meta property="og:image" content="https://fox-loop.github.io/collection-vault-web/icons/og.png">
+<meta property="og:url" content="https://fox-loop.github.io/shougayi/">
+<meta property="og:image" content="https://fox-loop.github.io/shougayi/icons/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -781,6 +783,7 @@ body.ads .app{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 button.sw{width:52px;height:32px}button.sw::after{display:none}
 button.sw[aria-checked=true]{background:var(--acc)}
 
+#soon .soon-en{display:block;margin-top:-6px;font-size:14px;letter-spacing:.08em;color:#8a94a6}
 #soon{display:none}html.prelaunch body>*:not(#soon):not(script){display:none!important}html.prelaunch #soon{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 38%,#eef4ff,#fff 60%)}
 .soon-c{text-align:center;padding:24px}.soon-c img{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 40px rgba(47,107,255,.18)}.soon-c h1{margin:22px 0 6px;font-size:34px;font-weight:900;letter-spacing:.04em}.soon-c p{display:inline-block;margin:6px 0 10px;padding:7px 18px;border-radius:99px;background:linear-gradient(135deg,#2f6bff,#16c2e0);color:#fff;font-weight:800;font-size:15px}.soon-c small{display:block;color:var(--mute,#8a96a8);font-weight:700}
 #pSet .ver{margin:18px 0 0;text-align:center;font:700 12px "Space Grotesk",sans-serif;color:#b3bdcc;letter-spacing:.04em}
@@ -1022,8 +1025,8 @@ html:not(.vit) #lMore,html:not(.vit) .nm-pop{display:none}
 (function(){try{var q=new URLSearchParams(location.search),d=q.get('dev');if(d==='1')localStorage.setItem('cv.dev','1');if(d==='0')localStorage.removeItem('cv.dev');
   if(d!==null){q.delete('dev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
   if(/\.github\.io$/.test(location.hostname)&&!/[#&](share|access_token|error)=/.test(location.hash)&&localStorage.getItem('cv.dev')!=='1')document.documentElement.classList.add('prelaunch')}catch(e){}})();</script>
-<div id="soon"><div class="soon-c"><img alt="" src="icons/icon-192.png"><h1>收尬意</h1><p id="soonT">即將推出</p><small id="soonS">你的 3D 收藏圖鑑</small></div></div>
-<script>(function(){if(!document.documentElement.classList.contains('prelaunch'))return;var l=(localStorage.getItem('cv.lang')||navigator.language||'').toLowerCase(),T=/^zh-(cn|sg|hans)/.test(l)?['即将推出','你的 3D 收藏图鉴']:/^zh/.test(l)?null:['Coming soon','Your 3D collection book'];if(T){document.getElementById('soonT').textContent=T[0];document.getElementById('soonS').textContent=T[1]}})();</script>
+<div id="soon"><div class="soon-c"><img alt="" src="icons/icon-192.png"><h1>收尬意</h1><b class="soon-en">ShouGaYi</b><p id="soonT">即將推出</p><small id="soonS">你的 3D 收藏圖鑑</small></div></div>
+<script>(function(){if(!document.documentElement.classList.contains('prelaunch'))return;var l=(localStorage.getItem('cv.lang')||navigator.language||'').toLowerCase(),T=/^zh-(cn|sg|hans)/.test(l)?['即将推出','你的 3D 收藏图鉴']:/^zh/.test(l)?null:['Coming soon','Your 3D Collection Showcase'];if(T){document.getElementById('soonT').textContent=T[0];document.getElementById('soonS').textContent=T[1]}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
 <div id="shLoad"><img alt="" src="icons/icon-192.png"><i></i><b id="shLoadT">載入中…</b><a class="sh-cta" id="shCta2" hidden href="./"><img alt="" src="icons/icon-192.png"><span>用"收尬意"打造你的圖鑑!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
 <button type="button" id="upPill" class="up-pill" hidden><svg class="up-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24.5" class="bg"/><circle cx="28" cy="28" r="24.5" class="fg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span id="upTxt"></span><svg class="up-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><svg class="up-er" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg><b class="up-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b><em class="up-tip" id="upTip"></em></button>
@@ -2878,7 +2881,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r59';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r60';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
