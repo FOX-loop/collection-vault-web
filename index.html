@@ -1307,6 +1307,7 @@ class Viewer{
   setTurbo(on){this.turbo=on;const c=this.ctl,v0=c.autoRotateSpeed,v1=on?160:1.8,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
     const st=()=>{const k=Math.min(1,(performance.now()-T)/(on?900:600)),e=on?k*k:1-Math.pow(1-k,3);c.autoRotateSpeed=v0+(v1-v0)*e;if(k<1)this.tq=requestAnimationFrame(st);else c.autoRotate=this.spin()};st()}
   set(o){
+    if(this.turbo){this.turbo=false;cancelAnimationFrame(this.tq);this.ctl.autoRotateSpeed=1.8}
     this.still=!!o?.userData?.still;this.two=!!o?.userData?.two;clearTimeout(this.t);this.ctl.autoRotate=this.spin();
     if(o){const an=this.r.capabilities.getMaxAnisotropy();o.traverse(m=>{for(const mt of [].concat(m.material||[]))for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','specularColorMap','specularIntensityMap'])if(mt[k]){mt[k].anisotropy=an;mt[k].needsUpdate=true}})}this.ctl.autoRotate=this.spin();clearTimeout(this.t);
     if(o?.userData?.gs&&!this.spark&&sparkMod){this.spark=new sparkMod.SparkRenderer({renderer:this.r});this.scene.add(this.spark)}
@@ -2881,7 +2882,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r62';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r63';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
