@@ -2324,7 +2324,7 @@ async function driveUpload(tok,blob,name,id,exp,onp){const ap={appProperties:{ex
   return nid}
 const driveMeta=(tok,id,exp)=>xhr('PATCH',`https://www.googleapis.com/drive/v3/files/${id}`,tok,JSON.stringify({appProperties:{exp:String(exp||0)}}),'application/json');
 // 分享內容指紋：內容沒變就只更新期限，不重新上傳
-const shFp=sel=>[...sel].filter(([,v])=>v.size).sort().map(([k,v])=>{const sr=series.find(x=>x.id===k)||{};return [k,sr.name,sr.total,sr.color,...items.filter(i=>v.has(i.id)).map(i=>[i.id,i.name,i.date,i.file?.size,i.back?.size,(i.thumb||'').length,i.rot,i.sz,i.want,i.dup,i.slot].join(',')),...items.filter(i=>i.seriesId===k&&!i.want&&!v.has(i.id)).map(i=>'g'+[i.id,i.slot,i.date].join(','))].join(';')}).join('|')+'|'+(prof().name||'');
+const shFp=sel=>[...sel].filter(([,v])=>v.size).sort().map(([k,v])=>{const sr=series.find(x=>x.id===k)||{};return [k,sr.name,sr.total,sr.color,...items.filter(i=>v.has(i.id)).map(i=>[i.id,i.name,i.date,i.file?.size,i.back?.size,(i.thumb||'').length,i.rot,i.sz,i.want,i.dup,i.slot,JSON.stringify(i.px||0),JSON.stringify(i.backAdj||0),i.note||''].join(',')),...items.filter(i=>i.seriesId===k&&!i.want&&!v.has(i.id)).map(i=>'g'+[i.id,i.slot,i.date].join(','))].join(';')}).join('|')+'|'+(prof().name||'');
 /* 分享前選擇：整個系列、部分藏品、或多個系列。同樣的選擇沿用同一個連結（覆蓋更新），不同選擇是不同連結 */
 let shSel=new Map(),shOpen=new Set(),shExp='7d';const SH_MAX=20,SH_DUR={'1h':36e5,'1d':864e5,'7d':6048e5,'0':0};
 const shAll=sid=>items.filter(i=>i.seriesId===sid);
@@ -2680,7 +2680,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r35';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r36';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
