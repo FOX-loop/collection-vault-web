@@ -1299,7 +1299,10 @@ class Viewer{
   home(){const c=this.cam,t=this.ctl.target,p0=c.position.clone(),q0=t.clone(),p1=new THREE.Vector3(0,.15,3.4),T=performance.now();this.ctl.autoRotate=false;clearTimeout(this.t);
     const step=()=>{const k=Math.min(1,(performance.now()-T)/350),e=1-Math.pow(1-k,3);c.position.lerpVectors(p0,p1,e);t.lerpVectors(q0,new THREE.Vector3(),e);if(k<1)requestAnimationFrame(step);else this.t=setTimeout(()=>{this.ctl.autoRotate=this.spin()},3000)};step()}
   size(){const w=this.host.clientWidth||1,h=this.host.clientHeight||1;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
-  spin(){return !reduce&&!this.still&&(!this.noSpin||this.two)}
+  spin(){return !reduce&&(!!this.turbo||!this.still&&(!this.noSpin||this.two))}
+  // 彩蛋：高速旋轉（約 1.5 秒一圈，看得出是什麼），速度用緩動加減速
+  setTurbo(on){this.turbo=on;const c=this.ctl,v0=c.autoRotateSpeed,v1=on?40:1.2,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
+    const st=()=>{const k=Math.min(1,(performance.now()-T)/(on?900:600)),e=on?k*k:1-Math.pow(1-k,3);c.autoRotateSpeed=v0+(v1-v0)*e;if(k<1)this.tq=requestAnimationFrame(st);else c.autoRotate=this.spin()};st()}
   set(o){
     this.still=!!o?.userData?.still;this.two=!!o?.userData?.two;clearTimeout(this.t);this.ctl.autoRotate=this.spin();
     if(o){const an=this.r.capabilities.getMaxAnisotropy();o.traverse(m=>{for(const mt of [].concat(m.material||[]))for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','specularColorMap','specularIntensityMap'])if(mt[k]){mt[k].anisotropy=an;mt[k].needsUpdate=true}})}this.ctl.autoRotate=this.spin();clearTimeout(this.t);
@@ -2875,7 +2878,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r55';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r56';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2885,6 +2888,12 @@ const APP_VER='2026.12.10-r55';$('#appVer').textContent='v'+APP_VER;
   $('#status').textContent=ok?'':t('暫存模式');$('#status').hidden=ok;
   window.__store=()=>{const g=typeof gaOn!=='undefined'&&gaOn,in_=g&&GAuth.linked();$('#storeNote').textContent=!ok?t('這個瀏覽器不能長期存資料，重新整理後藏品會消失。'):in_?t('已登入 Google，藏品會自動備份到你的雲端硬碟，並在其他裝置同步。'):g?t('目前資料只存在這個瀏覽器。登入 Google 即可自動備份與同步；不登入的話，換裝置前請先匯出備份。'):t('這個版本沒有雲端備份，資料只存在這個瀏覽器。到網頁版登入 Google 才能自動備份與同步，搬資料可以用匯出／匯入。');};window.__store();
   main=VITRINE?new Viewer($('#mainView'),{fill:1.12,base:-.5}):new Viewer($('#mainView'),{fill:1.3});
+  // 首頁展台：連點兩下高速旋轉，再點一下恢復
+  {const el=main.r.domElement;let d=null,last=0;el.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,t:performance.now()}});
+   el.addEventListener('pointerup',e=>{if(!d||!main.obj)return;const tap=Math.hypot(e.clientX-d.x,e.clientY-d.y)<10&&performance.now()-d.t<350;d=null;if(!tap)return;const now=performance.now();
+     if(main.turbo){main.setTurbo(false);last=0;return}
+     if(now-last<350){main.setTurbo(true);last=0;try{navigator.vibrate?.(15)}catch(_){}}else last=now});
+   el.addEventListener('dblclick',e=>e.preventDefault())}
   if(VITRINE&&main.ctl){const a=Math.atan2(3.4,.15);Object.assign(main.ctl,{minPolarAngle:a,maxPolarAngle:a,enableZoom:false})}
   if(shId){try{await openShared(shId)}catch(e){console.warn(e);VIEW=true;document.documentElement.classList.add('viewer');const em=e?.expired?t('這個分享已過期'):t('找不到這個分享，可能已被移除');$('#mainMsg').textContent=em;document.documentElement.classList.remove('sharing');$('#shLoad').classList.add('bad');$('#shLoadT').textContent=em;$('#shCta2').href=location.pathname;$('#shCta2').hidden=false;document.documentElement.classList.add('sharing')}}
   else{await reload();BOOTED=true;if(window.__afterShare){window.__afterShare=0;setTimeout(()=>{if(realI().some(i=>!i.want))linkPick()},400)}Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);setTimeout(()=>cleanArv().catch(()=>{}),6000);
