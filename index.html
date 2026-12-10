@@ -1565,7 +1565,7 @@ async function arWeb(it){
   const r=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);r.xr.enabled=true;r.xr.setFramebufferScaleFactor(.8);
   // AR 期間暫停其他 3D 畫面，省下 GPU
   const paused=[main,fullV,pv,ed].filter(v=>v?.live);paused.forEach(v=>v.live=false);const resume=()=>paused.forEach(v=>{if(!v.live){v.live=true;v.loop()}});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
-  try{ses=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:ui}})}catch(e){r.dispose();resume();throw Object.assign(new Error('ar'),{cv:'ar'})}
+  try{ses=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:ui}})}catch(e){r.dispose();resume();throw Object.assign(new Error('ar'),{cv:'ar'})}
   ui.hidden=false;msg.textContent='';
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
   sc.add(new THREE.HemisphereLight(0xffffff,0x888888,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(.5,2,.8);sc.add(dl);
@@ -1577,11 +1577,14 @@ async function arWeb(it){
   // 手指點／拖的位置也做 hit-test：點地面＝放到那裡，按住拖＝跟著手指移動
   const tts=ses.requestHitTestSourceForTransientInput?await ses.requestHitTestSourceForTransientInput({profile:'generic-touchscreen'}).catch(()=>null):null;
   const front=()=>{const c=r.xr.getCamera(),p=new THREE.Vector3(),q=new THREE.Quaternion();c.matrixWorld.decompose(p,q,new THREE.Vector3());const f=new THREE.Vector3(0,0,-1).applyQuaternion(q);f.y=0;if(f.lengthSq()<1e-4)f.set(0,0,-1);f.normalize();model.position.copy(p).addScaledVector(f,.5);model.position.y=p.y-.35;model.visible=true;onSurf=false};
-  let onSurf=false,surfY=null;const putAt=v=>{model.position.copy(v);model.visible=true;seen=true;onSurf=true;surfY=v.y};
+  let onSurf=false,surfY=null;const putAt=v=>{model.position.copy(v);model.visible=true;seen=true;onSurf=true;surfY=v.y;anchor?.delete?.();anchor=null};
+  // 放好後用 ARCore 錨點固定，追蹤修正時模型跟著真實位置，不會飄
+  let anchor=null,anchorReq=0;const pin2=(fr,v)=>{if(!fr?.createAnchor||!v)return;const id=++anchorReq;try{fr.createAnchor(new XRRigidTransform({x:v.x,y:v.y,z:v.z}),r.xr.getReferenceSpace()).then(a=>{if(id!==anchorReq){a.delete?.();return}anchor?.delete?.();anchor=a}).catch(()=>{})}catch(_){}};
   // 手指的射線打到「目前地面高度」的水平面：transient hit-test 沒結果時也能點哪放哪
   const rayFloor=(fr,src)=>{const ps=fr.getPose(src.targetRaySpace,r.xr.getReferenceSpace());if(!ps)return null;const o=ps.transform.position,q=ps.transform.orientation,d=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion(q.x,q.y,q.z,q.w));const y=surfY??(model?model.position.y:o.y-.35);if(d.y>-1e-3)return null;const k=(y-o.y)/d.y;if(k<=0||k>8)return null;return new THREE.Vector3(o.x+d.x*k,y,o.z+d.z*k)};
   let seen=false;const T0=performance.now();
-  ses.addEventListener('select',e=>{if(!model||multi)return;let v=lastP;if(!v){try{v=rayFloor(e.frame,e.inputSource)}catch(_){}}if(v)putAt(v);else if(ret.visible)putAt(new THREE.Vector3().setFromMatrixPosition(ret.matrix))});
+  ses.addEventListener('select',e=>{if(!model||multi)return;let v=lastP;if(!v){try{v=rayFloor(e.frame,e.inputSource)}catch(_){}}if(!v&&ret.visible)v=new THREE.Vector3().setFromMatrixPosition(ret.matrix);if(v){putAt(v);pin2(e.frame,v)}});
+  ses.addEventListener('selectend',e=>{if(model&&onSurf&&!anchor)pin2(e.frame,model.position.clone())});
   // 一指：移動（交給 transient hit-test）；兩指：捏合縮放＋旋轉
   let nT=0,pin=null,base=0;const pct=document.createElement('div');pct.className='ar-pct';ui.append(pct);let pctT=0;
   const tw=e=>{const [a,b]=e.touches;return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}};
@@ -1590,15 +1593,16 @@ async function arWeb(it){
     pct.textContent=Math.round(k*100)+'%';pct.classList.add('on');clearTimeout(pctT);pctT=setTimeout(()=>pct.classList.remove('on'),900)}},{passive:true});
   ui.addEventListener('touchend',e=>{nT=e.touches.length;if(nT<2)pin=null},{passive:true});
   ui.addEventListener('touchcancel',()=>{nT=0;pin=null},{passive:true});
-  let multi=false,lastP=null,t1=0,spin=false,tPrev=0;$('#arX').addEventListener('beforexrselect',e=>e.preventDefault());
+  let multi=false,lastP=null,t1=0,spin=false,tPrev=0,act1=0;$('#arX').addEventListener('beforexrselect',e=>e.preventDefault());
   const sb=$('#arSpin');sb.classList.remove('on');sb.setAttribute('aria-pressed','false');sb.addEventListener('beforexrselect',e=>e.preventDefault());sb.onclick=()=>{spin=!spin;sb.classList.toggle('on',spin);sb.setAttribute('aria-pressed',String(spin))};
-  r.setAnimationLoop((tm,fr)=>{try{if(fr){const h=fr.getHitTestResults(hts);const pose=h.length&&h[0].getPose(r.xr.getReferenceSpace());if(pose){ret.matrix.fromArray(pose.transform.matrix);ret.visible=!onSurf;if(model&&!onSurf&&(!seen||!model.visible||performance.now()-T0<9000))putAt(new THREE.Vector3().setFromMatrixPosition(ret.matrix))}else ret.visible=false;
-      if(model){const srcs=[...ses.inputSources].filter(x=>x.targetRayMode==='screen'),act=srcs.length;if(act>1||nT>1||pin){multi=true;lastP=null}else if(!act&&!nT){multi=false;t1=0;lastP=null}if(act===1&&!t1)t1=tm;
+  r.setAnimationLoop((tm,fr)=>{try{if(fr){const h=fr.getHitTestResults(hts);const pose=h.length&&h[0].getPose(r.xr.getReferenceSpace());if(pose){ret.matrix.fromArray(pose.transform.matrix);ret.visible=!onSurf;if(model&&!onSurf&&(!seen||!model.visible||performance.now()-T0<9000)){const v=new THREE.Vector3().setFromMatrixPosition(ret.matrix);putAt(v);pin2(fr,v)}}else ret.visible=false;
+      if(model){const srcs=[...ses.inputSources].filter(x=>x.targetRayMode==='screen'),act=srcs.length;act1=act;if(act>1||nT>1||pin){multi=true;lastP=null}else if(!act&&!nT){multi=false;t1=0;lastP=null}if(act===1&&!t1)t1=tm;
         if(!multi&&act===1){let v=null;if(tts){const tr=fr.getHitTestResultsForTransientInput(tts);const x=tr[0];const p2=x?.results[0]?.getPose(r.xr.getReferenceSpace());if(p2)v=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z)}
           if(!v)v=rayFloor(fr,srcs[0]);if(v){lastP=v;if(tm-t1>120)putAt(v)}}}}
+    if(anchor&&model&&!(act1>0)){const ap=fr?.getPose(anchor.anchorSpace,r.xr.getReferenceSpace());if(ap){const q=ap.transform.position;model.position.set(q.x,q.y,q.z);surfY=q.y}}
     if(spin&&model&&!pin&&tPrev)model.rotation.y+=Math.min(.1,(tm-tPrev)/1000)*1.2;tPrev=tm;
     if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
-  const end=()=>{resume();setTimeout(()=>dispatchEvent(new Event('arend')),0);r.setAnimationLoop(null);hts.cancel?.();tts?.cancel?.();pct.remove();ui.hidden=true;sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose();r.dispose()};
+  const end=()=>{resume();anchor?.delete?.();setTimeout(()=>dispatchEvent(new Event('arend')),0);r.setAnimationLoop(null);hts.cancel?.();tts?.cancel?.();pct.remove();ui.hidden=true;sc.traverse(m=>{m.geometry?.dispose();[].concat(m.material||[]).forEach(x=>{x.map?.dispose();x.dispose()})});pm.dispose();r.dispose()};
   ses.addEventListener('end',end,{once:true});$('#arX').onclick=()=>ses.end();
 }
 $('#bAR').onclick=async()=>{const it=arIt;if(!it)return;$('#bAR').disabled=true;
@@ -2535,7 +2539,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r25';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r26';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
