@@ -784,6 +784,7 @@ button.sw[aria-checked=true]{background:var(--acc)}
 #arUi #arSpin{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;pointer-events:auto}#arUi #arSpin.on{background:#2f6bff;color:#fff}#arUi #arSpin.on svg{animation:cutSp 2s linear infinite}
 #arUi small{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .fv-top #bAR{pointer-events:auto}
+.sh-g.sh-hl>button:first-child{animation:shHl 1.4s ease-out}@keyframes shHl{0%,40%{box-shadow:0 0 0 3px rgba(47,107,255,.45)}100%{box-shadow:0 0 0 3px rgba(47,107,255,0)}}
 .px-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.px-row[hidden]{display:none}
 .px-row>span{font-size:13px;font-weight:700;color:var(--mute);min-width:64px}
 .px-row .seg{display:flex;gap:2px;margin:0;padding:3px;border-radius:99px;background:#f1f5fb}
@@ -2396,7 +2397,9 @@ function cardFor(){let sid=spS&&$('#pSeries').classList.contains('on')?spS:null;
 $('#lkMenu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;e.stopPropagation();lmSet(false);if(b.dataset.m==='card'){cardFor();return}if(GAuth.linked())linkPick();else GAuth.login('share').catch(()=>{})};
 document.addEventListener('pointerdown',e=>{if(!$('#lkMenu').hidden&&!e.target.closest('#lkMenu,#spLink'))lmSet(false)},true);
 $('#spLink').onclick=e=>{if(upBusy){$('#upPill').click();return}if(typeof GAuth!=='undefined'&&GAuth.linked()){linkPick();return}e?.stopPropagation?.();if(!gaOn){cardFor();return}lmSet($('#lkMenu').hidden)};
-function linkPick(){shSel=new Map();shOpen=new Set();if(spS&&$('#pSeries').classList.contains('on')){const l=shAll(spS).slice(0,SH_MAX);shSel.set(spS,new Set(l.map(i=>i.id)))}$('#lkMsg').hidden=true;renderShare();$('#dSh').showModal()};
+function linkPick(){shSel=new Map();shOpen=new Set();if(spS&&$('#pSeries').classList.contains('on')){const l=shAll(spS).slice(0,SH_MAX);shSel.set(spS,new Set(l.map(i=>i.id)))}$('#lkMsg').hidden=true;renderShare();$('#dSh').showModal();shFocus()};
+// 從系列頁開啟：把預設勾選的系列（連同它的分類標題）捲到清單最上面
+function shFocus(){const L=$('#lkList');L.scrollTop=0;const id=[...shSel.keys()][0];if(!id)return;const row=L.querySelector(`[data-s="${CSS.escape(id)}"]`)?.closest('.sh-g');if(!row)return;let el=row;const pr=row.previousElementSibling;if(pr?.classList.contains('pk-gh'))el=pr;requestAnimationFrame(()=>{const sc=[L,...(function*(){let e=L.parentElement;while(e){yield e;e=e.parentElement}})()].find(e=>e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))||L;sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-6;row.classList.add('sh-hl');setTimeout(()=>row.classList.remove('sh-hl'),1400)})}
 $('#lkExp').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;shExp=b.dataset.e;renderShare()};
 $('#dSh').addEventListener('click',e=>{if(e.target===$('#dSh'))$('#dSh').close()});
 $('#lkList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -2740,7 +2743,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
   for(const i of items.filter(i=>ids.has(i.seriesId)))await store.del('items',i.id);for(const x of ss)await store.del('series',x.id);
   cur.sh=cur.sh.filter(id=>!ids.has(id));if(ids.has(cur.s)){cur.s=cur.sh[0]||null;cur.i=null}save();if(gFilt===gdG)gFilt='';$('#dGrp').close();main&&(main.showing=null);await reload()};
 /* ---------- 啟動 ---------- */
-const APP_VER='2026.12.10-r42';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r43';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
