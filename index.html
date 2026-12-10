@@ -965,9 +965,9 @@ html.vit:root[data-light=night] .hm-stick .plank{display:none}
 html.vit:root[data-light=night] .hm-stick .plinth b{background:linear-gradient(90deg,#2a3140,#4a5163 45%,#232a38)}
 html.vit:root[data-light=night] .hm-stick .plinth::before{background:radial-gradient(ellipse at 50% 40%,#fff4d8 0%,#a89c80 55%,#5d5a55 100%);box-shadow:0 0 26px rgba(255,232,180,.35)}
 html.vit:root[data-light=night] .hm-stick .plinth::after{background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
-html.vit .hm-stick .label{margin:14px auto 0;width:fit-content;max-width:100%;padding:10px 18px 11px 14px;border-radius:14px;background:#fff;border-left:4px solid var(--cur);box-shadow:0 8px 20px rgba(11,18,32,.07),inset 0 0 0 1px rgba(11,18,32,.05);transition:background .3s,padding .3s}
+html.vit .hm-stick .label{margin:14px auto 0;width:fit-content;max-width:min(100%,340px);min-width:0;padding:10px 18px 11px 14px;border-radius:14px;background:#fff;border-left:4px solid var(--cur);box-shadow:0 8px 20px rgba(11,18,32,.07),inset 0 0 0 1px rgba(11,18,32,.05);transition:background .3s,padding .3s}
 html.vit .hm-stick .label h1{font-size:22px;line-height:1.2}
-html.vit .hm-stick .meta{gap:0;margin-top:4px}
+html.vit .hm-stick .meta{gap:0;margin-top:4px;flex-wrap:nowrap;min-width:0}html.vit .hm-stick .label p{min-width:0;flex:none;white-space:nowrap}html.vit .hm-stick #lProg{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block}html.vit .hm-stick .label h1{overflow-wrap:anywhere}
 html.vit .hm-stick .label p{background:none!important;border:0!important;padding:0;border-radius:0;font-size:12.5px;font-weight:700;color:var(--mute)}
 html.vit .hm-stick .label p+p:not([hidden])::before{content:"·";margin:0 7px;color:#c3cad6}
 html.vit .hm-stick.mini .label{background:none;box-shadow:none;border-left-color:transparent;padding:0 8px}
@@ -1558,7 +1558,7 @@ function renderHome(){
   $('#lSeries').textContent=s?((s.group||'').trim()||s.name):(noshow?t('選擇展示系列'):'');$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
   $('#lName').textContent=it?it.name:(s?t('這個系列還沒有藏品'):'');
   const p=s?prog(s):{n:0,t:0,p:0};
-  $('#lProg').textContent=s?(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n})):'';$('#lProg').hidden=!s;$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
+  $('#lProg').textContent=s?(VITRINE?s.name:(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n}))):'';$('#lProg').hidden=!s;$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
   $('#arc').style.strokeDashoffset=String(100-p.p*100);$('#arc').style.display=p.t&&p.n?'':'none';
   $('#bPrev').hidden=$('#bNext').hidden=list.length<2;
   $('#strip').innerHTML=list.length>1?list.map(x=>`<button aria-label="${esc(x.name)}" data-i="${esc(x.id)}" class="${x===it?'on':''}" style="${bg(thumb(x))};--lc:${esc(S().find(y=>y.id===x.seriesId)?.color||'#2f6bff')}"></button>`).join(''):'';requestAnimationFrame(()=>{fitStage();stripFocus(true)});
@@ -2770,7 +2770,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r45';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r46';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
