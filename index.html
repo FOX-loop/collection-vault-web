@@ -1834,8 +1834,8 @@ async function arWeb(it){
   // 手指的射線打到「目前地面高度」的水平面：transient hit-test 沒結果時也能點哪放哪
   const rayFloor=(fr,src)=>{const ps=fr.getPose(src.targetRaySpace,r.xr.getReferenceSpace());if(!ps)return null;const o=ps.transform.position,q=ps.transform.orientation,d=new THREE.Vector3(0,0,-1).applyQuaternion(new THREE.Quaternion(q.x,q.y,q.z,q.w));const y=surfY??(model?model.position.y:o.y-.35);if(d.y>-1e-3)return null;const k=(y-o.y)/d.y;if(k<=0||k>8)return null;return new THREE.Vector3(o.x+d.x*k,y,o.z+d.z*k)};
   let seen=false;const T0=performance.now();
-  ses.addEventListener('select',e=>{if(!model||multi)return;let v=lastP;if(!v){try{v=rayFloor(e.frame,e.inputSource)}catch(_){}}if(!v&&ret.visible)v=new THREE.Vector3().setFromMatrixPosition(ret.matrix);if(v){putAt(v);pin2(e.frame,v)}});
-  ses.addEventListener('selectend',e=>{if(model&&onSurf&&!anchor)pin2(e.frame,model.position.clone())});
+  ses.addEventListener('select',e=>{if(!model||multi||uiT)return;let v=lastP;if(!v){try{v=rayFloor(e.frame,e.inputSource)}catch(_){}}if(!v&&ret.visible)v=new THREE.Vector3().setFromMatrixPosition(ret.matrix);if(v){putAt(v);pin2(e.frame,v)}});
+  ses.addEventListener('selectend',e=>{if(model&&onSurf&&!anchor&&!uiT)pin2(e.frame,model.position.clone())});
   // 一指：移動（交給 transient hit-test）；兩指：捏合縮放＋旋轉
   let nT=0,pin=null,base=0;const pct=document.createElement('div');pct.className='ar-pct';ui.append(pct);let pctT=0;
   const tw=e=>{const [a,b]=e.touches;return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}};
@@ -1845,13 +1845,16 @@ async function arWeb(it){
   ui.addEventListener('touchend',e=>{nT=e.touches.length;if(nT<2)pin=null},{passive:true});
   ui.addEventListener('touchcancel',()=>{nT=0;pin=null},{passive:true});
   let multi=false,lastP=null,t1=0,spin=false,tPrev=0,act1=0;$('#arX').addEventListener('beforexrselect',e=>e.preventDefault());
+  // 手指從下方工具列／按鈕開始按：這次觸碰不拿來移動或放置模型
+  let uiT=false,uiTt=0;const uiOn=e=>{if(e.target.closest('#fxBar,#fxEye,#arX,#arSpin,#fxUi button,#fxUi input')){uiT=true;clearTimeout(uiTt)}},uiOff=()=>{clearTimeout(uiTt);uiTt=setTimeout(()=>{uiT=false},350)};
+  $('#arUi').addEventListener('pointerdown',uiOn,true);addEventListener('pointerup',uiOff,true);addEventListener('pointercancel',uiOff,true);ses.addEventListener('end',()=>{$('#arUi').removeEventListener('pointerdown',uiOn,true);removeEventListener('pointerup',uiOff,true);removeEventListener('pointercancel',uiOff,true)});
   const sb=$('#arSpin');sb.classList.remove('on');sb.setAttribute('aria-pressed','false');sb.addEventListener('beforexrselect',e=>e.preventDefault());sb.onclick=()=>{spin=!spin;sb.classList.toggle('on',spin);sb.setAttribute('aria-pressed',String(spin))};
   // 追蹤中斷（太近、太糊、表面沒紋理）時 ARCore 只能猜位置，模型會亂飄：先藏起來，恢復後再顯示
   let lost=false,lostT=0;
   r.setAnimationLoop((tm,fr)=>{try{if(fr){const vp=fr.getViewerPose(r.xr.getReferenceSpace()),ls=!vp||vp.emulatedPosition;
       if(ls!==lost){lost=ls;lostT=tm;if(!ls)msg.textContent=''}if(lost&&tm-lostT>400)msg.textContent=t('追蹤不穩，手機拿遠一點、慢慢移動');const h=fr.getHitTestResults(hts);const pose=h.length&&h[0].getPose(r.xr.getReferenceSpace());if(pose){ret.matrix.fromArray(pose.transform.matrix);ret.visible=!onSurf;if(model&&!onSurf&&(!seen||!model.visible||performance.now()-T0<9000)){const v=new THREE.Vector3().setFromMatrixPosition(ret.matrix);putAt(v);pin2(fr,v)}}else ret.visible=false;
       if(model){const srcs=[...ses.inputSources].filter(x=>x.targetRayMode==='screen'),act=srcs.length;act1=act;if(act>1||nT>1||pin){multi=true;lastP=null}else if(!act&&!nT){multi=false;t1=0;lastP=null}if(act===1&&!t1)t1=tm;
-        if(!multi&&act===1){let v=null;if(tts){const tr=fr.getHitTestResultsForTransientInput(tts);const x=tr[0];const p2=x?.results[0]?.getPose(r.xr.getReferenceSpace());if(p2)v=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z)}
+        if(!multi&&act===1&&!uiT){let v=null;if(tts){const tr=fr.getHitTestResultsForTransientInput(tts);const x=tr[0];const p2=x?.results[0]?.getPose(r.xr.getReferenceSpace());if(p2)v=new THREE.Vector3(p2.transform.position.x,p2.transform.position.y,p2.transform.position.z)}
           if(!v)v=rayFloor(fr,srcs[0]);if(v){lastP=v;if(tm-t1>120)putAt(v)}}}}
     if(model&&onSurf)model.visible=!(lost&&tm-lostT>250);
     if(anchor&&model&&!(act1>0)){const ap=fr?.getPose(anchor.anchorSpace,r.xr.getReferenceSpace());if(ap){const q=ap.transform.position;model.position.set(q.x,q.y,q.z);surfY=q.y}}
@@ -2882,7 +2885,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r63';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r64';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
