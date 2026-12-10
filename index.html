@@ -524,6 +524,9 @@ dialog.share{max-width:440px}
 .slot .got-b:active{transform:scale(.96)}
 #spLk{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:#eef3ff;color:#2f6bff}#spLk svg{width:20px;height:20px}
 html.viewer #spLk,body:not(.has-items) #spLk{display:none!important}
+#spAdd{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#00c2ff);color:#fff;box-shadow:0 6px 14px rgba(47,107,255,.3)}#spAdd svg{width:20px;height:20px}
+html.viewer #spAdd,#spAdd[hidden]{display:none!important}
+body:has(#pSeries.on) #bAdd,body:has(#pSeries.on) #addMenu{display:none!important}
 body:has(#pSeries.on) nav div>#toHome,body:has(#pSeries.on) nav div>#spLink{display:none!important}
 #undoBar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translate(-50%,20px);display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:10px 10px 10px 18px;border-radius:99px;background:#0b1220;color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 28px rgba(11,18,32,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:60}
 #undoBar{width:max-content}
@@ -996,7 +999,7 @@ html.vit .wave{color:color-mix(in srgb,var(--cur) 35%,#e3e9f3)!important}
 html.vit .hm-stick .nm-row{display:flex;align-items:center;gap:6px;min-width:0;position:relative}
 html.vit .hm-stick .nm-row h1{flex:0 1 auto;min-width:0}
 html.vit #pHome.nmcard .hm-stick .nm-row{display:none}
-#pSeries{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
+#pSeries{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #lMore{flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--cur) 14%,#f1f4f9);color:color-mix(in srgb,var(--cur) 70%,#0b1220)}#lMore[hidden]{display:none}#lMore svg{width:15px;height:15px}
 .nm-pop{position:absolute;left:-4px;bottom:calc(100% + 10px);z-index:20;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:10px 14px;border-radius:14px;background:#0b1220;color:#fff;font-size:15px;font-weight:800;line-height:1.4;white-space:normal;overflow-wrap:anywhere;box-shadow:0 10px 26px rgba(11,18,32,.28)}
 .nm-pop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#0b1220}.nm-pop[hidden]{display:none}
@@ -1077,7 +1080,7 @@ html:not(.vit) #lMore,html:not(.vit) .nm-pop{display:none}
       <dl class="alb-stats" id="spStats"></dl>
     </div>
     <div class="need" id="spNeed" hidden><div class="nd miss"><div class="nd-h"><b>還缺</b><span id="ndMissN"></span></div><div class="nd-c" id="ndMiss"></div></div><div class="nd dup"><div class="nd-h"><b>可交換</b><span id="ndDupN"></span></div><div class="nd-c" id="ndDup"></div></div></div>
-    <div class="sh"><h2>圖鑑</h2><div class="alb-tools"><button id="spLk" aria-label="分享連結"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button><button id="spShare" aria-label="製作分享卡"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> 分享卡</button></div></div>
+    <div class="sh"><h2>圖鑑</h2><div class="alb-tools"><button type="button" id="spAdd" aria-label="新增收藏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="spLk" aria-label="分享連結"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button><button id="spShare" aria-label="製作分享卡"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> 分享卡</button></div></div>
     <div class="alb" id="alb"></div>
     <div class="sh wl-h" hidden><h2>想要</h2></div>
     <div class="chips" id="spWant" hidden></div>
@@ -2063,6 +2066,7 @@ $('#grid').onclick=e=>{if(e.target.closest('#empAdd')){$('#bNewSeries').click();
 /* 系列展示頁 */
 let spS=null,pickedA=null;
 function openSP(id){spS=id;pickedA=null;go('pSeries');renderSP()}
+$('#spAdd').onclick=()=>{const sr=S().find(x=>x.id===spS);if(!sr||sr.ex||VIEW)return;const e=$('#alb .slot[data-empty]');if(e){e.click();return}cur.s=spS;openItem(null,{sp:true})};
 function spData(){const s=S().find(x=>x.id===spS);if(!s)return null;const l=inS(s.id),q=prog(s),ds=l.map(i=>i.date).filter(Boolean).sort();return {s,l,q,sl:slotsOf(s,l),first:ds[0],last:ds[ds.length-1]}}
 function slotsOf(s,l){const n=Math.max(s.total||0,l.length),out=Array(n).fill(null),rest=[];for(const i of l){const k=(i.slot|0)-1;if(k>=0&&k<n&&!out[k])out[k]=i;else rest.push(i)}let k=0;for(const i of rest){while(out[k])k++;out[k]=i}return out}
 
@@ -2078,7 +2082,7 @@ function celebrate(sid){const s=S().find(x=>x.id===sid);confetti(s?.color);}
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.4 1.1 4.1 2.3h3C14.2 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>';
 function renderSP(){
   const d=spData();if(!d){go('pHome');return}const {s,l,q}=d;
-  document.documentElement.style.setProperty('--cur',col(s.id));
+  document.documentElement.style.setProperty('--cur',col(s.id));$('#spAdd').hidden=!!s.ex;
   $('#pSeries').style.setProperty('--acc',s.color||'');$('#spArc').style.stroke=s.color||'';$('#spArc').style.filter=s.color?`drop-shadow(0 0 5px ${s.color}80)`:'';
   $('#spName').textContent=s.name;$('#spCount').textContent=(grpOf(s)?grpOf(s)+'・':'')+(q.t?t('{n} / {t} 件',{n:q.n,t:q.t}):t('{n} 件藏品',{n:q.n}));
   $('#spEdit').hidden=!!(s.demo||s.ex);$('#spExDel').hidden=!s.ex;
@@ -2868,7 +2872,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r53';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r54';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
