@@ -1848,7 +1848,9 @@ async function arWeb(it){
   // 手指從下方工具列／按鈕開始按：這次觸碰不拿來移動或放置模型
   let uiT=false,uiTt=0;const uiOn=e=>{if(e.target.closest('#fxBar,#fxEye,#arX,#arSpin,#fxUi button,#fxUi input')){uiT=true;clearTimeout(uiTt)}},uiOff=()=>{clearTimeout(uiTt);uiTt=setTimeout(()=>{uiT=false},350)};
   $('#arUi').addEventListener('pointerdown',uiOn,true);addEventListener('pointerup',uiOff,true);addEventListener('pointercancel',uiOff,true);ses.addEventListener('end',()=>{$('#arUi').removeEventListener('pointerdown',uiOn,true);removeEventListener('pointerup',uiOff,true);removeEventListener('pointercancel',uiOff,true)});
-  const sb=$('#arSpin');sb.classList.remove('on');sb.setAttribute('aria-pressed','false');sb.addEventListener('beforexrselect',e=>e.preventDefault());sb.onclick=()=>{spin=!spin;sb.classList.toggle('on',spin);sb.setAttribute('aria-pressed',String(spin))};
+  const sb=$('#arSpin');sb.classList.remove('on');sb.setAttribute('aria-pressed','false');sb.addEventListener('beforexrselect',e=>e.preventDefault());let turbo=false,rate=1.2,sbLast=0;
+  // 自轉鈕：點一下開關；連點兩下＝狂轉彩蛋（約 0.375 秒一圈），狂轉時再點一下回到一般自轉
+  sb.onclick=()=>{const now=performance.now();if(turbo){turbo=false;spin=true;sbLast=0}else if(now-sbLast<350){turbo=true;spin=true;sbLast=0;try{navigator.vibrate?.(15)}catch(_){}}else{spin=!spin;sbLast=now}sb.classList.toggle('on',spin);sb.setAttribute('aria-pressed',String(spin))};
   // 追蹤中斷（太近、太糊、表面沒紋理）時 ARCore 只能猜位置，模型會亂飄：先藏起來，恢復後再顯示
   let lost=false,lostT=0;
   r.setAnimationLoop((tm,fr)=>{try{if(fr){const vp=fr.getViewerPose(r.xr.getReferenceSpace()),ls=!vp||vp.emulatedPosition;
@@ -1858,7 +1860,7 @@ async function arWeb(it){
           if(!v)v=rayFloor(fr,srcs[0]);if(v){lastP=v;if(tm-t1>120)putAt(v)}}}}
     if(model&&onSurf)model.visible=!(lost&&tm-lostT>250);
     if(anchor&&model&&!(act1>0)){const ap=fr?.getPose(anchor.anchorSpace,r.xr.getReferenceSpace());if(ap){const q=ap.transform.position;model.position.set(q.x,q.y,q.z);surfY=q.y}}
-    if(spin&&model&&!pin&&tPrev)model.rotation.y+=Math.min(.1,(tm-tPrev)/1000)*1.2;tPrev=tm;
+    {const dt=tPrev?Math.min(.1,(tm-tPrev)/1000):0,tg=turbo?16.76:1.2;rate+=(tg-rate)*Math.min(1,dt*(turbo?2.5:4));if(spin&&model&&!pin&&dt)model.rotation.y+=dt*rate}tPrev=tm;
     if(model&&!model.visible&&performance.now()-T0>2500)front();ret.visible=ret.visible&&!onSurf;r.render(sc,cam)}catch(e){msg.textContent=String(e?.message||e)}});
   // 結束順序：先停畫面、釋放 hit-test／錨點，再結束 session；等 Chrome 收完相機與 XR 畫面後才釋放模型、恢復其他 3D 畫面、關閉對話框
   let ending=false;const stop=()=>{if(ending)return;ending=true;arWeb.swap=null;$('#dFull').append($('#fxUi'));r.setAnimationLoop(null);try{hts.cancel?.()}catch(_){}try{tts?.cancel?.()}catch(_){}try{anchor?.delete?.()}catch(_){}anchor=null};
@@ -2885,7 +2887,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r64';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r65';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
