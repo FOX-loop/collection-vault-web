@@ -977,6 +977,8 @@ html.vit .chip::before{background:var(--cur)!important;box-shadow:0 0 8px var(--
 html.vit .wave{color:color-mix(in srgb,var(--cur) 35%,#e3e9f3)!important}
 html.vit .hm-stick .nm-row{display:flex;align-items:center;gap:6px;min-width:0;position:relative}
 html.vit .hm-stick .nm-row h1{flex:0 1 auto;min-width:0}
+html.vit #pHome.nmcard .hm-stick .nm-row{display:none}
+#pSeries{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
 #lMore{flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--cur) 14%,#f1f4f9);color:color-mix(in srgb,var(--cur) 70%,#0b1220)}#lMore[hidden]{display:none}#lMore svg{width:15px;height:15px}
 .nm-pop{position:absolute;left:-4px;bottom:calc(100% + 10px);z-index:20;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:10px 14px;border-radius:14px;background:#0b1220;color:#fff;font-size:15px;font-weight:800;line-height:1.4;white-space:normal;overflow-wrap:anywhere;box-shadow:0 10px 26px rgba(11,18,32,.28)}
 .nm-pop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#0b1220}.nm-pop[hidden]{display:none}
@@ -1533,14 +1535,32 @@ const fmtD=d=>{if(!d)return '';if(LANG==='en'){const m=/^(\d{4})-(\d{2})-(\d{2})
 const today=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
 function thumb(it){return it.demo?(urls.get('demo')||''):(it.thumb||(it.file?'':nameThumb(it)))}
 // 還沒有照片／模型的藏品：用名稱做一張卡片代替
-function nameCv(it,W=480,H=600){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),cl=S().find(v=>v.id===it.seriesId)?.color||'#2f6bff',r=W*.12,m=W*.04;
-  x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.fillStyle='#fff';x.fill();x.lineWidth=W*.035;x.strokeStyle=cl;x.stroke();
-  x.save();x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.clip();x.globalAlpha=.1;x.fillStyle=cl;x.fillRect(0,0,W,H);x.restore();
-  const nm=(it.name||'?').trim(),fs=nm.length<=2?W*.34:nm.length<=4?W*.2:W*.13;x.fillStyle='#0d1424';x.font=`900 ${fs}px "Noto Sans TC","Space Grotesk",sans-serif`;x.textAlign='center';x.textBaseline='middle';
-  const lines=[];let ln='';for(const ch of nm){if(x.measureText(ln+ch).width>W*.72&&ln){lines.push(ln);ln=ch;if(lines.length===3)break}else ln+=ch}if(lines.length<3&&ln)lines.push(ln);else if(lines.length===3&&ln)lines[2]=lines[2].slice(0,-1)+'…';
-  const lh=fs*1.2;lines.forEach((l,i)=>x.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*lh));return c}
+// 沒有照片/檔案的藏品：做成收藏標籤（上方系列色帶＋系列名＋編號，中間完整品名按詞換行不斷字）
+const nmSeg=(()=>{try{const g=new Intl.Segmenter(undefined,{granularity:'word'});return s=>[...g.segment(s)].map(v=>v.segment)}catch(_){return s=>s.match(/[A-Za-z0-9'’\-]+|\s+|./gu)||[]}})();
+function nmWrap(x,nm,maxW){const L=[];let ln='';const push=()=>{if(ln.trim())L.push(ln.trim());ln=''};
+  for(const tk of nmSeg(nm)){if(x.measureText(ln+tk).width<=maxW){ln+=tk;continue}
+    if(ln.trim())push();if(/^\s+$/.test(tk))continue;
+    if(x.measureText(tk).width<=maxW){ln=tk;continue}
+    for(const ch of tk){if(x.measureText(ln+ch).width>maxW&&ln){push();ln=ch}else ln+=ch}}
+  push();return L}
+function nameCv(it,W=480,H=600){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sr=S().find(v=>v.id===it.seriesId),cl=sr?.color||'#2f6bff',r=W*.1,m=W*.04,F='"Noto Sans TC","Space Grotesk",sans-serif';
+  x.save();x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.fillStyle='#fff';x.fill();x.clip();
+  x.globalAlpha=.08;x.fillStyle=cl;x.fillRect(0,0,W,H);x.globalAlpha=1;
+  const hb=W>=300?H*.17:H*.09;x.fillStyle=cl;x.fillRect(0,0,W,m+hb);x.restore();
+  x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.lineWidth=W*.03;x.strokeStyle=cl;x.stroke();
+  // 色帶：左邊系列名（省略號），右邊編號
+  const pad=W*.1,hy=m+hb/2,hf=Math.round(W*.06),big=W>=300;x.fillStyle='#fff';x.textBaseline='middle';
+  const no=it.slot?'No.'+String(it.slot).padStart(2,'0'):'';x.font=`800 ${hf}px ${F}`;const nw=no?x.measureText(no).width+W*.04:0;
+  if(no&&big){x.textAlign='right';x.fillText(no,W-pad,hy)}
+  let sn=(sr?.name||'').trim();x.textAlign='left';x.font=`700 ${hf}px ${F}`;const sw=W-2*pad-nw;if(x.measureText(sn).width>sw){while(sn&&x.measureText(sn+'…').width>sw)sn=sn.slice(0,-1);sn+='…'}if(big)x.fillText(sn,pad,hy);
+  // 品名：從大字開始縮，直到 4 行內放得下
+  const nm=(it.name||'?').trim(),bw=W*.76,top=m+hb+H*.06,bh=H-m-H*.08-top;let fs=W*.3,L=[];
+  for(;fs>=W*.055;fs*=.92){x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=4&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break}
+  x.fillStyle='#0d1424';x.textAlign='center';const lh=fs*1.22,cy=top+bh/2;L.forEach((l,i)=>x.fillText(l,W/2,cy+(i-(L.length-1)/2)*lh));
+  // 底部小飾線
+  x.fillStyle=cl;x.globalAlpha=.5;x.beginPath();x.roundRect(W/2-W*.08,H-m-H*.06,W*.16,H*.012,H*.006);x.fill();x.globalAlpha=1;return c}
 const nmCache=new Map();
-function nameThumb(it){const k=it.name+'|'+it.seriesId+'|'+(S().find(v=>v.id===it.seriesId)?.color||'');let u=nmCache.get(it.id);if(u?.k===k)return u.u;try{u={k,u:nameCv(it,192,240).toDataURL('image/png')}}catch(_){return ''}nmCache.set(it.id,u);return u.u}
+function nameThumb(it){const sr=S().find(v=>v.id===it.seriesId),k=it.name+'|'+it.seriesId+'|'+(sr?.color||'')+'|'+(sr?.name||'')+'|'+(it.slot||'');let u=nmCache.get(it.id);if(u?.k===k)return u.u;try{u={k,u:nameCv(it,192,240).toDataURL('image/png')}}catch(_){return ''}nmCache.set(it.id,u);return u.u}
 const bg=u=>u?`background-image:url('${esc(u)}')`:'';
 function prog(s){const n=inS(s.id).filter(i=>!i.want).length;return s.total>0?{n,t:s.total,p:Math.min(1,n/s.total)}:{n,t:0,p:0}}
 let VIEW=false;
@@ -1574,7 +1594,7 @@ function renderHome(){
   const list=shown.flatMap(x=>inS(x.id).filter(i=>!i.want&&!i.ghost));let it=list.find(x=>x.id===cur.i)||list[0]||null;
   const s=(it&&S().find(x=>x.id===it.seriesId))||shown[0]||null;cur.s=s?.id||null;document.documentElement.style.setProperty('--cur',col(s?.id));
   $('#lSeries').textContent=s?((s.group||'').trim()||s.name):(noshow?t('選擇展示系列'):'');$('#lSeriesB').disabled=!series.length;$('#lSeriesB').hidden=!series.length;$('#pHome').classList.toggle('blank',!series.length);
-  $('#lName').textContent=it?it.name:(s?t('這個系列還沒有藏品'):'');$('#lPop').hidden=true;requestAnimationFrame(nmCheck);
+  $('#lName').textContent=it?it.name:(s?t('這個系列還沒有藏品'):'');$('#pHome').classList.toggle('nmcard',!!(VITRINE&&it&&!it.file));$('#lPop').hidden=true;requestAnimationFrame(nmCheck);
   const p=s?prog(s):{n:0,t:0,p:0};
   $('#lProg').textContent=s?(VITRINE?s.name:(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n}))):'';$('#lProg').hidden=!s;$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
   $('#arc').style.strokeDashoffset=String(100-p.p*100);$('#arc').style.display=p.t&&p.n?'':'none';
@@ -2793,7 +2813,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r49';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.10-r50';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[])}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
