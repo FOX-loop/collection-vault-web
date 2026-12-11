@@ -1279,6 +1279,109 @@ html.vit .hm-stick #lPos{font-family:"Space Grotesk","Noto Sans TC",sans-serif;f
 html.vit .hm-stick #lPos::before{display:none}
 html.vit #pHome.nmcard .hm-stick .nm-row{display:flex}
 html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,100vh - 480px));--sw:min(100vw - 36px,230px,max(90px,100dvh - 480px))}
+
+/* ===== 吉祥物（兩種風格共用的結構；暖白版預設隱藏橫幅） ===== */
+.masc-card[hidden],html:not(.pop) .masc-card{display:none!important}
+html:not(.pop) #pSet .masc-row{display:none}
+#pSet .masc-row{order:9}#pSet .masc-row .acct-av img{width:40px;height:40px;object-fit:contain}
+#dMasc .dm-in{padding:20px 18px calc(16px + env(safe-area-inset-bottom))}#dMasc h3{margin:0 0 14px;font-size:20px;font-weight:900}
+.dm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:56vh;overflow:auto;padding:4px}
+.dm-g button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;min-height:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.dm-g button.on{box-shadow:inset 0 0 0 2.5px #2f6bff}
+.dm-g i{width:100%;aspect-ratio:1;border-radius:12px;background:center/contain no-repeat}
+.dm-g b{font-size:12.5px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes mJump{0%{transform:scale(1)}30%{transform:scale(1.15,.85)}60%{transform:translateY(-18px) scale(.95,1.08)}100%{transform:none}}
+@keyframes hiPop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(-8deg)}}
+
+/* ===== 潮玩風試看版（html.pop）：螢光綠＋橘＋紫粉，粗黑字、黑框貼紙、歪斜標題 ===== */
+html.pop:root[data-skin]{--bg:#f4f5ee;--ink:#111214;--mute:#4b4f57;--line:#111214;--soft:#ecefe3;--acc:#111214;--accInk:#d8ff3d;--card:#fff;--lime:#d8ff3d;--org:#ff6b2c;--pink:#ff7ad9;--vio:#8f6bff}
+html.pop body{background:radial-gradient(120% 60% at 0% 0%,#e9ffb0 0%,rgba(233,255,176,0) 55%),radial-gradient(90% 50% at 100% 0%,#ffd1f0 0%,rgba(255,209,240,0) 60%),var(--bg) no-repeat;font-weight:500}
+html.pop .top #hTitle{font-size:26px;font-weight:900;letter-spacing:.02em;transform:rotate(-3deg);display:inline-block;-webkit-text-stroke:.3px #111}
+html.pop .ava{border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:16px}
+html.pop .dot,html.pop #bSet{border:2.5px solid #111;background:#fff!important;box-shadow:3px 3px 0 #111;border-radius:14px;color:#111}
+/* 收藏頁橫幅＋吉祥物 */
+html.pop .masc-card{position:relative;display:flex;align-items:flex-end;min-height:150px;margin:8px 0 18px;padding:18px 18px 16px;border-radius:26px;border:2.5px solid #111;background:linear-gradient(135deg,#d8ff3d 0%,#b8f53a 38%,#ff9be3 100%);box-shadow:5px 5px 0 #111;overflow:visible}
+html.pop .masc-card::before{content:"";position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle at 18% 28%,rgba(255,255,255,.55) 0 6px,transparent 7px),radial-gradient(circle at 70% 18%,rgba(255,255,255,.5) 0 4px,transparent 5px),repeating-linear-gradient(-30deg,rgba(17,18,20,.06) 0 2px,transparent 2px 14px);pointer-events:none}
+html.pop .mc-tx{position:relative;display:flex;flex-direction:column;gap:4px;max-width:58%}
+html.pop .mc-t{font-size:30px;line-height:1.05;font-weight:900;color:#111;transform:rotate(-4deg);transform-origin:0 100%;display:inline-block;width:max-content;padding:2px 10px;background:#fff;border:2.5px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111}
+html.pop .mc-n{margin-top:8px;font-weight:900;font-size:15px;color:#111}
+html.pop .mc-s{display:inline-block;width:max-content;padding:3px 10px;border-radius:99px;background:#111;color:#d8ff3d;font-size:12.5px;font-weight:800}
+html.pop .masc{position:absolute;right:6px;bottom:-14px;width:150px;height:170px;min-height:0;padding:0;background:none;border:0;animation:mBob 3.2s ease-in-out infinite}
+html.pop .masc.jump{animation:mJump .55s cubic-bezier(.3,1.4,.5,1)}
+html.pop .masc[hidden]{display:none}
+html.pop .masc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(17,18,20,.18)) drop-shadow(0 2px 6px rgba(0,0,0,.2))}
+html.pop .masc .hi{position:absolute;top:2px;right:-2px;padding:6px 12px;border-radius:18px 18px 18px 4px;background:#ff6b2c;color:#fff;font:900 16px/1 "Space Grotesk","Noto Sans TC",sans-serif;border:2.5px solid #111;box-shadow:2px 2px 0 #111;animation:hiPop .5s cubic-bezier(.3,1.5,.5,1) both;transform:rotate(-8deg)}
+html.pop .masc.jump .hi{animation:hiPop .45s cubic-bezier(.3,1.5,.5,1) both}
+/* 標題、搜尋、按鈕 */
+html.pop .sh h2{font-size:24px;font-weight:900;transform:rotate(-2deg);display:inline-block;background:linear-gradient(transparent 58%,#d8ff3d 58% 92%,transparent 92%);padding:0 4px}
+html.pop .search{background:#fff!important;border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:16px}
+html.pop .search input::placeholder{color:#6b6f78}
+html.pop #bNewSeries,html.pop .sh button,html.pop .btn.pri,html.pop .g-go{background:#111!important;color:#d8ff3d!important;border:2.5px solid #111;box-shadow:3px 3px 0 #ff6b2c;font-weight:900}
+html.pop .ed-show{background:#d8ff3d;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
+html.pop .ed-share{background:#fff;color:#111;box-shadow:3px 3px 0 #111;border:2.5px solid #111}
+/* 系列卡：白底黑框貼紙＋偏移陰影，單數張稍微歪 */
+html.pop .grid>.sc:not(.add){background:#fff!important;border:2.5px solid #111;box-shadow:4px 4px 0 #111!important;border-radius:22px}
+html.pop .grid>.sc:not(.add):nth-child(odd){transform:rotate(-1.2deg)}html.pop .grid>.sc:not(.add):nth-child(even){transform:rotate(1.2deg)}
+html.pop .grid>.sc:not(.add) .th{border:2px solid #111;border-radius:16px;background-color:var(--c)!important}
+html.pop .grid>.sc:not(.add) b{font-weight:900;font-size:16px}
+html.pop .sc .lr-n{color:#111;font-weight:800}
+html.pop .sc .lr-b{height:10px;border:2px solid #111;background:#fff}html.pop .sc .lr-b i{background:#d8ff3d!important;border-right:2px solid #111;border-radius:0}
+html.pop .grid>.sc:not(.add)::after{border-color:#111}
+html.pop .sc .live{background:#ff6b2c!important;color:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111!important;transform:rotate(-6deg);border-radius:10px}
+html.pop .sh-row .sc{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+/* 圖鑑卡：黑框、編號黑底螢光字、想要粉紅貼紙、空格黑虛線 */
+html.pop .slot.full .sc-c,html.pop .slot.ghost .sc-c,html.pop .slot.want .sc-c{background:color-mix(in srgb,var(--sc,#d8ff3d) 22%,#fff)!important;box-shadow:inset 0 0 0 2.5px #111,4px 4px 0 #111!important;border-radius:18px}
+html.pop .slot.full .sc-c i{border:2px solid #111;border-radius:12px}
+html.pop .slot .no{top:5%;left:8%;padding:2px 7px;border-radius:8px;background:#111;color:#d8ff3d;font-size:11.5px}
+html.pop .slot .tag-w{background:#ff7ad9;color:#111;border:2px solid #111;transform:rotate(8deg);font-weight:900}
+html.pop .slot .bdg{background:#ff6b2c;color:#fff;border:2px solid #111}
+html.pop .slot .got-b{background:#d8ff3d;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111}
+html.pop .slot.vac .sc-c{border:2.5px dashed #111!important;background:rgba(255,255,255,.5)!important}
+html.pop .slot.vac .no{background:none;color:#111}
+html.pop .slot.vac em,html.pop .slot.vac b{color:#111}
+html.pop .slot b{font-weight:900}
+html.pop .slot.txt .sc-c{box-shadow:4px 4px 0 #111!important;border-radius:18px}
+html.pop .slot .ex-b{border:2px solid #111;background:#fff;color:#111}html.pop .slot .ex-b.on{background:#d8ff3d;color:#111}
+/* 系列頁 */
+html.pop .sp-chips span{border:2px solid #111;box-shadow:2px 2px 0 #111;background:#fff}
+html.pop .sp-chips .c-m{background:#ff7ad9;color:#111}html.pop .sp-chips .c-d{background:#d8ff3d;color:#111}
+html.pop #spAdd{background:#111!important;color:#d8ff3d!important;box-shadow:3px 3px 0 #ff6b2c!important}
+html.pop .nd.miss,html.pop .nd.dup{border:2.5px solid #111;box-shadow:4px 4px 0 #111!important}
+html.pop .nd.miss{background:#ffe3f6}html.pop .nd.dup{background:#f1ffc4}
+/* 展覽 */
+html.pop.vit:root[data-skin] .hm-stick .case{background:radial-gradient(60% 50% at 50% 46%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#e9ffb0 0%,#ffe0f4 60%,#d9ccff 100%);border:2.5px solid #111;box-shadow:5px 5px 0 #111;inset:0 -6px;border-radius:0 0 28px 28px;border-top:0}
+html.pop.vit:root[data-skin] .hm-stick .label{background:#fff;box-shadow:3px 3px 0 #111;border:2.5px solid #111;transform:rotate(-2deg)}
+html.pop.vit:root[data-skin] .hm-stick .chip{background:#111;color:#d8ff3d;box-shadow:2px 2px 0 #ff6b2c}
+html.pop .strip button.on,html.pop:root[data-skin] .strip button.on{box-shadow:0 0 0 3px #111,3px 3px 0 3px #d8ff3d!important}
+/* 底部導覽：黑色膠囊 */
+html.pop .tabbar{background:#111;border:0;border-radius:24px 24px 0 0}
+html.pop .tabbar [data-tab]{color:#8c8f97}html.pop .tabbar [data-tab].on{color:#d8ff3d}
+html.pop .tabbar #bAdd{background:#d8ff3d;color:#111;border:2.5px solid #fff;box-shadow:none}
+html.pop .adbar{background:#ecefe3;border-top:2px solid #111}
+/* 設定列與對話框 */
+html.pop #pSet .acct,html.pop #pSet .prof{box-shadow:inset 0 0 0 2px #111,3px 3px 0 #111!important;border-radius:16px}
+html.pop dialog{border:2.5px solid #111;border-bottom:0}
+html:not(.tab-col) #pHome:not(.blank) .masc-card{display:none!important}
+
+/* r83：潮玩風正式版——收藏摘要列、主要動作層級 */
+html.pop .col-h{display:flex;align-items:center;gap:10px;margin:14px 0 14px}
+html.pop .col-h .sh-t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;min-width:0}
+html.pop .col-h .mc-s{display:inline-block;padding:3px 10px;border-radius:99px;background:#111;color:#d8ff3d;font-size:12.5px;font-weight:800}
+html.pop .col-h .mc-s:empty{display:none}
+.col-h .masc{display:none}
+html.pop .col-h .masc{display:block;position:relative;flex:none;width:64px;height:64px;min-height:0;padding:0;background:none;border:0;animation:mBob 3.2s ease-in-out infinite}
+html.pop .col-h .masc[hidden]{display:none}
+html.pop .col-h .masc .hi{top:-12px;right:-14px;padding:3px 8px;font-size:12px}
+html:not(.pop) .mc-s{display:none}
+html.pop #spAdd{background:#d8ff3d!important;color:#111!important;border:2.5px solid #111;box-shadow:3px 3px 0 #111!important}
+html.pop #spLk,html.pop #spShare{background:#fff!important;color:#111!important;border:2px solid #111;box-shadow:none!important}
+html.pop #bNewSeries{background:#fff!important;color:#111!important;border:2px solid #111;box-shadow:none}
+html.pop .ed-share{width:auto;padding:0 14px;gap:6px;display:flex;align-items:center;font-size:14px;font-weight:800;background:#fff;color:#111;border:2px solid #111;box-shadow:none}
+.ed-share span{display:none}html.pop .ed-share span{display:inline}
+html.pop .grid>.sc:not(.add):nth-child(n){transform:none}
+html.pop body{background:var(--bg)}
+html.pop .slot.txt .sc-c{box-shadow:3px 3px 0 #111!important}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1286,6 +1389,7 @@ html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,
 </script>
 </head>
 <body>
+<script>/* 潮玩風試看版：網址在 /try/ 底下時套用 */(function(){try{if(!/[?&]pop=0/.test(location.search))document.documentElement.classList.add('pop')}catch(e){}})();</script>
 <script>/* 網頁版尚未開放：github.io 主網址只顯示「即將推出」，分享連結照常可看；網址加 ?dev=1 解鎖自己用（?dev=0 取消） */
 (function(){try{var q=new URLSearchParams(location.search),d=q.get('dev');if(d==='1')localStorage.setItem('cv.dev','1');if(d==='0')localStorage.removeItem('cv.dev');
   if(d!==null){q.delete('dev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
@@ -1334,10 +1438,10 @@ html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,
     </div>
     </div>
     <div class="strip" id="strip"></div>
-    <div class="ed-row"><button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button><button type="button" class="ed-share" id="edShare" aria-label="分享展台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button></div>
+    <div class="ed-row"><button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button><button type="button" class="ed-share" id="edShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>分享展覽</span></button></div>
     <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋藏品、系列、備註" aria-label="搜尋"></label>
-    <div id="seriesBlock"><div class="sh"><h2>我的收藏</h2><button id="bNewSeries">＋ 新系列</button></div>
+    <div id="seriesBlock"><div class="sh col-h"><div class="sh-t"><h2>我的收藏</h2><small class="mc-s" id="mcStat"></small></div><button type="button" class="masc" id="masc" aria-label="吉祥物"><img id="mascImg" alt=""><span class="hi" id="mascHi">hi!</span></button><button id="bNewSeries">＋ 新系列</button></div>
     <div class="grid" id="grid"></div></div>
     <div id="searchBlock" hidden><div class="sh"><h2 id="tTitle">搜尋結果</h2><span class="hint" id="tHint"></span></div>
     <div class="tiles" id="tiles"></div></div>
@@ -1380,6 +1484,7 @@ html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,
       <div class="acct-tx"><b id="gaName">Google 帳號</b><span id="gaSub">尚未連接</span></div>
       <button type="button" class="acct-b" id="gaBtn" disabled>網頁版提供</button>
     </div>
+    <div class="acct masc-row"><div class="acct-av"><img id="mascSetImg" alt=""></div><div class="acct-tx"><b>吉祥物</b><span id="mascSetSub"></span></div><button type="button" class="acct-b" id="mascPick">更換</button></div>
     <div class="acct lang"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div class="acct-tx"><b>語言</b></div><div class="seg lang-seg" id="langSeg"><button type="button" data-l="zh-TW">繁中</button><button type="button" data-l="zh-CN">简中</button><button type="button" data-l="en">EN</button></div></div>
     <div class="acct sq"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M10 9l5 3-5 3z"/></svg></div><div class="acct-tx"><b>自動輪播</b><span id="apSt">關閉</span></div>
       <button type="button" class="sw" id="apSw" role="switch" aria-checked="false" aria-label="自動輪播"><i></i></button></div>
@@ -1472,6 +1577,7 @@ html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,
     <input type="range" id="oRange" min="-180" max="180" step="1" value="0">
   </div>
 </dialog>
+<dialog id="dMasc"><div class="dm-in"><h3>選擇吉祥物</h3><div class="dm-g" id="dmGrid"></div><div class="foot"><button type="button" class="btn" id="dmOff">不顯示</button><span style="flex:1"></span><button type="button" class="btn" data-close>取消</button></div></div></dialog>
 <dialog id="dDet" class="det"><div class="det-in">
   <div class="det-top"><button type="button" class="dot" data-close aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><h3>藏品詳情</h3><button type="button" class="dot" id="detFull" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="det-v" id="detView"></div>
@@ -1519,6 +1625,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'分享展覽':'Share display',
+'吉祥物':'Mascot','更換':'Change','不顯示':'Hide','選擇吉祥物':'Pick a mascot','{s} 個系列 · {n} 件藏品':'{s} series · {n} items','還沒有選':'Not set',
 '展覽':'Display','第 {i} / {n} 件':'{i} of {n}',
 '展出中':'On display','分享展台':'Share display',
 '收藏':'Collection','編輯展覽':'Edit display','缺款':'Missing','可交換 {n}':'Tradable {n}','缺款 {n}':'Missing {n}',
@@ -1529,6 +1637,8 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'分享展覽':'分享展览',
+'吉祥物':'吉祥物','更換':'更换','不顯示':'不显示','選擇吉祥物':'选择吉祥物','{s} 個系列 · {n} 件藏品':'{s} 个系列 · {n} 件藏品','還沒有選':'还没有选',
 '展覽':'展览','第 {i} / {n} 件':'第 {i} / {n} 件',
 '展出中':'展出中','分享展台':'分享展台',
 '收藏':'收藏','編輯展覽':'编辑展览','缺款':'缺款','可交換 {n}':'可交换 {n}','缺款 {n}':'缺款 {n}',
@@ -1901,16 +2011,20 @@ function nmWrap(x,nm,maxW){const L=[];let ln='';const push=()=>{if(ln.trim())L.p
 function nameCv(it,W=480,H=600,cap){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sr=S().find(v=>v.id===it.seriesId),cl=sr?.color||'#2f6bff',F='"Noto Sans TC","Space Grotesk",sans-serif',big=W>=400;
   // 純文字藏品卡（玩具選物店風格）：系列色淡色底＋淡色邊框，左上編號，中間最多兩行品名（大卡四行），完整名稱放卡片下方
   const mx=(h,k)=>{const n=parseInt((h||'#2f6bff').slice(1),16),f=v=>Math.round(v+(255-v)*k);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
-  const lw=Math.max(2,W*.016),m=lw/2+1,r=W*.13;
-  x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.fillStyle=mx(cl,.86);x.fill();x.lineWidth=lw;x.strokeStyle=mx(cl,.45);x.stroke();
-  const no=it.slot?'No.'+String(it.slot).padStart(2,'0'):'',pad=W*.09,nf=Math.round(W*(big?.06:.085));let top=m+W*.06;
-  if(no){x.font=`800 ${nf}px "Space Grotesk",${F}`;x.textBaseline='middle';const tw=x.measureText(no).width,ph=nf*1.7;x.beginPath();x.roundRect(pad-nf*.55,top,tw+nf*1.1,ph,ph/2);x.fillStyle=mx(cl,.62);x.fill();x.fillStyle='#1d2a3a';x.textAlign='left';x.fillText(no,pad,top+ph/2+1);top+=ph}
+  // 玩具吊牌：米白底、粗黑框、左上黑底編號、上方打孔（孔圈用系列色）、底部系列色帶
+  const lw=Math.max(3,W*.022),m=lw/2+1,r=W*.11;
+  x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.fillStyle='#fff8e7';x.fill();
+  x.save();x.clip();x.fillStyle=cl;x.fillRect(0,H-m-H*.06,W,H*.07);x.restore();
+  x.lineWidth=lw;x.strokeStyle='#111214';x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.stroke();x.beginPath();x.moveTo(m,H-m-H*.06);x.lineTo(W-m,H-m-H*.06);x.lineWidth=lw*.7;x.stroke();
+  {const hx=W-m-W*.13,hy=m+W*.13,hr=W*.045;x.beginPath();x.arc(hx,hy,hr+W*.02,0,7);x.fillStyle=cl;x.fill();x.lineWidth=lw*.7;x.stroke();x.beginPath();x.arc(hx,hy,hr*.75,0,7);x.fillStyle='#f4f5ee';x.fill();x.stroke()}
+  const no=it.slot?'No.'+String(it.slot).padStart(2,'0'):'',nf=Math.round(W*(big?.06:.085));let top=m+W*.17;
+  if(no){x.font=`900 ${nf}px "Space Grotesk",${F}`;x.textBaseline='middle';const tw=x.measureText(no).width,ph=nf*1.7,tx=m+W*.05,ty=m+W*.05;x.beginPath();x.roundRect(tx,ty,tw+nf*1.1,ph,ph*.3);x.fillStyle='#111214';x.fill();x.fillStyle='#d8ff3d';x.textAlign='left';x.fillText(no,tx+nf*.55,ty+ph/2+1);top=Math.max(top,ty+ph)}
   // 品名：從大字開始縮，直到行數內放得下
-  const nm=(it.name||'?').trim(),bw=W*.8,t0=top+H*.04,bh=H-m-H*.07-t0;let fs=W*(cap||.26),L=[];
+  const nm=(it.name||'?').trim(),bw=W*.8,t0=top+H*.03,bh=H-m-H*.1-t0;let fs=W*(cap||.26),L=[];
   const mxL=big?4:2,mnF=Math.min(big?W*.055:W*.13,W*(cap||1));for(;;fs*=.92){if(fs<mnF)fs=mnF;x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=mxL&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break;if(fs<=mnF)break}
   // 圖鑑小卡最多兩行，超過就省略（完整品名在卡片下方）
   if(L.length>mxL){L=L.slice(0,mxL);let z=L[mxL-1];while(z&&x.measureText(z+'…').width>bw)z=z.slice(0,-1);L[mxL-1]=z+'…'}
-  x.fillStyle='#1d2a3a';x.textAlign='center';x.textBaseline='middle';const lh=fs*1.22,cy=t0+bh/2;L.forEach((l,i)=>x.fillText(l,W/2,cy+(i-(L.length-1)/2)*lh));
+  x.fillStyle='#111214';x.textAlign='center';x.textBaseline='middle';const lh=fs*1.22,cy=t0+bh/2;L.forEach((l,i)=>x.fillText(l,W/2,cy+(i-(L.length-1)/2)*lh));
   return c}
 const nmCache=new Map(),nmCovC=new Map();
 function nameCover(it){const sr=S().find(v=>v.id===it.seriesId),k=it.name+'|'+(sr?.color||'')+'|'+(it.slot||'');let u=nmCovC.get(it.id);if(u?.k===k)return u.u;try{u={k,u:nameCv(it,288,360,.085).toDataURL('image/png')}}catch(_){return ''}nmCovC.set(it.id,u);return u.u}
@@ -2338,7 +2452,7 @@ $('#bImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
     if(d.prof&&!localStorage.getItem('cv.prof')){try{localStorage.setItem('cv.prof',JSON.stringify(d.prof))}catch(_){}typeof paintProf==='function'&&paintProf()}
     main&&(main.showing=null);await reload();$('#bakSt').textContent=t('已匯入 {n} 件藏品',{n});
   }catch(err){console.warn(err);$('#bakSt').textContent=t('匯入失敗：')+(err?.message||err)}};
-function render(){document.body.classList.toggle('has-items',realI().length>0);paintGuide();renderHome();renderTiles();renderSet();if($('#pSeries').classList.contains('on'))renderSP()}
+function render(){document.body.classList.toggle('has-items',realI().length>0);typeof paintMasc==='function'&&paintMasc();paintGuide();renderHome();renderTiles();renderSet();if($('#pSeries').classList.contains('on'))renderSP()}
 
 /* ---------- 互動 ---------- */
 let homePos=null;
@@ -3283,7 +3397,22 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   if(it.want){$('#dDet').close();markGot(it);return}
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
-const APP_VER='2026.12.11-r81';$('#appVer').textContent='v'+APP_VER;
+
+/* ---------- 吉祥物：使用者自選一件藏品當主角（cv.mascot＝藏品 id，'0'＝不顯示；沒選時用最近一件有照片/模型的藏品） ---------- */
+const mascPool=()=>realI().filter(i=>!i.want&&i.file&&!i.ghost);
+function mascIt(){let v=null;try{v=localStorage.getItem('cv.mascot')}catch(_){}if(v==='0')return null;const P=mascPool();return P.find(i=>i.id===v)||P.slice().sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
+let mascU=null;const mascSrc=it=>{if(!it)return '';if(it.kind==='img'&&it.file){if(mascU?.id!==it.id||mascU.f!==it.file){mascU&&URL.revokeObjectURL(mascU.u);mascU={id:it.id,f:it.file,u:URL.createObjectURL(it.file)}}return mascU.u}return thumb(it)};
+const mascCut=new Map();
+function paintMasc(){const it=mascIt();let u=it&&mascCut.get(it.id+':'+(it.upd||0))||mascSrc(it);
+  if(it&&it.kind==='img'&&it.file&&!mascCut.has(it.id+':'+(it.upd||0))){const k=it.id+':'+(it.upd||0);mascCut.set(k,null);blobImg(it.file).then(im=>{const c=cropAlpha(texSrc(im,800));const d=c.toDataURL('image/png');mascCut.set(k,d);if(mascIt()?.id===it.id)paintMasc()}).catch(()=>{})}$('#mascImg').src=u||'';$('#masc').hidden=!u;$('#mascSetImg').src=u||'';$('#mascSetImg').hidden=!u;$('#mascSetSub').textContent=it?it.name:t('還沒有選');
+  $('#mcStat').textContent=realS().length?t('{s} 個系列 · {n} 件藏品',{s:realS().length,n:realI().filter(i=>!i.want).length}):''}
+const HI=['hi!','嗨～','yo!','♥'];
+$('#masc').onclick=()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');$('#mascHi').textContent=HI[(HI.indexOf($('#mascHi').textContent)+1)%HI.length];try{navigator.vibrate?.(15)}catch(_){}};
+$('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascPool().map(i=>`<button type="button" class="${i.id===cur0?'on':''}" data-m="${esc(i.id)}"><i style="${bg(thumb(i))}"></i><b>${esc(i.name)}</b></button>`).join('');$('#dMasc').showModal()};
+$('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
+$('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
+paintMasc();
+const APP_VER='2026.12.11-r83';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
