@@ -2054,6 +2054,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'複製圖片':'Copy image','已複製圖片':'Image copied',
 '分享了 {n} 件':'{n} items shared',
 '更多資料':'More details','日期、價格、地點、重複、備註':'Date, price, place, extras, notes',
 '有 {n} 件收藏！':'{n} items collected!','英雄海報':'Hero poster','適合發限動':'Great for Stories','收藏卡冊':'Card binder','適合給朋友慢慢逛':'Great for friends to browse','散落貼紙':'Sticker scatter','適合每件都想秀':'Show off every piece','更換主打收藏':'Change featured item',
@@ -2073,6 +2074,7 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'複製圖片':'复制图片','已複製圖片':'已复制图片',
 '分享了 {n} 件':'分享了 {n} 件',
 '更多資料':'更多资料','日期、價格、地點、重複、備註':'日期、价格、地点、重复、备注',
 '有 {n} 件收藏！':'有 {n} 件收藏！','英雄海報':'英雄海报','適合發限動':'适合发快拍','收藏卡冊':'收藏卡册','適合給朋友慢慢逛':'适合给朋友慢慢逛','散落貼紙':'散落贴纸','適合每件都想秀':'适合每件都想秀','更換主打收藏':'更换主打收藏',
@@ -3257,13 +3259,22 @@ async function shRender(){const tok=++shTok,d=CARD_SHOW?showData():spData();if(!
   const c=await makeCard();if(tok!==shTok)return;if(!c){$('#dShare').close();return}
   $('#shImg').src=c.toDataURL('image/png');$('#shImg').style.opacity='';$('#shMsg').hidden=true;
   const bl=await new Promise(r=>c.toBlob(r,'image/png'));if(tok!==shTok)return;shBlob=bl;
-  try{const f=new File([shBlob],'collection.png',{type:'image/png'});$('#shGo').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(_){}}
+  shGoSet()}
 $('#spShare').onclick=async()=>{CARD_ST=null;CARD_HERO=null;$('#shHero').hidden=true;$('#shImg').removeAttribute('src');$('#dShare').showModal();shRender()};
 $('#shSt').onclick=e=>{const b=e.target.closest('button[data-st]');if(!b||b.classList.contains('on'))return;CARD_ST=b.dataset.st;shRender()};
 $('#shHeroB').onclick=()=>{$('#shHero').hidden=!$('#shHero').hidden};
 $('#shHero').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;CARD_HERO=b.dataset.id;shRender()};
 $('#shDl').onclick=()=>{if(!shBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(shBlob);a.download='shougayi-card.png';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
-$('#shGo').onclick=async()=>{try{await navigator.share({files:[new File([shBlob],'collection.png',{type:'image/png'})],title:$('#spName').textContent})}catch(_){}};
+/* r107 桌機：分享鈕改成「複製圖片」（桌機瀏覽器多半不能分享檔案）；手機分享失敗時也退回複製或下載 */
+const SH_DESK=matchMedia('(hover:hover) and (pointer:fine)').matches,SH_CLIP=!!(window.ClipboardItem&&navigator.clipboard?.write);
+function shCanShare(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File([shBlob],'collection.png',{type:'image/png'})]}))}catch(_){return false}}
+function shGoSet(){const g=$('#shGo');g.textContent=t(SH_DESK?'複製圖片':'分享');g.hidden=!(SH_DESK?SH_CLIP:(shCanShare()||SH_CLIP))}
+async function shCopy(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shBlob})]);return true}catch(_){return false}}
+function shDone(msg){const g=$('#shGo');g.textContent=msg;clearTimeout(shDone.t);shDone.t=setTimeout(()=>{g.textContent=t(SH_DESK?'複製圖片':'分享')},2200)}
+$('#shGo').onclick=async()=>{if(!shBlob)return;
+  if(!SH_DESK&&shCanShare()){try{await navigator.share({files:[new File([shBlob],'collection.png',{type:'image/png'})],title:$('#spName').textContent});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(SH_CLIP&&await shCopy()){shDone(t('已複製圖片'));return}
+  $('#shDl').click()};
 $('#dShare').addEventListener('click',e=>{if(e.target===$('#dShare'))$('#dShare').close()});
 $('#spBack').onclick=goHome;
 $('#spEdit').onclick=()=>{const s=series.find(x=>x.id===spS);if(s)openSeries(s)};
@@ -4184,7 +4195,7 @@ async function repCard(){const d=RP.d;try{await document.fonts.ready}catch(_){}
   return c}
 async function repShare(){if(!RP)return;$('#shImg').removeAttribute('src');$('#shMsg').hidden=false;$('#shGo').hidden=true;$('#dShare').showModal();
   const c=await repCard();$('#shImg').src=c.toDataURL('image/png');$('#shMsg').hidden=true;shBlob=await new Promise(r=>c.toBlob(r,'image/png'));
-  try{const f=new File([shBlob],'recap.png',{type:'image/png'});$('#shGo').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(_){}}
+  shGoSet()}
 /* ---------- 吉祥物：使用者自選一件收藏當主角（cv.mascot＝收藏 id，'0'＝不顯示；沒選時用最近一件有照片/模型的收藏） ---------- */
 const mascPool=()=>realI().filter(i=>!i.want&&i.file&&!i.ghost);
 function mascIt(){let v=null;try{v=localStorage.getItem('cv.mascot')}catch(_){}if(v==='0')return null;const P=mascPool();return P.find(i=>i.id===v)||P.slice().sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
@@ -4199,7 +4210,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r106';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r107';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
