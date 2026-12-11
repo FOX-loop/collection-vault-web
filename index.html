@@ -1563,6 +1563,15 @@ html.viewer .rp-row{display:none!important}
 #dRep .rp-conf i{position:absolute;top:-20px;width:12px;height:18px;border:2px solid #111;border-radius:3px;animation:rpFall linear infinite}
 @keyframes rpFall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-height:700px){#dRep .rp-num{font-size:112px}#dRep .rp-big{font-size:42px}#dRep .rp-t{font-size:30px}#dRep .rp-m{width:120px;height:120px}#dRep .rp.m-big .rp-m{width:190px;height:190px;right:calc(50% - 95px)}#dRep .rp.m-big .rp-card{bottom:calc(240px + env(safe-area-inset-bottom))}#dRep .rp-card{bottom:calc(160px + env(safe-area-inset-bottom))}#dRep .rp-mo{height:130px}#dRep .rp-thumbs i{width:52px;height:52px}}
+#dRep .rp-deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#dRep .rp-st{position:absolute;display:block;transform:translate(-50%,-50%) rotate(var(--r));animation:rpStk .45s cubic-bezier(.3,1.5,.5,1) both}
+#dRep .rp-st img{display:block;width:100%;height:auto}
+#dRep .rp-st.br img{filter:drop-shadow(0 6px 0 rgba(17,18,20,.12))}
+#dRep .rp-st.cut img{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(1.5px 0 0 #111) drop-shadow(-1.5px 0 0 #111) drop-shadow(0 1.5px 0 #111) drop-shadow(0 -1.5px 0 #111) drop-shadow(4px 5px 0 rgba(17,18,20,.35))}
+#dRep .rp-st.sq img{aspect-ratio:1;object-fit:cover;border-radius:14px;border:4px solid #fff;box-shadow:0 0 0 2.5px #111,4px 5px 0 2.5px rgba(17,18,20,.35)}
+@keyframes rpStk{from{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r) - 25deg)) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+#dRep .rp.ink .rp-st.br{opacity:.9}
+@media (prefers-reduced-motion:reduce){#dRep .rp-st{animation:none}}
 @media (prefers-reduced-motion:reduce){#dRep .rp::before,#dRep .rp-m img,#dRep .rp-conf{animation:none}}
 
 /* ===== r89 全站潮玩風補完：表單、按鈕、分段、對話框、詳情、全螢幕工具列、載入/登入/即將推出/分享頁 ===== */
@@ -1867,7 +1876,7 @@ html.pop .px-row>span{color:#111;font-weight:800}
     <input type="range" id="oRange" min="-180" max="180" step="1" value="0">
   </div>
 </dialog>
-<dialog id="dRep" aria-label="收藏回顧"><div class="rp lime m-big" id="rp"><div class="rp-conf" id="rpConf"></div><div class="rp-bars" id="rpBars"></div><div class="rp-top"><span class="rp-brand" data-i18n-skip>ShouGaYi</span><button type="button" class="rp-x" id="rpX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rp-card" id="rpCard"></div><div class="rp-m" id="rpM"><img id="rpMi" alt=""><span class="rp-say" id="rpSay"></span></div></div></dialog>
+<dialog id="dRep" aria-label="收藏回顧"><div class="rp lime m-big" id="rp"><div class="rp-deco" id="rpDeco" aria-hidden="true"></div><div class="rp-conf" id="rpConf"></div><div class="rp-bars" id="rpBars"></div><div class="rp-top"><span class="rp-brand" data-i18n-skip>ShouGaYi</span><button type="button" class="rp-x" id="rpX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rp-card" id="rpCard"></div><div class="rp-m" id="rpM"><img id="rpMi" alt=""><span class="rp-say" id="rpSay"></span></div></div></dialog>
 <dialog id="dMasc"><div class="dm-in"><h3>選擇吉祥物</h3><div class="dm-g" id="dmGrid"></div><div class="foot"><button type="button" class="btn" id="dmOff">不顯示</button><span style="flex:1"></span><button type="button" class="btn" data-close>取消</button></div></div></dialog>
 <dialog id="dDet" class="det"><div class="det-in">
   <div class="det-top"><button type="button" class="dot" data-close aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><h3>藏品詳情</h3><button type="button" class="dot" id="detFull" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -1943,9 +1952,9 @@ en:{
 }};
 /* 收藏月報／年度回顧字串 */
 Object.assign(I18N.en,{'{m} 月':'{m}','{m}是你的收藏旺季！':'{m} was your peak collecting month!','{m}月報':'{m} Recap','{n} / {t} 件，只差 {m} 件':'{n} / {t} — only {m} to go','{n} 件在這裡入手':'{n} items found here','{n} 套系列全部到齊':'{n} series fully complete','{n} 的':"{n}'s",'{y} 年度回顧':'{y} Wrapped','一共跑了 {n} 個地方':'{n} places in total','一天收了 {n} 件':'{n} items in one day','一心一意，很可以！':'Devoted. I like it!','一日爆收派':'The Haul Hunter','一步一步，慢慢把圖鑑填滿。':'Step by step, filling up the book.','上一期':'Previous','下一期':'Next','下次也帶我去！':'Take me next time!','什麼都想收，興趣超級廣。':'You want it all — such wide taste.','今天由我來播報！':"I'll be your host today!",'件藏品':'items','件還在等你帶回家':'still waiting to come home','你的收藏人格':'Your collector type','入手總花費':'Total spent','再加把勁就集滿了！':'Almost there!','再看一次':'Replay','分享圖卡':'Share card','分散在 {n} 天':'Active days: {n}','唯一的一件':'The only one','專一派':'The Devotee','少而精，我喜歡。':'Few but fine. Nice.','平常很低調，出手就是一整批。':'Quiet most days, then a whole haul at once.','心裡只有「{s}」。':'Only “{s}” on your mind.','想要清單':'Wishlist','我幫你記著了。':"I'm keeping track for you.",'我是「{m}」，今天由我來播報！':"I'm {m}, and I'll be your host today!",'手速也太快了吧！':'Whoa, that was fast!','收了 {n} 件':'Collected: {n}','收得很穩喔！':'Nice and steady!','收藏人格':'Collector type','收藏回顧':'Wrapped','收藏月報':'Recap','收進':'Collected','收進 {n} 件':'{n} collected','最常入手的地方':'Favorite place to buy','最常收的系列':'Top series','最新一件':'Latest','最瘋狂的一天':'Your wildest day','月':'','每個月的收藏':'Month by month','活躍天數':'Active days','看得出來你真的很愛它！':'You clearly love this one!','穩定收集者':'The Steady Collector','第一件':'First','說到做到，一套一套收齊。':'You finish what you start, set after set.','這一套，圓滿了！':'This set is complete!','這就是你！':"That's you!",'那天一定很開心吧！':'That must have been a good day!','錢包辛苦了！':'Your wallet worked hard!','集滿':'Completed','集滿了！':'Completed!','集滿達人':'The Completionist','雜食收藏家':'The Explorer','離集滿最近':'Closest to complete',
- '這個月你收進了':'This month you collected','今年你收進了':'This year you collected','比上個月多 {n} 件':'{n} more than last month','比上個月少 {n} 件':'{n} fewer than last month','跟上個月一樣多':'Same as last month','比去年多 {n} 件':'{n} more than last year','比去年少 {n} 件':'{n} fewer than last year','跟去年一樣多':'Same as last year','這個月新增 {n} 件':'{n} added this month','今年新增 {n} 件':'{n} added this year','這個月的收藏':'This month','今年的收藏':'This year','月報測試':'Recap test','用示範資料播放':'Play with sample data','月報':'Recap','年報':'Wrapped','寶可夢中心徽章':'Pokémon Center pins','吉伊卡哇吊飾':'Chiikawa charms','扭蛋小物':'Capsule toys','台北寶可夢中心':'Pokémon Center Taipei','網路拍賣':'Online auction','誠品':'Eslite','扭蛋':'Capsule','{y} 年報':'{y} Wrapped'});
+ '這個月你收進了':'This month you collected','今年你收進了':'This year you collected','比上個月多 {n} 件':'{n} more than last month','比上個月少 {n} 件':'{n} fewer than last month','跟上個月一樣多':'Same as last month','比去年多 {n} 件':'{n} more than last year','比去年少 {n} 件':'{n} fewer than last year','跟去年一樣多':'Same as last year','這個月新增 {n} 件':'{n} added this month','今年新增 {n} 件':'{n} added this year','這個月的收藏':'This month','今年的收藏':'This year',"「{m}」報到！來看看你的收藏吧！":"{m} reporting in! Let’s see your collection!","清清喉嚨……「{m}」開播囉！":"Ahem… {m} is on air!","開播囉！":"We're on air!","{n} 件！你的櫃子還放得下嗎？":"{n} items! Is your shelf still big enough?","這速度，我差點跟不上！":"I could barely keep up!","一件一件，越來越壯觀！":"One by one, getting impressive!","節奏剛剛好！":"Perfect pace!","每一件都是精挑細選吧？":"Every one hand-picked, right?","慢慢收，才有味道。":"Slow collecting has its charm.","{m}簡直是收藏大爆發！":"{m} was a collecting explosion!","{m}的你，好忙！":"You were busy in {m}!","「{s}」根本是你的本命吧？":"“{s}” is your true love, huh?","誰能比得過「{s}」！":"Nothing beats “{s}”!","專心收「{s}」，好專一！":"All in on “{s}” — so loyal!","全員到齊，拍手！":"Everyone’s here — applause!","集滿的感覺，爽！":"Completing a set feels great!","只差 {m} 件，衝啊！":"Only {m} to go — let’s go!","我已經在等它們到齊了！":"I can't wait to see them all together!","那天是不是在逛街？":"Were you out shopping that day?","一口氣收了 {n} 件，猛！":"{n} in one go — wow!","「{p}」是你的寶庫吧！":"“{p}” must be your treasure trove!","你的收藏秘密基地！":"Your secret collecting spot!","願望清單，一個一個實現！":"Making wishes come true, one by one!","好想快點認識它們！":"Can't wait to meet them!","沒錯，說的就是你！":"Yep, that’s totally you!","很有你的風格！":"So very you!",'月報測試':'Recap test','用示範資料播放':'Play with sample data','月報':'Recap','年報':'Wrapped','寶可夢中心徽章':'Pokémon Center pins','吉伊卡哇吊飾':'Chiikawa charms','扭蛋小物':'Capsule toys','台北寶可夢中心':'Pokémon Center Taipei','網路拍賣':'Online auction','誠品':'Eslite','扭蛋':'Capsule','{y} 年報':'{y} Wrapped'});
 Object.assign(I18N['zh-CN'],{'{m} 月':'{m} 月','{m}是你的收藏旺季！':'{m}是你的收藏旺季！','{m}月報':'{m}月报','{n} / {t} 件，只差 {m} 件':'{n} / {t} 件，只差 {m} 件','{n} 件':'{n} 件','{n} 件在這裡入手':'{n} 件在这里入手','{n} 套系列全部到齊':'{n} 套系列全部到齐','{n} 的':'{n} 的','{y} 年度回顧':'{y} 年度回顾','一共跑了 {n} 個地方':'一共跑了 {n} 个地方','一天收了 {n} 件':'一天收了 {n} 件','一心一意，很可以！':'一心一意，很可以！','一日爆收派':'一日爆收派','一步一步，慢慢把圖鑑填滿。':'一步一步，慢慢把图鉴填满。','上一期':'上一期','下一期':'下一期','下次也帶我去！':'下次也带我去！','什麼都想收，興趣超級廣。':'什么都想收，兴趣超级广。','今天由我來播報！':'今天由我来播报！','件藏品':'件藏品','件還在等你帶回家':'件还在等你带回家','你的收藏人格':'你的收藏人格','入手總花費':'入手总花费','再加把勁就集滿了！':'再加把劲就集满了！','再看一次':'再看一次','分享圖卡':'分享图卡','分散在 {n} 天':'分散在 {n} 天','唯一的一件':'唯一的一件','專一派':'专一派','少而精，我喜歡。':'少而精，我喜欢。','平常很低調，出手就是一整批。':'平常很低调，出手就是一整批。','心裡只有「{s}」。':'心里只有「{s}」。','想要清單':'想要清单','我幫你記著了。':'我帮你记着了。','我是「{m}」，今天由我來播報！':'我是「{m}」，今天由我来播报！','手速也太快了吧！':'手速也太快了吧！','收了 {n} 件':'收了 {n} 件','收得很穩喔！':'收得很稳哦！','收藏人格':'收藏人格','收藏回顧':'收藏回顾','收藏月報':'收藏月报','收進':'收进','收進 {n} 件':'收进 {n} 件','最常入手的地方':'最常入手的地方','最常收的系列':'最常收的系列','最新一件':'最新一件','最瘋狂的一天':'最疯狂的一天','月':'月','每個月的收藏':'每个月的收藏','活躍天數':'活跃天数','看得出來你真的很愛它！':'看得出来你真的很爱它！','穩定收集者':'稳定收集者','第一件':'第一件','說到做到，一套一套收齊。':'说到做到，一套一套收齐。','這一套，圓滿了！':'这一套，圆满了！','這就是你！':'这就是你！','那天一定很開心吧！':'那天一定很开心吧！','錢包辛苦了！':'钱包辛苦了！','集滿':'集满','集滿了！':'集满了！','集滿達人':'集满达人','雜食收藏家':'杂食收藏家','離集滿最近':'离集满最近',
- '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏','月報測試':'月报测试','用示範資料播放':'用示范数据播放','月報':'月报','年報':'年报','寶可夢中心徽章':'宝可梦中心徽章','吉伊卡哇吊飾':'吉伊卡哇挂饰','扭蛋小物':'扭蛋小物','台北寶可夢中心':'台北宝可梦中心','網路拍賣':'网络拍卖','誠品':'诚品','扭蛋':'扭蛋','關閉':'关闭','{y} 年報':'{y} 年报'});
+ '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏',"「{m}」報到！來看看你的收藏吧！":"「{m}」报到！来看看你的收藏吧！","清清喉嚨……「{m}」開播囉！":"清清喉咙……「{m}」开播啰！","開播囉！":"开播啰！","{n} 件！你的櫃子還放得下嗎？":"{n} 件！你的柜子还放得下吗？","這速度，我差點跟不上！":"这速度，我差点跟不上！","一件一件，越來越壯觀！":"一件一件，越来越壮观！","節奏剛剛好！":"节奏刚刚好！","每一件都是精挑細選吧？":"每一件都是精挑细选吧？","慢慢收，才有味道。":"慢慢收，才有味道。","{m}簡直是收藏大爆發！":"{m}简直是收藏大爆发！","{m}的你，好忙！":"{m}的你，好忙！","「{s}」根本是你的本命吧？":"「{s}」根本是你的本命吧？","誰能比得過「{s}」！":"谁能比得过「{s}」！","專心收「{s}」，好專一！":"专心收「{s}」，好专一！","全員到齊，拍手！":"全员到齐，拍手！","集滿的感覺，爽！":"集满的感觉，爽！","只差 {m} 件，衝啊！":"只差 {m} 件，冲啊！","我已經在等它們到齊了！":"我已经在等它们到齐了！","那天是不是在逛街？":"那天是不是在逛街？","一口氣收了 {n} 件，猛！":"一口气收了 {n} 件，猛！","「{p}」是你的寶庫吧！":"「{p}」是你的宝库吧！","你的收藏秘密基地！":"你的收藏秘密基地！","願望清單，一個一個實現！":"愿望清单，一个一个实现！","好想快點認識它們！":"好想快点认识它们！","沒錯，說的就是你！":"没错，说的就是你！","很有你的風格！":"很有你的风格！",'月報測試':'月报测试','用示範資料播放':'用示范数据播放','月報':'月报','年報':'年报','寶可夢中心徽章':'宝可梦中心徽章','吉伊卡哇吊飾':'吉伊卡哇挂饰','扭蛋小物':'扭蛋小物','台北寶可夢中心':'台北宝可梦中心','網路拍賣':'网络拍卖','誠品':'诚品','扭蛋':'扭蛋','關閉':'关闭','{y} 年報':'{y} 年报'});
 
 const LANGS=['zh-TW','zh-CN','en'];
 function pickLang(){try{const v=localStorage.getItem('cv.lang');if(LANGS.includes(v))return v}catch(_){}for(const l of (navigator.languages||[navigator.language||''])){const x=(l||'').toLowerCase();if(/^zh-(cn|sg|hans)/.test(x)||x==='zh-hans')return 'zh-CN';if(x.startsWith('zh'))return 'zh-TW';if(x.startsWith('en'))return 'en'}return 'en'}
@@ -3771,53 +3780,78 @@ function repData(k,key){
 const ICO={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>'};
 const thI=it=>`<i style="${bg(thumb(it))}"></i>`;
-function repSlides(d){
+const REP_STK_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><g transform=\"rotate(-6 512 512)\"><path d=\"M165 370Q170 300 237 281L533 199Q600 180 660 216L810 304Q870 340 862 410L838 630Q830 700 767 730L513 850Q450 880 389 846L201 744Q140 710 145 640Z\" transform=\"translate(34 46)\" fill=\"#ff6b2c\" stroke=\"#111214\" stroke-width=\"26\" stroke-linejoin=\"round\"/><path d=\"M165 370Q170 300 237 281L533 199Q600 180 660 216L810 304Q870 340 862 410L838 630Q830 700 767 730L513 850Q450 880 389 846L201 744Q140 710 145 640Z\" fill=\"#d8ff3d\" stroke=\"#111214\" stroke-width=\"26\" stroke-linejoin=\"round\"/><path d=\"M562 674H976V537H562ZM574 856 724 832Q708 730 680.5 633.5Q653 537 613.5 454.5Q574 372 521 311Q511 327 493.5 351.5Q476 376 456.5 400.5Q437 425 421 439Q463 486 493.0 552.0Q523 618 543.0 695.5Q563 773 574 856ZM791 597 933 579Q908 416 860.0 286.5Q812 157 733.5 61.0Q655 -35 539 -100Q531 -85 514.5 -62.5Q498 -40 479.5 -17.5Q461 5 446 19Q553 70 623.0 151.0Q693 232 733.0 343.5Q773 455 791 597ZM622 555Q650 441 698.0 339.0Q746 237 817.0 157.0Q888 77 984 29Q968 16 949.0 -5.0Q930 -26 913.0 -49.0Q896 -72 885 -91Q783 -30 710.5 62.0Q638 154 588.5 272.5Q539 391 505 529ZM300 840H444V-96H300ZM94 61 76 197 129 243 368 310Q375 281 386.5 245.5Q398 210 408 187Q318 158 261.5 138.0Q205 118 172.5 104.0Q140 90 122.5 80.0Q105 70 94 61ZM94 61Q90 80 81.5 105.0Q73 130 62.5 154.5Q52 179 41 194Q56 203 67.0 220.0Q78 237 78 268V749H221V168Q221 168 202.0 158.5Q183 149 157.5 133.0Q132 117 113.0 98.0Q94 79 94 61Z\" transform=\"translate(505.0 530.0) rotate(0) scale(0.4812 -0.4812) translate(-512.5 -378.0)\" fill=\"#111214\"/></g></svg>";
+/* 固定種子亂數：同一期、同一份資料 → 每次播放內容都一樣（再看一次不會變） */
+const repHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const repRng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let r=Math.imul(seed^seed>>>15,1|seed);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296};
+const REP_STK='data:image/svg+xml;base64,'+btoa(REP_STK_SVG);
+/* 藏品貼圖：照片去背／縮圖，裁掉透明邊；沒有透明的就當方形貼紙 */
+const repCut=new Map();
+function repStk(it){const k=it.id+':'+(it.upd||0);if(repCut.has(k))return {k,...repCut.get(k)};const u0=thumb(it);repCut.set(k,{u:u0,cut:0});
+  (async()=>{let im=null;try{im=it.kind==='img'&&it.file?await blobImg(it.file):await loadImg(u0)}catch(_){}if(!im)return;let v;
+    if(hasAlpha(im))v={u:cropAlpha(texSrc(im,420)).toDataURL('image/png'),cut:1};else v={u:it.kind==='img'&&it.file?(()=>{const c=texSrc(im,420);return c.toDataURL?c.toDataURL('image/jpeg',.85):u0})():u0,cut:0};
+    repCut.set(k,v);document.querySelectorAll(`#rpDeco [data-sk="${CSS.escape(k)}"]`).forEach(el=>{el.className='rp-st '+(v.cut?'cut':'sq');el.firstChild.src=v.u})})();
+  return {k,...repCut.get(k)}}
+const ZONES={r:[[60,82,12,22],[74,88,38,52],[6,22,72,84]],l:[[60,82,12,22],[74,88,38,52],[70,86,72,84]],big:[[64,84,12,22],[78,90,36,48],[8,20,64,76],[80,92,64,76]],none:[[70,86,10,18],[80,90,88,93]]};
+const BRAND=[[0,30],[98,22],[96,94],[2,92],[50,2],[99,62],[0,60]];
+function repSlides(d,R){
+  const pick=a=>a[Math.floor(R()*a.length)%a.length],shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
   const M=mascIt(),mn=M?.name||t('收尬意'),m=d.k==='m',L=[],nm=prof().name;
-  const ks=repKeys(d.k),ix=ks.indexOf(d.key);
+  const ks=repKeys(d.k),ix=ks.indexOf(d.key);let prevC='';
+  const add=(cs,o)=>{const c0=cs.filter(c=>c!==prevC),c=pick(c0.length?c0:cs);prevC=c;o.c=c;
+    // 背景品牌貼紙 1～2 張（避開吉祥物那一角）
+    const mz=o.m||'r',br=shuf(BRAND.filter(([x,y])=>!(y>80&&((mz==='r'&&x>60)||(mz==='l'&&x<40)||mz==='big')))).slice(0,1+(R()<.55?1:0));
+    o.deco=br.map(([x,y])=>({b:1,x:x+(R()*6-3),y:y+(R()*6-3),w:150+R()*90,r:R()*50-25}));
+    // 這一頁相關的收藏貼圖
+    const its=shuf((o.st||[]).filter(i=>i&&(i.file||i.thumb)&&thumb(i))).slice(0,Math.min(3,(ZONES[mz]||ZONES.r).length)),zs=shuf(ZONES[mz]||ZONES.r);
+    its.forEach((it,k)=>{const [x0,x1,y0,y1]=zs[k];o.deco.push({it,x:x0+R()*(x1-x0),y:y0+R()*(y1-y0),w:(mz==='none'?78:92)+R()*34,r:R()*36-18})});
+    delete o.st;L.push(o)};
   // 1 封面
-  L.push({c:'lime',m:'big',say:M?t('我是「{m}」，今天由我來播報！',{m:mn}):t('今天由我來播報！'),
+  add(['lime','pink'],{m:'big',st:d.got,say:M?pick([t('我是「{m}」，今天由我來播報！',{m:mn}),t('「{m}」報到！來看看你的收藏吧！',{m:mn}),t('清清喉嚨……「{m}」開播囉！',{m:mn})]):pick([t('今天由我來播報！'),t('開播囉！')]),
     h:`${nm?`<p class="rp-k">${esc(t('{n} 的',{n:nm}))}</p>`:''}<h2 class="rp-big">${m?esc(monName(d.key))+'<br>'+esc(t('收藏月報')):esc(d.key)+'<br>'+esc(t('收藏回顧'))}</h2>${ks.length>1?`<div class="rp-sw"><button type="button" data-p="1" aria-label="${esc(t('上一期'))}" ${ix>=ks.length-1?'disabled':''}>${ICO.l}</button><span>${esc(m?d.key.replace('-','/'):d.key)}</span><button type="button" data-p="-1" aria-label="${esc(t('下一期'))}" ${ix<=0?'disabled':''}>${ICO.r}</button></div>`:''}`});
   // 2 件數
   const df=d.n-d.prevN,cmp=d.prevN?(df>0?t(m?'比上個月多 {n} 件':'比去年多 {n} 件',{n:df}):df<0?t(m?'比上個月少 {n} 件':'比去年少 {n} 件',{n:-df}):t(m?'跟上個月一樣多':'跟去年一樣多')):'';
-  L.push({c:'org',m:'r',say:d.n>=10?t('手速也太快了吧！'):d.n>=3?t('收得很穩喔！'):t('少而精，我喜歡。'),
+  add(['org','vio'],{m:'r',st:d.got,say:pick(d.n>=10?[t('手速也太快了吧！'),t('{n} 件！你的櫃子還放得下嗎？',{n:d.n}),t('這速度，我差點跟不上！')]:d.n>=3?[t('收得很穩喔！'),t('一件一件，越來越壯觀！'),t('節奏剛剛好！')]:[t('少而精，我喜歡。'),t('每一件都是精挑細選吧？'),t('慢慢收，才有味道。')]),
     h:`<p class="rp-k">${esc(t(m?'這個月你收進了':'今年你收進了'))}</p><b class="rp-num" data-n="${d.n}">0</b><p class="rp-u">${esc(t('件藏品'))}</p>${cmp?`<span class="rp-tag${df>0?' up':''}">${esc(cmp)}</span>`:''}<span class="rp-tag">${esc(t('分散在 {n} 天',{n:d.days}))}</span>`});
   // 3 年報：每月長條
-  if(d.months){const mx=Math.max(...d.months,1),hot=d.months.indexOf(Math.max(...d.months));
-    L.push({c:'vio',m:'l',say:t('{m}是你的收藏旺季！',{m:monName(d.key+'-'+String(hot+1).padStart(2,'0'))}),
+  if(d.months){const mx=Math.max(...d.months,1),hot=d.months.indexOf(Math.max(...d.months)),hm=monName(d.key+'-'+String(hot+1).padStart(2,'0'));
+    add(['vio','paper'],{m:'l',st:d.got.filter(i=>+dOf(i).slice(5,7)===hot+1),say:pick([t('{m}是你的收藏旺季！',{m:hm}),t('{m}簡直是收藏大爆發！',{m:hm}),t('{m}的你，好忙！',{m:hm})]),
       h:`<p class="rp-k">${esc(t('每個月的收藏'))}</p><div class="rp-mo">${d.months.map((v,k)=>`<div><b class="${k===hot?'hot':v?'has':''}" style="--h:${Math.round(v/mx*100)}%;--k:${k}"></b><small>${k+1}</small></div>`).join('')}</div>`})}
   // 4 最常收的系列
-  if(d.top[0]){const x=d.top[0];
-    L.push({c:'pink',m:'r',say:d.top.length>1?t('看得出來你真的很愛它！'):t('一心一意，很可以！'),
-      h:`<p class="rp-k">${esc(t('最常收的系列'))}</p><h2 class="rp-t">${esc(x.s.name)}</h2><p class="rp-u">${esc(t('收了 {n} 件',{n:x.n}))}</p>${d.top.length>1?`<ol class="rp-rank">${d.top.slice(1,m?3:4).map((y,k)=>`<li><em>${k+2}</em><span>${esc(y.s.name)}</span><small>${esc(t('{n} 件',{n:y.n}))}</small></li>`).join('')}</ol>`:`<div class="rp-thumbs">${x.its.slice(-6).map(thI).join('')}</div>`}`})}
+  if(d.top[0]){const x=d.top[0],sn=x.s.name;
+    add(['pink','lime'],{m:'r',st:x.its,say:pick(d.top.length>1?[t('看得出來你真的很愛它！'),t('「{s}」根本是你的本命吧？',{s:sn}),t('誰能比得過「{s}」！',{s:sn})]:[t('一心一意，很可以！'),t('專心收「{s}」，好專一！',{s:sn})]),
+      h:`<p class="rp-k">${esc(t('最常收的系列'))}</p><h2 class="rp-t">${esc(sn)}</h2><p class="rp-u">${esc(t('收了 {n} 件',{n:x.n}))}</p>${d.top.length>1?`<ol class="rp-rank">${d.top.slice(1,m?3:4).map((y,k)=>`<li><em>${k+2}</em><span>${esc(y.s.name)}</span><small>${esc(t('{n} 件',{n:y.n}))}</small></li>`).join('')}</ol>`:''}`})}
   // 5 集滿／離集滿最近
-  if(d.done.length)L.push({c:'lime',m:'l',conf:1,say:t('這一套，圓滿了！'),
+  if(d.done.length)add(['lime'],{m:'l',conf:1,st:d.done.flatMap(s=>rIn(s.id).filter(i=>!i.want)),say:pick([t('這一套，圓滿了！'),t('全員到齊，拍手！'),t('集滿的感覺，爽！')]),
     h:`<p class="rp-k">${esc(t('集滿了！'))}</p><h2 class="rp-t">${d.done.slice(0,3).map(s=>esc(s.name)).join('<br>')}</h2><span class="rp-tag up">${esc(t('{n} 套系列全部到齊',{n:d.done.length}))}</span>`});
-  else if(d.near)L.push({c:'paper',m:'r',say:t('再加把勁就集滿了！'),
-    h:`<p class="rp-k">${esc(t('離集滿最近'))}</p><h2 class="rp-t">${esc(d.near.s.name)}</h2><div class="rp-bar" style="--p:${Math.round(d.near.q.p*100)}%"><b></b></div><p class="rp-u">${esc(t('{n} / {t} 件，只差 {m} 件',{n:d.near.q.n,t:d.near.q.t,m:d.near.q.t-d.near.q.n}))}</p>`});
+  else if(d.near){const ms=d.near.q.t-d.near.q.n;add(['paper','pink'],{m:'r',st:rIn(d.near.s.id).filter(i=>!i.want),say:pick([t('再加把勁就集滿了！'),t('只差 {m} 件，衝啊！',{m:ms}),t('我已經在等它們到齊了！')]),
+    h:`<p class="rp-k">${esc(t('離集滿最近'))}</p><h2 class="rp-t">${esc(d.near.s.name)}</h2><div class="rp-bar" style="--p:${Math.round(d.near.q.p*100)}%"><b></b></div><p class="rp-u">${esc(t('{n} / {t} 件，只差 {m} 件',{n:d.near.q.n,t:d.near.q.t,m:ms}))}</p>`})}
   // 6 第一件／最新一件
   if(d.n){const a=d.got[0],b=d.got.at(-1),pol=(it,lb)=>`<div class="rp-pol">${thI(it)}<small>${esc(lb)}</small><b>${esc(it.name)}</b><span>${esc(fmtD(dOf(it)))}</span></div>`;
-    L.push({c:'paper',m:'none',h:`<p class="rp-k">${esc(t(m?'這個月的收藏':'今年的收藏'))}</p><div class="rp-pair">${d.n>1?pol(a,t('第一件'))+pol(b,t('最新一件')):pol(a,t('唯一的一件'))}</div>`})}
+    add(['paper'],{m:'none',h:`<p class="rp-k">${esc(t(m?'這個月的收藏':'今年的收藏'))}</p><div class="rp-pair">${d.n>1?pol(a,t('第一件'))+pol(b,t('最新一件')):pol(a,t('唯一的一件'))}</div>`})}
   // 7 最瘋狂的一天
-  if(d.busy&&d.busy[1]>=2)L.push({c:'org',m:'l',say:t('那天一定很開心吧！'),
+  if(d.busy&&d.busy[1]>=2)add(['org','pink'],{m:'l',st:d.got.filter(i=>dOf(i)===d.busy[0]),say:pick([t('那天一定很開心吧！'),t('那天是不是在逛街？'),t('一口氣收了 {n} 件，猛！',{n:d.busy[1]})]),
     h:`<p class="rp-k">${esc(t('最瘋狂的一天'))}</p><h2 class="rp-big">${esc(fmtD(d.busy[0]).replace(/^\d{4}\//,''))}</h2><p class="rp-u">${esc(t('一天收了 {n} 件',{n:d.busy[1]}))}</p>`});
   // 8 入手地點
-  if(d.place)L.push({c:'pink',m:'r',say:t('下次也帶我去！'),
+  if(d.place)add(['pink','vio','org'],{m:'r',st:d.got.filter(i=>(i.place||'').trim()===d.place[0]),say:pick([t('下次也帶我去！'),t('「{p}」是你的寶庫吧！',{p:d.place[0]}),t('你的收藏秘密基地！')]),
     h:`<p class="rp-k">${esc(t('最常入手的地方'))}</p><h2 class="rp-t">${esc(d.place[0])}</h2><p class="rp-u">${esc(t('{n} 件在這裡入手',{n:d.place[1]}))}</p>${d.plN>1?`<span class="rp-tag">${esc(t('一共跑了 {n} 個地方',{n:d.plN}))}</span>`:''}`});
   // 9 總花費（預設不出現）
-  if(REP_SPEND&&d.hasPrice)L.push({c:'vio',m:'l',say:t('錢包辛苦了！'),h:`<p class="rp-k">${esc(t('入手總花費'))}</p><h2 class="rp-big">${esc(fmtMoney(d.spend))}</h2>`});
+  if(REP_SPEND&&d.hasPrice)add(['vio'],{m:'l',say:t('錢包辛苦了！'),h:`<p class="rp-k">${esc(t('入手總花費'))}</p><h2 class="rp-big">${esc(fmtMoney(d.spend))}</h2>`});
   // 10 想要清單
-  if(d.wantAll)L.push({c:'vio',m:'r',say:t('我幫你記著了。'),
+  if(d.wantAll)add(['vio','org'],{m:'r',st:rI().filter(i=>i.want),say:pick([t('我幫你記著了。'),t('願望清單，一個一個實現！'),t('好想快點認識它們！')]),
     h:`<p class="rp-k">${esc(t('想要清單'))}</p><b class="rp-num" data-n="${d.wantAll}">0</b><p class="rp-u">${esc(t('件還在等你帶回家'))}</p>${d.wantNew?`<span class="rp-tag">${esc(t(m?'這個月新增 {n} 件':'今年新增 {n} 件',{n:d.wantNew}))}</span>`:''}`});
   // 11 收藏人格
-  L.push({c:'ink',m:'l',say:t('這就是你！'),h:`<p class="rp-k">${esc(t('你的收藏人格'))}</p><div><span class="rp-pers">${esc(d.pers.t)}</span></div><p class="rp-d">${esc(d.pers.d)}</p>`});
+  add(['ink'],{m:'l',st:d.top[0]?.its,say:pick([t('這就是你！'),t('沒錯，說的就是你！'),t('很有你的風格！')]),h:`<p class="rp-k">${esc(t('你的收藏人格'))}</p><div><span class="rp-pers">${esc(d.pers.t)}</span></div><p class="rp-d">${esc(d.pers.d)}</p>`});
   // 12 總結＋分享
-  L.push({c:'lime',m:'none',end:1,say:'',h:`<p class="rp-k">${esc(repTitle(d.k,d.key))}</p><div class="rp-sum"><div class="n"><small>${esc(t('收進'))}</small><b>${d.n}</b></div><div class="n"><small>${esc(t('集滿'))}</small><b>${d.done.length}</b></div>${d.top[0]?`<div class="w"><small>${esc(t('最常收的系列'))}</small><b>${esc(d.top[0].s.name)}</b></div>`:''}${d.place?`<div class="w"><small>${esc(t('最常入手的地方'))}</small><b>${esc(d.place[0])}</b></div>`:''}<div class="w"><small>${esc(t('收藏人格'))}</small><b>${esc(d.pers.t)}</b></div></div><div class="rp-acts"><button type="button" class="pri" data-act="share">${ICO.sh}${esc(t('分享圖卡'))}</button><button type="button" data-act="again">${ICO.re}${esc(t('再看一次'))}</button></div>`});
+  add(['lime'],{m:'none',end:1,say:'',h:`<p class="rp-k">${esc(repTitle(d.k,d.key))}</p><div class="rp-sum"><div class="n"><small>${esc(t('收進'))}</small><b>${d.n}</b></div><div class="n"><small>${esc(t('集滿'))}</small><b>${d.done.length}</b></div>${d.top[0]?`<div class="w"><small>${esc(t('最常收的系列'))}</small><b>${esc(d.top[0].s.name)}</b></div>`:''}${d.place?`<div class="w"><small>${esc(t('最常入手的地方'))}</small><b>${esc(d.place[0])}</b></div>`:''}<div class="w"><small>${esc(t('收藏人格'))}</small><b>${esc(d.pers.t)}</b></div></div><div class="rp-acts"><button type="button" class="pri" data-act="share">${ICO.sh}${esc(t('分享圖卡'))}</button><button type="button" data-act="again">${ICO.re}${esc(t('再看一次'))}</button></div>`});
   return L}
+function repDecoHTML(s){return (s.deco||[]).map((o,k)=>{const st=`left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%;width:${Math.round(o.w)}px;--r:${o.r.toFixed(1)}deg;animation-delay:${(.12+k*.07).toFixed(2)}s`;
+  if(o.b)return `<i class="rp-st br" style="${st}"><img alt="" src="${REP_STK}"></i>`;const v=repStk(o.it);return `<i class="rp-st ${v.cut?'cut':'sq'}" data-sk="${esc(v.k)}" style="${st}"><img alt="" src="${esc(v.u)}"></i>`}).join('')}
 let RP=null;
 function openRep(k,demo){REPSRC=demo?repDemo():null;const key=repDefault(k);if(!key){REPSRC=null;return}RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
-function repBuild(){RP.d=repData(RP.k,RP.key);RP.sl=repSlides(RP.d);$('#rpBars').innerHTML=RP.sl.map(()=>'<i><b></b></i>').join('');$('#rpMi').src=$('#mascImg').getAttribute('src')||APP_ICON}
+function repBuild(){RP.d=repData(RP.k,RP.key);RP.sl=repSlides(RP.d,repRng(repHash([RP.k,RP.key,mascIt()?.id||'',LANG,...RP.d.got.map(i=>i.id+':'+(i.upd||0))].join('|'))));RP.sl.forEach(s=>s.deco.forEach(o=>o.it&&repStk(o.it)));$('#rpBars').innerHTML=RP.sl.map(()=>'<i><b></b></i>').join('');$('#rpMi').src=$('#mascImg').getAttribute('src')||APP_ICON}
 function repGo(i){if(!RP)return;RP.i=Math.max(0,Math.min(RP.sl.length-1,i));RP.el=0;const s=RP.sl[RP.i],rp=$('#rp');
-  rp.className='rp '+s.c+' m-'+(s.m||'r');$('#rpCard').innerHTML=s.h;
+  rp.className='rp '+s.c+' m-'+(s.m||'r');$('#rpCard').innerHTML=s.h;$('#rpDeco').innerHTML=repDecoHTML(s);
   const say=$('#rpSay');say.textContent=s.say||'';const mm=$('#rpM');mm.classList.remove('talk');void mm.offsetWidth;if(s.say)mm.classList.add('talk');
   $('#rpConf').innerHTML=s.conf&&!reduce?Array.from({length:26},(_,k)=>`<i style="left:${(k*37)%100}%;background:${['#d8ff3d','#ff6b2c','#ff7ad9','#8f6bff','#fff'][k%5]};animation-duration:${2.4+(k%7)*.35}s;animation-delay:${-(k%9)*.4}s"></i>`).join(''):'';
   [...$('#rpBars').children].forEach((b,k)=>b.firstChild.style.width=k<RP.i?'100%':'0');
@@ -3883,7 +3917,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r94';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r95';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
