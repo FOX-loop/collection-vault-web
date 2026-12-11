@@ -2396,11 +2396,13 @@ $('#cutCancel').onclick=()=>{CUT.cb=null;$('#dCut').close()};
 $('#cutDone').onclick=async()=>{if(!CUT.res)return;const c=cropAlpha(CUT.res.full),b=await new Promise(r=>c.toBlob(r,'image/png'));const cb=CUT.cb;CUT.cb=null;$('#dCut').close();cb?.(new File([b],'cutout.png',{type:'image/png'}))};
 addEventListener('resize',()=>{if($('#dCut').open)cutSize()});
 // 正面：一般照片 → 去背鈕；拍照 → 直接開去背
-$('#bCut').onclick=async()=>{const f=frontImg();if(!f)return;openCut(f,async nf=>{pend={kind:'img',file:nf};relPend=undefined;backPend=undefined;adjPend=undefined;$('#iFileT').textContent=t('去背照片');dirty.set($('#dItem'),true);
-  const o=await photoCard(nf,curBack(),curAdj());pvShow(o);applyOri();backUI(o.userData.cut);cutUI();relUI()})};
+$('#bCut').onclick=async()=>{const f=frontImg();if(!f)return;const hadRel=!!curRel();openCut(f,async nf=>{pend={kind:'img',file:nf};relPend=undefined;backPend=undefined;adjPend=undefined;$('#iFileT').textContent=t('去背照片');dirty.set($('#dItem'),true);
+  const o=await photoCard(nf,curBack(),curAdj());pvShow(o);applyOri();backUI(o.userData.cut);cutUI();relUI();if(hadRel)await relMake()})};
 function relUI(){const b=$('#bRel');if(!b)return;const f=frontImg();b.hidden=!f||!!curBack();b.classList.toggle('on',!!curRel());b.setAttribute('aria-pressed',String(!!curRel()))}
 $('#bRel').onclick=async()=>{const b=$('#bRel'),f=frontImg();if(!f||b.classList.contains('busy'))return;const m=$('#iMsg');
   if(curRel()){relPend=null;dirty.set($('#dItem'),true);await pvFront();return}
+  await relMake()};
+async function relMake(){const b=$('#bRel'),f=frontImg(),m=$('#iMsg');if(!f)return;
   b.classList.add('busy');m.textContent=t('立體化中…');
   try{const d=await depthOf(f,p=>{m.textContent=p<0?t('立體化中…'):t('下載立體化模型中… {p}%',{p})});relPend=d;dirty.set($('#dItem'),true);m.textContent='';await pvFront()}
   catch(e){console.warn(e);m.textContent=t('這個瀏覽器無法立體化')}finally{b.classList.remove('busy')}};
@@ -2936,7 +2938,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.11-r67';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r68';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
