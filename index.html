@@ -1715,6 +1715,15 @@ body:has(#wish:not([hidden])) #confetti{z-index:71}
 @keyframes wWob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}
 @keyframes wOut{to{opacity:0;transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){#wish *{animation:none!important}}
+/* r100：導覽列中間徽章＝吉祥物（黑底圓形、藏品在裡面），沒選吉祥物時用舞台圖示；收藏頁標題旁的吉祥物拿掉避免重複 */
+.tb-badge .tb-masc{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.tb-badge.m{background:radial-gradient(circle at 50% 42%,#4a3a66 0%,#1d1630 62%,#111 100%);box-shadow:3px 3px 0 #ff6b2c}
+.tabbar [data-tab=stage].on .tb-badge.m{box-shadow:0 0 0 4px #d8ff3d,3px 3px 0 4px #ff6b2c}
+.tb-badge.m svg{display:none}
+.tabbar [data-tab=stage].on .tb-badge.m .tb-masc{animation:tbMasc 2.6s ease-in-out infinite}
+@keyframes tbMasc{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.tabbar [data-tab=stage].on .tb-badge.m .tb-masc{animation:none}}
+html.pop .col-h .masc{display:none!important}
 /* r92：全螢幕／AR 底部工具列——眼睛鈕和風格列排成同一列置中、留間距，滑桿圓點收進膠囊 */
 #fxUi{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 12px;pointer-events:none}
 #fxUi[hidden]{display:none}
@@ -1877,7 +1886,7 @@ html.pop .px-row>span{color:#111;font-weight:800}
 <div class="syspop" id="sysPop" hidden role="dialog"><div class="sysit"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 11v3.2M12 16.8v.01"/></svg></span><span class="grow"><b>雲端同步暫停</b><small>Google 登入已過期</small></span><button type="button" class="sgo" id="sysGo">登入</button></div></div>
 <div class="adbar" id="adBar" aria-label="廣告"><span>廣告</span></div>
 <div class="tabbar" id="tabbar" role="navigation" aria-label="主選單">
-  <button type="button" data-tab="stage" aria-label="展覽"><i class="tb-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 3h11L33 27H7z" fill="#fff" fill-opacity=".42" stroke="none"/><path d="M9 27v3.6c0 2 4.9 3.6 11 3.6s11-1.6 11-3.6V27" fill="#111"/><ellipse cx="20" cy="27" rx="11" ry="3.6" fill="#fff"/><path d="M20 7c.9 4.7 3 6.8 7.6 7.6C23 15.5 20.9 17.6 20 22.3c-.9-4.7-3-6.8-7.6-7.7C17 13.8 19.1 11.7 20 7z" fill="#d8ff3d"/><circle cx="29.5" cy="6.5" r="1.5" fill="#fff" stroke="none"/><circle cx="10.5" cy="10" r="1.2" fill="#fff" stroke="none"/></svg></i><span>展覽</span></button>
+  <button type="button" data-tab="stage" aria-label="展覽"><i class="tb-badge" aria-hidden="true"><img class="tb-masc" id="tbMasc" alt="" hidden><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 3h11L33 27H7z" fill="#fff" fill-opacity=".42" stroke="none"/><path d="M9 27v3.6c0 2 4.9 3.6 11 3.6s11-1.6 11-3.6V27" fill="#111"/><ellipse cx="20" cy="27" rx="11" ry="3.6" fill="#fff"/><path d="M20 7c.9 4.7 3 6.8 7.6 7.6C23 15.5 20.9 17.6 20 22.3c-.9-4.7-3-6.8-7.6-7.7C17 13.8 19.1 11.7 20 7z" fill="#d8ff3d"/><circle cx="29.5" cy="6.5" r="1.5" fill="#fff" stroke="none"/><circle cx="10.5" cy="10" r="1.2" fill="#fff" stroke="none"/></svg></i><span>展覽</span></button>
   <button type="button" data-tab="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>收藏</span></button>
   <span class="tb-add" id="tbAdd"></span>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>設定</span></button>
@@ -3993,7 +4002,7 @@ function mascIt(){let v=null;try{v=localStorage.getItem('cv.mascot')}catch(_){}i
 let mascU=null;const mascSrc=it=>{if(!it)return '';if(it.kind==='img'&&it.file){if(mascU?.id!==it.id||mascU.f!==it.file){mascU&&URL.revokeObjectURL(mascU.u);mascU={id:it.id,f:it.file,u:URL.createObjectURL(it.file)}}return mascU.u}return thumb(it)};
 const mascCut=new Map();
 function paintMasc(){const it=mascIt();let u=it&&mascCut.get(it.id+':'+(it.upd||0))||mascSrc(it);
-  if(it&&it.kind==='img'&&it.file&&!mascCut.has(it.id+':'+(it.upd||0))){const k=it.id+':'+(it.upd||0);mascCut.set(k,null);blobImg(it.file).then(im=>{const c=cropAlpha(texSrc(im,800));const d=c.toDataURL('image/png');mascCut.set(k,d);if(mascIt()?.id===it.id)paintMasc()}).catch(()=>{})}$('#mascImg').src=u||'';$('#masc').hidden=!u;$('#mascSetImg').src=u||'';$('#mascSetImg').hidden=!u;$('#mascSetSub').textContent=it?it.name:t('還沒有選');
+  if(it&&it.kind==='img'&&it.file&&!mascCut.has(it.id+':'+(it.upd||0))){const k=it.id+':'+(it.upd||0);mascCut.set(k,null);blobImg(it.file).then(im=>{const c=cropAlpha(texSrc(im,800));const d=c.toDataURL('image/png');mascCut.set(k,d);if(mascIt()?.id===it.id)paintMasc()}).catch(()=>{})}$('#mascImg').src=u||'';$('#masc').hidden=!u;{const b=$('#tbMasc');if(b){b.src=u||'';b.hidden=!u;b.closest('.tb-badge').classList.toggle('m',!!u)}}$('#mascSetImg').src=u||'';$('#mascSetImg').hidden=!u;$('#mascSetSub').textContent=it?it.name:t('還沒有選');
   $('#mcStat').textContent=realS().length?t('{s} 個系列 · {n} 件藏品',{s:realS().length,n:realI().filter(i=>!i.want).length}):'';try{paintRep()}catch(_){}}
 const HI=['hi!','嗨～','yo!','♥'];
 $('#masc').onclick=()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');$('#mascHi').textContent=HI[(HI.indexOf($('#mascHi').textContent)+1)%HI.length];try{navigator.vibrate?.(15)}catch(_){}};
@@ -4001,7 +4010,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r99';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r100';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
