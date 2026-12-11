@@ -1247,7 +1247,7 @@ body:has(#pSeries.on) .tabbar #bAdd{display:grid!important}body:has(#pSeries.on)
 /* r78：展台分頁固定一屏、不捲動（收藏分頁照常捲動） */
 html:not(.tab-col) #pHome.on:not(.blank){min-height:0}
 html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{padding-bottom:0!important}
-html:not(.tab-col):has(#pHome.on:not(.blank)),html:not(.tab-col) body:has(#pHome.on:not(.blank)){overflow:hidden;overscroll-behavior:none;height:100%}
+@media(min-height:600px){html:not(.tab-col):has(#pHome.on:not(.blank)),html:not(.tab-col) body:has(#pHome.on:not(.blank)){overflow:hidden;overscroll-behavior:none;height:100%}}
 
 /* r79：分享放到對應內容旁、系列卡精簡、展出中標籤 */
 nav div>#spLink,#spLink{display:none!important}
@@ -1382,6 +1382,76 @@ html.pop .ed-share{width:auto;padding:0 14px;gap:6px;display:flex;align-items:ce
 html.pop .grid>.sc:not(.add):nth-child(n){transform:none}
 html.pop body{background:var(--bg)}
 html.pop .slot.txt .sc-c{box-shadow:3px 3px 0 #111!important}
+
+/* r84：矮視窗（桌機小視窗、橫放）展台最小 160px，放不下就讓頁面捲動；導覽列跟廣告列一樣全寬 */
+html:not(.tab-col) .hm-stick{--sw:min(100vw - 36px,460px,max(160px,100vh - 480px));--sw:min(100vw - 36px,460px,max(160px,100dvh - 480px))}
+html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(160px,100vh - 480px));--sw:min(100vw - 36px,230px,max(160px,100dvh - 480px))}
+html:not(.tab-col) .hm-stick{position:relative;top:auto}
+@media(max-height:599.98px){html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}}
+.tabbar [data-tab] span{line-height:1.2}
+/* 雲端提醒鈕（Google 登入需要重新點一下才能繼續同步）：潮玩風樣式 */
+html.pop .sysb{border:2.5px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111}
+
+
+/* r84：懸空導覽列——圓角膠囊浮在底部，中間突出的「展覽」舞台徽章（無文字），左收藏、右＋；廣告列改貼最底 */
+:root{--tbH:60px;--tbB:calc(12px + env(safe-area-inset-bottom))}
+body.ads{--tbB:calc(58px + env(safe-area-inset-bottom))}
+.adbar{bottom:0!important;height:calc(50px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;z-index:29!important}
+.tabbar,html.pop .tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:var(--tbB);width:min(100vw - 28px,360px);max-width:none;height:var(--tbH);margin:0;padding:0 12px;grid-template-columns:1fr 1fr 1fr!important;border-radius:30px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,42,58,.16)}
+html.pop .tabbar{background:#111;border:2.5px solid #111!important;border-radius:30px;box-shadow:4px 4px 0 #ff6b2c}
+.tabbar [data-tab]{height:calc(var(--tbH) - 6px)}
+.tabbar>*{grid-row:1}.tabbar [data-tab=col]{grid-column:1}.tabbar [data-tab=stage]{grid-column:2;position:relative;overflow:visible}.tabbar .tb-add{grid-column:3!important}
+.tabbar [data-tab=stage]>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tb-badge{position:absolute;left:50%;top:-22px;width:64px;height:64px;margin-left:-32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#ff7ad9 0%,#a56bff 100%);border:3px solid #111;box-shadow:3px 3px 0 #111;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.tabbar .tb-badge svg{width:40px;height:40px;transition:transform .3s;stroke-width:2}
+.tabbar [data-tab=stage].on .tb-badge{transform:translateY(-3px);box-shadow:0 0 0 4px #d8ff3d,3px 3px 0 4px #111}
+.tabbar [data-tab=stage].on .tb-badge svg{animation:tbStar 2.8s ease-in-out infinite}
+.tabbar [data-tab=stage]:active .tb-badge{transform:translateY(0) scale(.94)}
+@keyframes tbStar{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.tabbar [data-tab=stage].on .tb-badge svg{animation:none}}
+#addMenu{bottom:calc(var(--tbB) + var(--tbH) + 16px)!important}
+nav,body.ads nav,.up-pill,body.ads .up-pill{bottom:calc(var(--tbB) + var(--tbH) + 16px)!important}
+.app,body.ads .app{padding-bottom:calc(var(--tbB) + var(--tbH) + 48px)!important}
+@media(max-height:599.98px){html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{padding-bottom:calc(var(--tbB) + var(--tbH) + 30px)!important}}
+
+/* r84：潮玩風「舞台」燈光——按燈泡關燈：背景變暗、頂端跑馬燈泡、中央白色聚光＋左右交叉的螢光綠／粉紫舞台光、底座變發光舞台 */
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .case{background:radial-gradient(50% 22% at 50% 80%,rgba(216,255,61,.22),transparent 75%),radial-gradient(90% 75% at 50% 38%,#2c1c4c 0,#160f2a 58%,#09060f 100%)}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .case::before,html.pop.vit:root[data-skin][data-light=night] .hm-stick .case::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;filter:blur(5px);pointer-events:none}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .case::before{background:linear-gradient(150deg,rgba(216,255,61,.6),rgba(216,255,61,.05) 75%);clip-path:polygon(0 4%,10% 0,72% 82%,50% 88%);transform-origin:0 0;animation:stgL 5s ease-in-out infinite alternate}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .case::after{background:linear-gradient(210deg,rgba(255,122,217,.65),rgba(255,122,217,.05) 75%);clip-path:polygon(90% 0,100% 4%,50% 88%,28% 82%);transform-origin:100% 0;animation:stgR 5s ease-in-out infinite alternate}
+@keyframes stgL{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes stgR{from{transform:rotate(4deg)}to{transform:rotate(-5deg)}}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .beam{display:block;position:absolute;left:0;right:0;top:0;bottom:20%;background:linear-gradient(180deg,rgba(255,250,228,.6),rgba(255,250,228,.1) 85%,transparent);clip-path:polygon(43% 0,57% 0,79% 100%,21% 100%);filter:blur(3px)}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .plank{display:block;position:absolute;left:16px;right:16px;top:9px;bottom:auto;height:12px;border-radius:0;background:radial-gradient(circle,#fffbe0 0 2.6px,rgba(255,206,80,.75) 3.4px,rgba(255,206,80,0) 6px) 0 50%/20px 12px repeat-x;animation:stgB 1.2s steps(2) infinite}
+@keyframes stgB{50%{filter:brightness(.55)}}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .plinth::before{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f4ffd0 45%,#d8ff3d 100%);box-shadow:0 0 0 2.5px #111,0 0 28px 6px rgba(216,255,61,.55)}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .plinth b{background:linear-gradient(90deg,#1a1230,#3a2a5c 45%,#160f28);box-shadow:inset 0 2px 0 #d8ff3d}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .plinth::after{background:radial-gradient(closest-side,rgba(216,255,61,.35),transparent)}
+html.pop:root[data-light=night] .stage .fs-b,html.pop:root[data-light=night] .stage .nav-ar{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+html.pop:root[data-light=night] #bLamp{background:#d8ff3d;color:#111}
+html.pop.vit:root[data-skin][data-light=night] .hm-stick .label h1{color:#111}html.pop.vit:root[data-skin][data-light=night] .hm-stick .label p,html.pop.vit:root[data-skin][data-light=night] .hm-stick #lNo,html.pop.vit:root[data-skin][data-light=night] .hm-stick .meta p{color:#4b4f57;background:none}
+@media(prefers-reduced-motion:reduce){html.pop .hm-stick .case::before,html.pop .hm-stick .case::after,html.pop .hm-stick .plank{animation:none!important}}
+/* r84：矮的橫向視窗（桌機小視窗、手機橫放）→ 左右兩欄：左展台、右縮圖＋按鈕；導覽列與廣告列變薄 */
+@media (max-height:599.98px) and (min-width:480px) and (orientation:landscape),(min-width:820px) and (orientation:landscape){
+ html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{max-width:860px;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ html:not(.tab-col) .app:has(#pHome.on:not(.blank)) .top{height:46px}
+ html:not(.tab-col) #pHome.on:not(.blank){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:30px;align-items:start}
+ html:not(.tab-col) #pHome.on:not(.blank)>*{grid-column:1/-1}
+ html:not(.tab-col) #pHome.on:not(.blank)>#hmStick{grid-column:1;grid-row:1/4;--sw:max(150px,min(100dvh - 200px,56vw - 60px,520px))}
+ html:not(.tab-col) #pHome.on:not(.blank)>#hmStick{margin-left:6px}
+ html:not(.tab-col) #pHome.on.nmcard:not(.blank)>#hmStick{--sw:max(150px,min(100dvh - 200px,230px))}
+ html:not(.tab-col) #pHome.on:not(.blank)>#strip{grid-column:2;grid-row:1;flex-wrap:wrap;overflow:visible;padding:10px 4px 6px;row-gap:16px;scroll-snap-type:none;-webkit-mask:none;mask:none;max-height:calc(100dvh - 250px);overflow-y:auto}
+ html:not(.tab-col) #pHome.on:not(.blank)>.ed-row{grid-column:2;grid-row:2;justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+ :root{--tbH:52px;--tbB:calc(8px + env(safe-area-inset-bottom))}
+ body.ads{--tbB:calc(46px + env(safe-area-inset-bottom))}
+ .adbar{height:calc(38px + env(safe-area-inset-bottom))!important}
+ .tabbar [data-tab]:not([data-tab=stage]){flex-direction:row;gap:6px;font-size:13px}
+ .tabbar .tb-badge{width:54px;height:54px;margin-left:-27px;top:-17px}
+ .tabbar .tb-badge svg{width:34px;height:34px}
+ html:not(.tab-col) #pHome.on:not(.blank)>#hmStick .label{position:absolute;left:50%;bottom:8px;margin:0;translate:-50% 0;scale:.78;transform-origin:50% 100%;z-index:3}
+ html:not(.tab-col) #pHome.on:not(.blank)>#hmStick{padding-bottom:10px}
+ .tabbar #bAdd{height:36px}
+}
 /* ===== 收藏月報／年度回顧（故事卡，吉祥物播報） ===== */
 .rp-row{display:flex;gap:10px;margin:-2px 0 16px}
 .rp-row[hidden]{display:none}
@@ -1621,7 +1691,7 @@ html.viewer .rp-row{display:none!important}
 <div class="syspop" id="sysPop" hidden role="dialog"><div class="sysit"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 11v3.2M12 16.8v.01"/></svg></span><span class="grow"><b>雲端同步暫停</b><small>Google 登入已過期</small></span><button type="button" class="sgo" id="sysGo">登入</button></div></div>
 <div class="adbar" id="adBar" aria-label="廣告"><span>廣告</span></div>
 <div class="tabbar" id="tabbar" role="navigation" aria-label="主選單">
-  <button type="button" data-tab="stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>展覽</span></button>
+  <button type="button" data-tab="stage" aria-label="展覽"><i class="tb-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 3h11L33 27H7z" fill="#fff" fill-opacity=".42" stroke="none"/><path d="M9 27v3.6c0 2 4.9 3.6 11 3.6s11-1.6 11-3.6V27" fill="#111"/><ellipse cx="20" cy="27" rx="11" ry="3.6" fill="#fff"/><path d="M20 7c.9 4.7 3 6.8 7.6 7.6C23 15.5 20.9 17.6 20 22.3c-.9-4.7-3-6.8-7.6-7.7C17 13.8 19.1 11.7 20 7z" fill="#d8ff3d"/><circle cx="29.5" cy="6.5" r="1.5" fill="#fff" stroke="none"/><circle cx="10.5" cy="10" r="1.2" fill="#fff" stroke="none"/></svg></i><span>展覽</span></button>
   <button type="button" data-tab="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>收藏</span></button>
   <span class="tb-add" id="tbAdd"></span>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>設定</span></button>
@@ -1727,6 +1797,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'舞台燈光':'Stage lights',
 '分享展覽':'Share display',
 '吉祥物':'Mascot','更換':'Change','不顯示':'Hide','選擇吉祥物':'Pick a mascot','{s} 個系列 · {n} 件藏品':'{s} series · {n} items','還沒有選':'Not set',
 '展覽':'Display','第 {i} / {n} 件':'{i} of {n}',
@@ -1739,6 +1810,7 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'舞台燈光':'舞台灯光',
 '分享展覽':'分享展览',
 '吉祥物':'吉祥物','更換':'更换','不顯示':'不显示','選擇吉祥物':'选择吉祥物','{s} 個系列 · {n} 件藏品':'{s} 个系列 · {n} 件藏品','還沒有選':'还没有选',
 '展覽':'展览','第 {i} / {n} 件':'第 {i} / {n} 件',
@@ -1786,12 +1858,13 @@ const store={db:null,mem:{series:[],items:[]},
 
 /* ---------- 3D 檢視器 ---------- */
 /* 展示櫃燈光主題：科技白／木櫃／玻璃櫃／夜間聚光燈 */
-const LIGHTS=['def','night'],LIGHT_N={def:'科技白',wood:'木櫃',glass:'玻璃櫃',night:'夜間聚光燈'};
+const LIGHTS=['def','night'],LIGHT_N={def:'科技白',wood:'木櫃',glass:'玻璃櫃',night:'夜間聚光燈'};if(document.documentElement.classList.contains('pop'))LIGHT_N.night='舞台燈光';
 const LIGHT=()=>{try{const v=localStorage.getItem('cv.light');return LIGHTS.includes(v)?v:'def'}catch(_){return 'def'}};
 class Viewer{
   light(k){const L={def:[0xffffff,1.2,1,0],wood:[0xffd9a8,1.5,.75,0],glass:[0xeaf6ff,1.4,1.15,0],night:[0xfff1d6,.25,.22,7]}[k]||[0xffffff,1.2,1,0];
     this.dl.color.setHex(L[0]);this.dl.intensity=L[1];this.scene.environmentIntensity=L[2];
-    if(L[3]){if(!this.spot){this.spot=new THREE.SpotLight(0xfff3dc,0,8,Math.PI/9,.55,0);this.spot.position.set(0,3.2,.9);this.spot.target.position.set(0,0,0);this.scene.add(this.spot,this.spot.target)}this.spot.intensity=L[3]}else if(this.spot)this.spot.intensity=0}
+    if(L[3]){if(!this.spot){this.spot=new THREE.SpotLight(0xfff3dc,0,8,Math.PI/9,.55,0);this.spot.position.set(0,3.2,.9);this.spot.target.position.set(0,0,0);this.scene.add(this.spot,this.spot.target)}this.spot.intensity=L[3]}else if(this.spot)this.spot.intensity=0;
+    const rim=k==='night'&&document.documentElement.classList.contains('pop');if(rim&&!this.rimL){this.rimL=new THREE.DirectionalLight(0xd8ff3d,0);this.rimL.position.set(-3,2.2,-1.2);this.rimR=new THREE.DirectionalLight(0xff7ad9,0);this.rimR.position.set(3,2.2,-1.2);this.scene.add(this.rimL,this.rimR)}if(this.rimL){this.rimL.intensity=rim?1.8:0;this.rimR.intensity=rim?1.8:0}}
   constructor(host,{keep=false,fill=1.1,still=false,base=null}={}){
     this.host=host;this.fill=fill;this.noSpin=still;this.base=base;
     // 瀏覽器不能用 WebGL（硬體加速關閉、驅動被封鎖等）→ 改用靜態圖片顯示
@@ -2564,7 +2637,7 @@ function render(){document.body.classList.toggle('has-items',realI().length>0);t
 /* ---------- 互動 ---------- */
 let homePos=null;
 function go(p,o={}){const fromHome=$('#pHome').classList.contains('on');if(fromHome&&p!=='pHome')homePos={y:scrollY,rows:Object.fromEntries([...document.querySelectorAll('#grid .shelf')].map(sh=>[sh.dataset.g,sh.querySelector('.sh-row')?.scrollLeft||0]))};if(!VIEW&&p!=='pHome'&&!o.noHist)navPush({cv:p});if(!VIEW)try{sessionStorage.setItem('cv.page',p==='pSeries'?'pSeries:'+spS:p);sessionStorage.removeItem('cv.y')}catch(_){}$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');if(p==='pSet')renderShl();if(p==='pHome'&&homePos&&!o.top){const hp=homePos;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#grid .shelf').forEach(sh=>{const r=sh.querySelector('.sh-row');if(r&&hp.rows[sh.dataset.g])r.scrollLeft=hp.rows[sh.dataset.g]});const hs=$('#hmStick');if(hp.y>90){hs.classList.add('notr','mini');void hs.offsetHeight}scrollTo(0,hp.y);requestAnimationFrame(()=>hs.classList.remove('notr'));typeof shArrows==='function'&&shArrows()}))}else scrollTo(0,0);if(p==='pHome')homePos=null}
-function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;if(!document.documentElement.classList.contains('tab-col')){if(el.classList.contains('mini'))el.classList.remove('mini');if(scrollY>0)scrollTo(0,0);return}const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}if(on!==el.classList.contains('mini')){$('#lPop').hidden=true;requestAnimationFrame(nmCheck)}}
+function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;if(!document.documentElement.classList.contains('tab-col')){if(el.classList.contains('mini'))el.classList.remove('mini');return}const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}if(on!==el.classList.contains('mini')){$('#lPop').hidden=true;requestAnimationFrame(nmCheck)}}
 let miniRaf=0;addEventListener('scroll',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(()=>{miniRaf=0;miniTick()})},{passive:true});
 /* 瀏覽器歷史：每換一頁、每開一個視窗都記一筆，返回鍵／側滑回上一層，在首頁才離開 */
 const PAGE_ST=c=>c&&c!=='dlg'&&c!=='base';
@@ -2783,7 +2856,7 @@ const stripEl=$('#strip');
 function stripFade(){const el=stripEl;el.classList.toggle('fl',el.scrollLeft>4);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-4)}
 function stageEdge(){const k=$('#hmStick'),st=k?.querySelector('.stage');if(!st||!k.clientWidth)return;st.style.setProperty('--edge',Math.max(0,(k.clientWidth-st.offsetWidth)/2-6)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(stageEdge));
-function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=$('#edShow')?.offsetParent?$('#edShow'):stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=Math.min(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight,$('#tabbar')?.offsetParent?$('#tabbar').getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(90,st.offsetHeight-over)+'px')}
+function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=matchMedia('(max-height:599.98px) and (min-width:480px) and (orientation:landscape),(min-width:820px) and (orientation:landscape)').matches?k:$('#edShow')?.offsetParent?$('#edShow'):stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=Math.min(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight,$('#tabbar')?.getClientRects().length?$('#tabbar').getBoundingClientRect().top-22:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(160,st.offsetHeight-over)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(fitStage));visualViewport?.addEventListener('resize',()=>requestAnimationFrame(fitStage));addEventListener('load',()=>setTimeout(fitStage,50));document.fonts?.ready?.then(()=>fitStage());
 function stripFocus(smooth){const el=stripEl,b=el.querySelector('.on');if(b){const x=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2;el.scrollTo({left:Math.max(0,x),behavior:smooth&&!reduce?'smooth':'auto'})}stripFade()}
 stripEl.addEventListener('scroll',stripFade,{passive:true});addEventListener('resize',stripFade);
@@ -3666,7 +3739,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r85';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r86';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
