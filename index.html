@@ -6,20 +6,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>收尬意｜ShouGaYi</title>
-<meta name="description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
+<meta name="description" content="公仔、徽章、扭蛋都能收進圖鑑。挑幾件最喜歡的上展，分享給朋友看。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="收尬意｜ShouGaYi">
 <meta name="application-name" content="收尬意｜ShouGaYi">
 <meta name="apple-mobile-web-app-title" content="收尬意">
-<meta property="og:title" content="收尬意｜來看我的收藏圖鑑">
-<meta property="og:description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
+<meta property="og:title" content="收尬意｜把收藏變成你的 3D 圖鑑">
+<meta property="og:description" content="公仔、徽章、扭蛋都能收進圖鑑。挑幾件最喜歡的上展，分享給朋友看。">
+<meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="zh-Hant" href="https://fox-loop.github.io/shougayi/"><link rel="alternate" hreflang="zh-Hans" href="https://fox-loop.github.io/shougayi/zh-cn/"><link rel="alternate" hreflang="en" href="https://fox-loop.github.io/shougayi/en/">
 <meta property="og:url" content="https://fox-loop.github.io/shougayi/">
-<meta property="og:image" content="https://fox-loop.github.io/shougayi/icons/og.png?v=2">
+<meta property="og:image" content="https://fox-loop.github.io/shougayi/icons/og.png?v=3">
+<meta property="og:image:alt" content="萊姆綠展台上的立體兔子公仔">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -220,6 +223,7 @@ nav div{grid-template-columns:repeat(3,1fr)}
 .tile{position:relative;cursor:pointer}
 .tile .acts{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:rgba(11,18,32,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s}
 .tile.pick .acts{opacity:1;pointer-events:auto}
+@media(hover:hover) and (pointer:fine){.tile:hover .acts{opacity:1;pointer-events:auto}}
 .tile .acts button{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .tile .acts button svg{width:20px;height:20px}
 .tile .acts button[data-a=show]{background:var(--acc);color:var(--accInk)}
@@ -2100,6 +2104,7 @@ Object.assign(I18N['zh-CN'],{'{m} 月':'{m} 月','{m}是你的收藏旺季！':'
  '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏','年度回顧出爐了！':'年度回顾出炉了！','月報出爐了！':'月报出炉了！','{y} 收藏回顧':'{y} 收藏回顾',"「{m}」報到！來看看你的收藏吧！":"「{m}」报到！来看看你的收藏吧！","清清喉嚨……「{m}」開播囉！":"清清喉咙……「{m}」开播啰！","開播囉！":"开播啰！","{n} 件！你的櫃子還放得下嗎？":"{n} 件！你的柜子还放得下吗？","這速度，我差點跟不上！":"这速度，我差点跟不上！","一件一件，越來越壯觀！":"一件一件，越来越壮观！","節奏剛剛好！":"节奏刚刚好！","每一件都是精挑細選吧？":"每一件都是精挑细选吧？","慢慢收，才有味道。":"慢慢收，才有味道。","{m}簡直是收藏大爆發！":"{m}简直是收藏大爆发！","{m}的你，好忙！":"{m}的你，好忙！","「{s}」根本是你的本命吧？":"「{s}」根本是你的本命吧？","誰能比得過「{s}」！":"谁能比得过「{s}」！","專心收「{s}」，好專一！":"专心收「{s}」，好专一！","全員到齊，拍手！":"全员到齐，拍手！","集滿的感覺，爽！":"集满的感觉，爽！","只差 {m} 件，衝啊！":"只差 {m} 件，冲啊！","我已經在等它們到齊了！":"我已经在等它们到齐了！","那天是不是在逛街？":"那天是不是在逛街？","一口氣收了 {n} 件，猛！":"一口气收了 {n} 件，猛！","「{p}」是你的寶庫吧！":"「{p}」是你的宝库吧！","你的收藏秘密基地！":"你的收藏秘密基地！","願望清單，一個一個實現！":"愿望清单，一个一个实现！","好想快點認識它們！":"好想快点认识它们！","沒錯，說的就是你！":"没错，说的就是你！","很有你的風格！":"很有你的风格！",'月報測試':'月报测试','用示範資料播放':'用示范数据播放','月報':'月报','年報':'年报','寶可夢中心徽章':'宝可梦中心徽章','吉伊卡哇吊飾':'吉伊卡哇挂饰','扭蛋小物':'扭蛋小物','台北寶可夢中心':'台北宝可梦中心','網路拍賣':'网络拍卖','誠品':'诚品','扭蛋':'扭蛋','關閉':'关闭','{y} 年報':'{y} 年报'});
 
 const LANGS=['zh-TW','zh-CN','en'];
+try{const ql=new URLSearchParams(location.search).get('lang');if(ql&&['zh-TW','zh-CN','en'].includes(ql)){localStorage.setItem('cv.lang',ql);history.replaceState(history.state,'',location.pathname+location.hash)}}catch(_){}
 function pickLang(){try{const v=localStorage.getItem('cv.lang');if(LANGS.includes(v))return v}catch(_){}for(const l of (navigator.languages||[navigator.language||''])){const x=(l||'').toLowerCase();if(/^zh-(cn|sg|hans)/.test(x)||x==='zh-hans')return 'zh-CN';if(x.startsWith('zh'))return 'zh-TW';if(x.startsWith('en'))return 'en'}return 'en'}
 let LANG=pickLang();
 function t(k,o){const m=I18N[LANG];let v=m&&k in m?m[k]:k;if(o)v=v.replace(/\{(\w+)\}/g,(_,x)=>o[x]??'');return v}
@@ -3313,9 +3318,9 @@ let picked=null;
 $('#tiles').onclick=e=>{
   const tl=e.target.closest('[data-t]');if(!tl)return;const it=I().find(i=>i.id===tl.dataset.t);if(!it)return;
   const a=e.target.closest('[data-a]')?.dataset.a;
-  if(a==='show'){picked=null;shItem(it,true);save();cur.s=it.seriesId;cur.i=it.id;renderHome();renderTiles();scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  if(a==='show'){picked=null;shItem(it,true);cur.s=it.seriesId;cur.i=it.id;save();main&&(main.showing=null);renderTiles();$('#tabbar [data-tab=stage]')?.click();renderHome();scrollTo({top:0});return}
   if(a==='edit'){picked=null;renderTiles();openItem(it);return}
-  picked=picked===it.id?null:it.id;renderTiles();
+  picked=null;openDet(it);
 };
 $('#tiles').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-t]')){e.preventDefault();e.target.click()}};
 document.addEventListener('click',e=>{if(picked&&!e.composedPath().some(n=>n.id==='tiles')){picked=null;renderTiles()}});
@@ -4210,7 +4215,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r108';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r109';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
