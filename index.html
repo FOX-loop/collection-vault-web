@@ -1452,6 +1452,12 @@ html.pop.vit:root[data-skin][data-light=night] .hm-stick .label h1{color:#111}ht
  html:not(.tab-col) #pHome.on:not(.blank)>#hmStick{padding-bottom:10px}
  .tabbar #bAdd{height:36px}
 }
+
+/* r87：分享面板右上「建立連結」鈕（潮玩風把它蓋成白底白字，看起來像空白方框）→ 螢光綠＋文字 */
+#lkGo span{display:none}
+html.pop #lkGo{width:auto;padding:0 16px 0 12px;gap:6px;display:flex;align-items:center;background:#d8ff3d!important;color:#111!important;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:14px;font-weight:900;border-radius:14px}
+html.pop #lkGo span{display:inline}html.pop #lkGo svg{width:20px;height:20px}
+html.pop #lkGo:disabled{opacity:1;background:#e4e6dc!important;color:#8c8f97!important;box-shadow:none;border-color:#b9bcb2}
 /* ===== 收藏月報／年度回顧（故事卡，吉祥物播報） ===== */
 .rp-row{display:flex;gap:10px;margin:-2px 0 16px}
 .rp-row[hidden]{display:none}
@@ -1607,7 +1613,7 @@ html.viewer .rp-row{display:none!important}
     </div>
     </div>
     <div class="strip" id="strip"></div>
-    <div class="ed-row"><button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button><button type="button" class="ed-share" id="edShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>分享展覽</span></button></div>
+    <div class="ed-row"><button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button><button type="button" class="ed-share" id="edShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>分享收藏</span></button></div>
     <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋藏品、系列、備註" aria-label="搜尋"></label>
     <div id="seriesBlock"><div class="sh col-h"><div class="sh-t"><h2>我的收藏</h2><small class="mc-s" id="mcStat"></small></div><button type="button" class="masc" id="masc" aria-label="吉祥物"><img id="mascImg" alt=""><span class="hi" id="mascHi">hi!</span></button><button id="bNewSeries">＋ 新系列</button></div>
@@ -1765,7 +1771,7 @@ html.viewer .rp-row{display:none!important}
   <div class="foot"><button type="button" class="btn pri" id="shGo" hidden>分享</button><button class="btn">關閉</button></div>
 </form></dialog>
 
-<dialog id="dSh" class="pick lk"><div class="pk-h"><h3>分享<small id="lkCnt"></small></h3><button type="button" class="dot" id="lkGo" aria-label="產生連結"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button></div><div class="lk-exp seg" id="lkExp"><button type="button" data-e="1h">1 小時</button><button type="button" data-e="1d">1 天</button><button type="button" data-e="7d">7 天</button><button type="button" data-e="0">永久</button></div><small id="lkMsg" class="sp-lmsg" hidden></small><div class="pk-l" id="lkList"></div></dialog>
+<dialog id="dSh" class="pick lk"><div class="pk-h"><h3>分享<small id="lkCnt"></small></h3><button type="button" class="dot" id="lkGo" aria-label="產生連結"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>建立連結</span></button></div><div class="lk-exp seg" id="lkExp"><button type="button" data-e="1h">1 小時</button><button type="button" data-e="1d">1 天</button><button type="button" data-e="7d">7 天</button><button type="button" data-e="0">永久</button></div><small id="lkMsg" class="sp-lmsg" hidden></small><div class="pk-l" id="lkList"></div></dialog>
 <dialog id="dGrp"><div class="gd-b"><h3 id="gdT"></h3><p id="gdS"></p>
   <button type="button" class="gd-o" id="gdUn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M9 14h6"/></svg><span>解散分類<small>系列和藏品都保留，移到未分類</small></span></button>
   <button type="button" class="gd-o del" id="gdDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span id="gdDelT"></span></button>
@@ -1798,7 +1804,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const $=s=>document.querySelector(s);const I18N={
 en:{
 '舞台燈光':'Stage lights',
-'分享展覽':'Share display',
+'分享收藏':'Share collection','建立連結':'Create link',
 '吉祥物':'Mascot','更換':'Change','不顯示':'Hide','選擇吉祥物':'Pick a mascot','{s} 個系列 · {n} 件藏品':'{s} series · {n} items','還沒有選':'Not set',
 '展覽':'Display','第 {i} / {n} 件':'{i} of {n}',
 '展出中':'On display','分享展台':'Share display',
@@ -1811,7 +1817,7 @@ en:{
 },
 'zh-CN':{
 '舞台燈光':'舞台灯光',
-'分享展覽':'分享展览',
+'分享收藏':'分享收藏','建立連結':'创建链接',
 '吉祥物':'吉祥物','更換':'更换','不顯示':'不显示','選擇吉祥物':'选择吉祥物','{s} 個系列 · {n} 件藏品':'{s} 个系列 · {n} 件藏品','還沒有選':'还没有选',
 '展覽':'展览','第 {i} / {n} 件':'第 {i} / {n} 件',
 '展出中':'展出中','分享展台':'分享展台',
@@ -3739,7 +3745,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r86';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r87';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
