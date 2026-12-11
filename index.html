@@ -1564,6 +1564,98 @@ html.viewer .rp-row{display:none!important}
 @keyframes rpFall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-height:700px){#dRep .rp-num{font-size:112px}#dRep .rp-big{font-size:42px}#dRep .rp-t{font-size:30px}#dRep .rp-m{width:120px;height:120px}#dRep .rp.m-big .rp-m{width:190px;height:190px;right:calc(50% - 95px)}#dRep .rp.m-big .rp-card{bottom:calc(240px + env(safe-area-inset-bottom))}#dRep .rp-card{bottom:calc(160px + env(safe-area-inset-bottom))}#dRep .rp-mo{height:130px}#dRep .rp-thumbs i{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){#dRep .rp::before,#dRep .rp-m img,#dRep .rp-conf{animation:none}}
+
+/* ===== r89 全站潮玩風補完：表單、按鈕、分段、對話框、詳情、全螢幕工具列、載入/登入/即將推出/分享頁 ===== */
+html.pop:root[data-skin]{--pop:#d8ff3d}
+html.pop :focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 6px #d8ff3d}
+html.pop dialog :focus:not(:focus-visible){outline:none}
+/* 輸入框 */
+html.pop input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),html.pop select,html.pop textarea,html.pop .gsel-b{background:#fff;border:2px solid #111;border-radius:14px;box-shadow:none}
+html.pop input:focus,html.pop select:focus,html.pop textarea:focus,html.pop .gsel-b:focus-visible{outline:none;box-shadow:3px 3px 0 #d8ff3d,3px 3px 0 2px #111}
+html.pop input::placeholder,html.pop textarea::placeholder{color:#8c8f97}
+html.pop input[type=date]::-webkit-calendar-picker-indicator{filter:none;opacity:.8}
+html.pop .search input,html.pop #pfName{border:0!important;box-shadow:none!important;background:none!important}
+html.pop .gate-note{padding:8px 12px}
+html.pop dialog label,html.pop dialog .lb,html.pop .flbl{font-weight:800;color:#111}
+/* 滑桿 */
+html.pop input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#111}
+html.pop input[type=range]::-webkit-slider-thumb{margin-top:-8px;width:24px;height:24px;background:#d8ff3d;box-shadow:0 0 0 2.5px #111,2px 2px 0 2.5px #111}
+html.pop input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#111}
+html.pop input[type=range]::-moz-range-thumb{background:#d8ff3d;border:2.5px solid #111}
+/* 一般按鈕 */
+html.pop .btn{background:#fff;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
+html.pop .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+html.pop .btn.pri{background:#d8ff3d!important;color:#111!important;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+html.pop .btn.del{background:#fff;color:#e5484d;border-color:#e5484d;box-shadow:3px 3px 0 #e5484d}
+/* 分段（已收藏/想要、期限、設定） */
+html.pop .seg{background:#fff;border:2px solid #111;padding:3px;box-shadow:2px 2px 0 #111}
+html.pop .seg button,html.pop .seg.st button{color:#4b4f57;font-weight:800}
+html.pop .seg button.on,html.pop .seg.st button.on,html.pop .sh .seg button.on{background:#111!important;color:#d8ff3d!important;box-shadow:none}
+/* 檔案選擇 */
+html.pop .fpick,html.pop .fcam{background:#fff;border:2.5px dashed #111}
+html.pop .fpick:hover,html.pop .fpick:focus-within{border-color:#111;border-style:solid;background:#f6ffd6}
+html.pop .fpick-i{background:#d8ff3d!important;color:#111!important;border:2px solid #111;box-shadow:none!important}
+html.pop .fcam{color:#111}
+/* 清單選擇（展覽中、分享、分類） */
+html.pop .pk-l button{background:#fff;border:2px solid #d9dbd2;box-shadow:none}
+html.pop .pk-l button.on{border-color:#111;box-shadow:3px 3px 0 #111}
+html.pop .o-tabs button{background:#fff;border:2px solid #111;color:#111}
+html.pop .o-tabs button.on{background:#111;color:#d8ff3d;box-shadow:3px 3px 0 #ff6b2c}
+html.pop #dGrp .gd-o{background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111}
+html.pop #dGrp .gd-o.del{border-color:#e5484d;box-shadow:3px 3px 0 #e5484d;background:#fff}
+/* 吉祥物選擇 */
+html.pop .dm-g button{background:#fff;box-shadow:none;border:2px solid #d9dbd2}
+html.pop .dm-g button.on{border:2.5px solid #111;box-shadow:3px 3px 0 #d8ff3d,3px 3px 0 2.5px #111}
+/* 對話框外觀 */
+html.pop dialog{background:#f4f5ee}
+html.pop dialog h2,html.pop dialog h3{font-weight:900}
+html.pop dialog.ask{border:2.5px solid #111;box-shadow:6px 6px 0 #111}
+html.pop .dot{background:#fff;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+/* 藏品詳情 */
+html.pop .det-rows{background:#fff;box-shadow:none;border:2.5px solid #111}
+html.pop .det-rows>div+div{border-top:1.5px dashed #c9cbc2}
+html.pop .det-rows dt{color:#4b4f57}
+html.pop .det-st{background:#111;color:#d8ff3d;border-radius:99px}
+html.pop .det-b{background:#fff;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+html.pop .det-b.pri{background:#d8ff3d;color:#111;box-shadow:3px 3px 0 #111}
+html.pop .det-v{border:2.5px solid #111;border-radius:22px}
+/* 全螢幕／AR 工具列 */
+html.pop #fxUi .fx-bar{background:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #ff6b2c}
+html.pop #fxUi .fx-bar button{color:#8c8f97;background:none;box-shadow:none}
+html.pop #fxUi .fx-bar button.on{background:#d8ff3d!important;color:#111!important;box-shadow:none!important}
+html.pop #fxUi .fx-bar input[type=range]::-webkit-slider-runnable-track{background:#fff}
+html.pop dialog.full{background:radial-gradient(70% 50% at 50% 45%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#e9ffb0 0%,#ffe0f4 60%,#d9ccff 100%)}
+html.pop #fullName{font-weight:900}
+/* 提示列（復原）、產生連結進度 */
+html.pop #undoBar{background:#111;color:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #ff6b2c}
+html.pop #undoBar button{color:#d8ff3d;font-weight:900}
+html.pop .up-pill{background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+/* 分享卡對話框 */
+html.pop .shwrap img{border:2.5px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111}
+/* 新手引導卡 */
+html.pop .guide{background:#fff;border:2.5px solid #111;box-shadow:5px 5px 0 #111}
+html.pop .guide li i{background:#d8ff3d!important;color:#111!important;border:2px solid #111}
+/* 載入畫面（分享連結開啟時）、登入頁、即將推出 */
+html.pop #shLoad,html.pop .gate,html.pop #soon{background:radial-gradient(120% 60% at 0% 0%,#e9ffb0 0%,rgba(233,255,176,0) 55%),radial-gradient(90% 50% at 100% 100%,#ffd1f0 0%,rgba(255,209,240,0) 60%),#f4f5ee}
+html.pop .gate::before{display:none}
+html.pop #shLoad img,html.pop .gate-logo img,html.pop .soon-c img{border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:24px;animation:mBob 2.6s ease-in-out infinite}
+html.pop #shLoad i{width:44px;height:14px;border:0;border-radius:0;background:radial-gradient(circle,#111 0 5px,transparent 6px) 0 50%/15px 14px repeat-x;animation:popDots 1s steps(3) infinite}
+@keyframes popDots{0%{width:14px}100%{width:59px}}
+html.pop #shLoad b{color:#111;font-weight:900;font-size:16px}
+html.pop .sh-cta,html.pop #shLoad .sh-cta{background:#d8ff3d;color:#111;border:2.5px solid #111;box-shadow:4px 4px 0 #111}
+html.pop .sh-cta img{border:2px solid #111}
+html.pop .sh-retry{background:#111;color:#d8ff3d;border-radius:99px;font-weight:900;padding:0 22px;min-height:44px}
+html.pop .gate h1,html.pop .soon-c h1{font-weight:900;transform:rotate(-3deg)}
+html.pop .gbtn{border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
+html.pop .guestb{background:#fff;border:2px solid #111;font-weight:900}
+html.pop .gate-note{border:2px dashed #111;border-radius:14px;background:#fff}
+html.pop #soonT{display:inline-block;background:#111;color:#d8ff3d;padding:4px 14px;border-radius:99px;font-weight:900}
+/* 分享檢視頁 */
+html.pop .sh-by{font-weight:800;color:#111}
+/* 新增/編輯預覽：圓形改成黑框圓角方展示盒 */
+html.pop .pv,html.pop:root[data-skin] .pv{border-radius:26px;border:2.5px solid #111;box-shadow:4px 4px 0 #111;background:radial-gradient(60% 50% at 50% 46%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#e9ffb0 0%,#ffe0f4 60%,#d9ccff 100%)}
+html.pop .pv-w button,html.pop .pv-ori,html.pop .pv-cut,html.pop .pv-rel,html.pop .pv-align{background:#fff!important;color:#111!important;border:2.5px solid #111!important;box-shadow:2px 2px 0 #111!important}
+html.pop .px-row>span{color:#111;font-weight:800}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1932,7 +2024,7 @@ class Viewer{
     ax.add(l(new THREE.Vector3(-.9,0,0),new THREE.Vector3(.9,0,0),0xff5c6c),l(new THREE.Vector3(0,-.55,0),new THREE.Vector3(0,.9,0),0x2fbf71),l(new THREE.Vector3(0,0,-.9),new THREE.Vector3(0,0,.9),0x2f6bff));
     this.guides=new THREE.Group();this.guides.add(g,ax);this.scene.add(this.guides)}
   orient(rot,sz){const o=this.obj?.children[0];if(!o)return;o.userData.rot=rot;o.userData.sz=sz;this.fit()}
-  shot(px=240){const gv=this.guides?.visible;if(this.guides)this.guides.visible=false;this.r.render(this.scene,this.cam);if(this.guides)this.guides.visible=gv;const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(this.r.domElement,0,0,px,px);return c.toDataURL('image/png')}
+  shot(px=240){const gv=this.guides?.visible;if(this.guides)this.guides.visible=false;const c0=this.cam.position.clone(),t0=this.ctl.target.clone(),d=Math.max(.5,c0.distanceTo(t0));this.cam.position.set(0,d*.045,d);this.cam.lookAt(0,0,0);this.r.render(this.scene,this.cam);this.cam.position.copy(c0);this.ctl.target.copy(t0);this.cam.lookAt(t0);this.ctl.update?.();if(this.guides)this.guides.visible=gv;const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(this.r.domElement,0,0,px,px);return c.toDataURL('image/png')}
 }
 // 沒有 WebGL 時的替代顯示：照片藏品顯示照片，其他顯示縮圖
 class FlatView{
@@ -2819,8 +2911,32 @@ $('#alb').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sl
 document.addEventListener('click',e=>{if(pickedA&&!e.composedPath().some(n=>n.id==='alb')){pickedA=null;renderSP()}});
 /* 分享卡：畫成一張圖，長按即可儲存或分享 */
 const loadImg=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+/* 潮玩風分享卡：漸層底＋黑框貼紙卡、螢光進度環、吊牌式藏品格 */
+async function makeCardPop(d){const {s,l,q,sl}=d;
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const F='"Noto Sans TC",system-ui,sans-serif',K='#111';
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#e9ffb0');g.addColorStop(.6,'#ffe0f4');g.addColorStop(1,'#d9ccff');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.08;x.fillStyle=K;for(let yy=30;yy<H;yy+=46)for(let xx=(yy/46%2)*23+20;xx<W;xx+=46){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}x.globalAlpha=1;
+  x.save();x.translate(80,92);x.rotate(-.04);x.fillStyle=K;rrect(x,0,0,220,54,27);x.fill();x.fillStyle='#d8ff3d';x.font=`900 28px ${F}`;x.textAlign='center';x.fillText(t('我的圖鑑'),110,37);x.restore();x.textAlign='left';
+  x.font=`900 84px ${F}`;let nm=s.name;while(x.measureText(nm).width>600&&nm.length>2)nm=nm.slice(0,-1);if(nm!==s.name)nm+='…';
+  const nw=x.measureText(nm).width;x.fillStyle='#d8ff3d';x.fillRect(74,200,nw+16,30);x.fillStyle=K;x.fillText(nm,80,228);
+  x.fillStyle='#3b3f47';x.font=`800 34px ${F}`;x.fillText(q.t?t('已收藏 {n} / {t} 件',{n:q.n,t:q.t}):t('已收藏 {n} 件',{n:q.n}),80,288);
+  const cx=880,cy=190,r=104;x.fillStyle=K;x.beginPath();x.arc(cx+8,cy+8,r+26,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r+26,0,7);x.fill();x.lineWidth=5;x.strokeStyle=K;x.stroke();
+  x.lineWidth=24;x.strokeStyle='#ececf0';x.beginPath();x.arc(cx,cy,r-4,0,7);x.stroke();
+  if(q.n){x.strokeStyle=s.color||'#ff7ad9';x.lineCap='round';x.beginPath();x.arc(cx,cy,r-4,-Math.PI/2,-Math.PI/2+Math.PI*2*(q.t?q.p:1));x.stroke();x.lineCap='butt'}
+  x.fillStyle=K;x.textAlign='center';x.font=`900 60px ${F}`;x.fillText(q.t?`${Math.round(q.p*100)}%`:`${q.n}`,cx,cy+21);x.textAlign='left';
+  const slots=Math.min(12,Math.max(q.t||0,l.length,1)),cols=slots<=4?2:3,gap=40,top=380,cw=(W-160-gap*(cols-1))/cols,rows=Math.ceil(slots/cols),ch=Math.min(cw+80,(H-top-150)/rows),bs=Math.min(cw,ch-72);
+  for(let k=0;k<slots;k++){const col_=k%cols,row=Math.floor(k/cols),bx=80+col_*(cw+gap)+(cw-bs)/2,by=top+row*ch,it=sl[k],ox=bx+bs/2;
+    if(it){x.fillStyle=K;rrect(x,bx+7,by+7,bs,bs,26);x.fill();x.fillStyle='#fff8e7';rrect(x,bx,by,bs,bs,26);x.fill();x.lineWidth=5;x.strokeStyle=K;x.stroke();
+      x.save();rrect(x,bx+14,by+14,bs-28,bs-28,16);x.clip();const im=await loadImg(thumb(it));if(im){const sz=bs-28;x.drawImage(im,bx+14,by+14,sz,sz)}x.restore();
+      const no='No.'+String(it.slot||k+1).padStart(2,'0');x.font=`900 22px ${F}`;const tw=x.measureText(no).width+22;x.fillStyle=K;rrect(x,bx+10,by-14,tw,34,17);x.fill();x.fillStyle='#d8ff3d';x.fillText(no,bx+21,by+11);
+      x.fillStyle=K;x.font=`900 30px ${F}`;x.textAlign='center';let n=it.name;while(x.measureText(n).width>cw-10&&n.length>1)n=n.slice(0,-1);if(n!==it.name)n+='…';x.fillText(n,ox,by+bs+52);x.textAlign='left'}
+    else{x.setLineDash([14,10]);x.lineWidth=4;x.strokeStyle='rgba(17,17,17,.45)';rrect(x,bx,by,bs,bs,26);x.fillStyle='rgba(255,255,255,.45)';x.fill();x.stroke();x.setLineDash([]);x.fillStyle='rgba(17,17,17,.5)';x.font=`900 40px ${F}`;x.textAlign='center';x.fillText(String(k+1).padStart(2,'0'),ox,by+bs/2+14);x.font=`700 26px ${F}`;x.fillText(t('尚未收藏'),ox,by+bs+50);x.textAlign='left'}}
+  x.fillStyle=K;rrect(x,80,H-112,250,58,29);x.fill();x.fillStyle='#d8ff3d';x.font=`900 30px ${F}`;x.fillText(t('收尬意'),108,H-72);x.fillStyle='#fff';x.font=`700 24px ${F}`;x.fillText(fmtD(today()),200,H-74);
+  return c}
 async function makeCard(){
   const d=spData();if(!d)return null;const {s,l,q,sl}=d;
+  if(document.documentElement.classList.contains('pop'))return makeCardPop(d);
   try{await document.fonts.ready}catch(_){}
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const F='"Noto Sans TC",system-ui,sans-serif',tint=col(s.id);
@@ -3157,7 +3273,7 @@ $('#fItem').onsubmit=async e=>{
         else if(it.kind==='img'){const png=/png|webp|gif/.test(it.file.type);const o=await shrinkImg(it.file,2048,png).catch(()=>null);if(o)it.file=new File([o],(it.file.name||'photo').replace(/\.[^.]+$/,'')+(png?'.png':'.jpg'),{type:o.type})}}}
     if(it.kind==='img'&&curRel()&&!curBack())it.rel=curRel();else delete it.rel;
     if(it.kind==='img'&&pvCut&&curBack()){let bk=curBack();if(backPend&&squeeze()){const o=await shrinkImg(bk,2048,true).catch(()=>null);if(o)bk=new File([o],'back.png',{type:o.type})}it.back=bk;const aj=curAdj();if(aj&&(aj.x||aj.y||aj.r||(aj.s&&aj.s!==1)||aj.q?.some(c=>c[0]||c[1])||(aj.t!=null&&aj.t!==5)||aj.f))it.backAdj=aj;else delete it.backAdj}else{delete it.back;delete it.backAdj}
-    if(pend||(oriCh&&pv?.obj)||backPend!==undefined||adjPend!==undefined||relPend!==undefined||pxCh){await new Promise(r=>setTimeout(r,it.kind==='gs'?700:120));it.thumb=pv.shot()}
+    if(pend||(oriCh&&pv?.obj)||backPend!==undefined||adjPend!==undefined||relPend!==undefined||pxCh||(pv?.obj&&/glb|gs/.test(it.kind))){await new Promise(r=>setTimeout(r,it.kind==='gs'?700:120));it.thumb=pv.shot()}
     const ss=S().find(x=>x.id===sid),q0=ss?prog(ss):null;
     if(!editI&&cur.sh.includes(sid)&&shEl(sid).some(i=>cur.off.includes(i.id))){cur.off=[...cur.off,it.id];save()}
     await store.put('items',it);$('#dItem').close();if(!it.want&&onShow(it)){cur.s=sid;cur.i=it.id}main&&(main.showing=null);const stay=itOpt.sp&&sid===spS;await reload();if(!stay){if(navIgn||PAGE_ST(history.state?.cv))goHome();else go('pHome')}{const s2=S().find(x=>x.id===sid),q1=s2?prog(s2):null;if(q0&&q1&&q1.t&&q1.n>=q1.t&&q0.n<q0.t){if(!$('#pSeries').classList.contains('on')||spS!==sid)openSP(sid);setTimeout(()=>celebrate(sid),300)}}
@@ -3752,7 +3868,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r89';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r90';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
