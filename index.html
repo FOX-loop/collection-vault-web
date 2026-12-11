@@ -1757,7 +1757,7 @@ html:lang(zh-Hans) body{font-family:"Noto Sans SC","Noto Sans TC",system-ui,sans
 .sh-hl{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}.sh-hl[hidden]{display:none}
 .sh-hl button{flex:0 0 56px;height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:2px;cursor:pointer}.sh-hl button.on{border-color:#111;box-shadow:0 0 0 3px #d8ff3d}
 .sh-hl img{width:100%;height:100%;object-fit:contain;border-radius:8px;display:block}
-#shImg{transition:opacity .2s}
+#shImg{transition:opacity .2s}#shDl[hidden],#shGo[hidden]{display:none!important}
 /* r103 分享連結頁＝C 收藏卡冊：螢光綠底＋點點、頁首 logo、白色卡冊頁（黑框橘影）、進度條、編號收藏卡 */
 html.pop.viewer body{background:#d8ff3d radial-gradient(rgba(17,17,17,.13) 1.6px,transparent 1.8px) 0 0/22px 22px}
 html.pop.viewer .app>.top{display:flex!important;background:color-mix(in srgb,#d8ff3d 88%,transparent)}
@@ -3268,7 +3268,7 @@ $('#shDl').onclick=()=>{if(!shBlob)return;const a=document.createElement('a');a.
 /* r107 桌機：分享鈕改成「複製圖片」（桌機瀏覽器多半不能分享檔案）；手機分享失敗時也退回複製或下載 */
 const SH_DESK=matchMedia('(hover:hover) and (pointer:fine)').matches,SH_CLIP=!!(window.ClipboardItem&&navigator.clipboard?.write);
 function shCanShare(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File([shBlob],'collection.png',{type:'image/png'})]}))}catch(_){return false}}
-function shGoSet(){const g=$('#shGo');g.textContent=t(SH_DESK?'複製圖片':'分享');g.hidden=!(SH_DESK?SH_CLIP:(shCanShare()||SH_CLIP))}
+function shGoSet(){const g=$('#shGo');g.textContent=t(SH_DESK?'複製圖片':'分享');g.hidden=!(SH_DESK?SH_CLIP:(shCanShare()||SH_CLIP));$('#shDl').hidden=!SH_DESK&&shCanShare()}
 async function shCopy(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shBlob})]);return true}catch(_){return false}}
 function shDone(msg){const g=$('#shGo');g.textContent=msg;clearTimeout(shDone.t);shDone.t=setTimeout(()=>{g.textContent=t(SH_DESK?'複製圖片':'分享')},2200)}
 $('#shGo').onclick=async()=>{if(!shBlob)return;
@@ -4210,7 +4210,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r107';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r108';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
