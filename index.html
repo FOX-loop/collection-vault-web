@@ -1687,7 +1687,7 @@ html.pop #soonT{display:inline-block;background:#111;color:#d8ff3d;padding:4px 1
 /* 分享檢視頁 */
 html.pop .sh-by{font-weight:800;color:#111}
 
-/* r98：許願成功（想要→已收）——不加背景，直接疊在畫面上：斜貼大字、收藏在中間轉、右下 logo 貼紙寫上收藏名 */
+/* r98：收藏成功（想要→已收）——不加背景，直接疊在畫面上：斜貼大字、收藏在中間轉、右下 logo 貼紙寫上收藏名 */
 #wish{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer}
 #wish[hidden]{display:none}
 body:has(#wish:not([hidden])) #confetti{z-index:71}
@@ -1826,7 +1826,7 @@ html.pop .px-row>span{color:#111;font-weight:800}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#00c2ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>
 <div id="wish" hidden aria-live="polite"><div class="w-bg"></div>
 <i class="w-f f1"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f2"><svg viewBox="0 0 40 40"><path d="M20 35S4 25 4 14.5A8.5 8.5 0 0 1 20 10a8.5 8.5 0 0 1 16 4.5C36 25 20 35 20 35z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f3"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f4"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f5"><svg viewBox="0 0 40 40"><path d="M20 35S4 25 4 14.5A8.5 8.5 0 0 1 20 10a8.5 8.5 0 0 1 16 4.5C36 25 20 35 20 35z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i><i class="w-f f6"><svg viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.4 14.2 16 16-9.6 1.8-14.2 6.4-16 16-1.8-9.6-6.4-14.2-16-16C13.6 16.2 18.2 11.6 20 2z" fill="currentColor" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></i>
-<div class="w-t"><b class="w-t1" id="wishT">許願成功</b><b class="w-t2" id="wishS"></b></div><div class="w-obj"><div class="w-v" id="wishV"></div><img id="wishImg" alt="" hidden></div>
+<div class="w-t"><b class="w-t1" id="wishT">收藏成功</b><b class="w-t2" id="wishS"></b></div><div class="w-obj"><div class="w-v" id="wishV"></div><img id="wishImg" alt="" hidden></div>
 <div class="w-tag"><svg viewBox="100 150 820 760" aria-hidden="true"><g transform="rotate(-6 512 512)"><path d="M165 370Q170 300 237 281L533 199Q600 180 660 216L810 304Q870 340 862 410L838 630Q830 700 767 730L513 850Q450 880 389 846L201 744Q140 710 145 640Z" transform="translate(34 46)" fill="#ff6b2c" stroke="#111214" stroke-width="26" stroke-linejoin="round"/><path d="M165 370Q170 300 237 281L533 199Q600 180 660 216L810 304Q870 340 862 410L838 630Q830 700 767 730L513 850Q450 880 389 846L201 744Q140 710 145 640Z" fill="#d8ff3d" stroke="#111214" stroke-width="26" stroke-linejoin="round"/></g></svg><span id="wishN"></span></div></div>
 <div id="shLoad"><img alt="" src="icons/icon-192.png"><i></i><b id="shLoadT">載入中…</b><button type="button" class="sh-retry" id="shRetry" hidden onclick="location.reload()">重試</button><a class="sh-cta" id="shCta2" hidden href="./"><img alt="" src="icons/icon-192.png"><span>用"收尬意"打造你的圖鑑!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
 <button type="button" id="upPill" class="up-pill" hidden><svg class="up-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24.5" class="bg"/><circle cx="28" cy="28" r="24.5" class="fg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span id="upTxt"></span><svg class="up-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><svg class="up-er" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg><b class="up-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></b><em class="up-tip" id="upTip"></em></button>
@@ -2069,7 +2069,7 @@ en:{
 '有 {n} 件收藏！':'{n} items collected!','英雄海報':'Hero poster','適合發限動':'Great for Stories','收藏卡冊':'Card binder','適合給朋友慢慢逛':'Great for friends to browse','散落貼紙':'Sticker scatter','適合每件都想秀':'Show off every piece','更換主打收藏':'Change featured item',
 '共 {n} 件':'{n} items','件':'items',
 '下載圖片':'Download image','我的展覽':'My display','這張卡會放 {n} 件：{l}':'This card shows {n} items: {l}','這件收藏沒有照片或 3D 模型，顯示文字卡':'This item has no photo or 3D model, so its text card is shown',
-'許願成功':'Wish granted','{s}有新的收藏！':'New in {s}!',
+'收藏成功':'Collected!','{s}有新的收藏！':'New in {s}!',
 '舞台燈光':'Stage lights',
 '分享收藏':'Share','建立連結':'Create link',
 '吉祥物':'Mascot','更換':'Change','不顯示':'Hide','選擇吉祥物':'Pick a mascot','{s} 個系列 · {n} 件收藏':'{s} series · {n} items','還沒有選':'Not set',
@@ -2090,7 +2090,7 @@ en:{
 '有 {n} 件收藏！':'有 {n} 件收藏！','英雄海報':'英雄海报','適合發限動':'适合发快拍','收藏卡冊':'收藏卡册','適合給朋友慢慢逛':'适合给朋友慢慢逛','散落貼紙':'散落贴纸','適合每件都想秀':'适合每件都想秀','更換主打收藏':'更换主打收藏',
 '共 {n} 件':'共 {n} 件','件':'件',
 '下載圖片':'下载图片','我的展覽':'我的展览','這張卡會放 {n} 件：{l}':'这张卡会放 {n} 件：{l}','這件收藏沒有照片或 3D 模型，顯示文字卡':'这件收藏没有照片或 3D 模型，显示文字卡',
-'許願成功':'许愿成功','{s}有新的收藏！':'{s}有新的收藏！',
+'收藏成功':'收藏成功','{s}有新的收藏！':'{s}有新的收藏！',
 '舞台燈光':'舞台灯光',
 '分享收藏':'分享收藏','建立連結':'创建链接',
 '吉祥物':'吉祥物','更換':'更换','不顯示':'不显示','選擇吉祥物':'选择吉祥物','{s} 個系列 · {n} 件收藏':'{s} 个系列 · {n} 件收藏','還沒有選':'还没有选',
@@ -3079,7 +3079,7 @@ async function markGot(it){const sid=it.seriesId,ss=S().find(x=>x.id===sid),q0=s
   await store.put('items',n);wishFx(n);undoShow(t('「{n}」已收進圖鑑',{n:it.name}),async()=>{await store.put('items',{...prev});await reload();renderSP()});gotFx=n.id;await reload();renderSP();setTimeout(()=>{gotFx=null},800);try{navigator.vibrate?.(30)}catch(_){}
   const s2=S().find(x=>x.id===sid),q1=s2?prog(s2):null;if(q0&&q1&&q1.t&&q1.n>=q1.t&&q0.n<q0.t)setTimeout(()=>celebrate(sid),300)}
 let gotFx=null;
-/* 許願成功：想要的收藏變成已收時，全螢幕慶祝；3D／照片用 Viewer 轉動，純文字卡用縮圖晃動；3.4 秒自動收起，點一下也收起 */
+/* 收藏成功：想要的收藏變成已收時，全螢幕慶祝；3D／照片用 Viewer 轉動，純文字卡用縮圖晃動；3.4 秒自動收起，點一下也收起 */
 let wishV=null,wishT=0;
 async function wishFx(it){const w=$('#wish');if(!w||!it)return;clearTimeout(wishT);w.classList.remove('out');const ws=S().find(x=>x.id===it.seriesId);$('#wishS').textContent=t('{s}有新的收藏！',{s:(ws?.group||ws?.name||'')});$('#wishN').textContent=dName(it);
   w.hidden=false;{const h=$('#wishS');h.style.fontSize='';h.style.whiteSpace='';requestAnimationFrame(()=>{let f=parseFloat(getComputedStyle(h).fontSize);while(f>22&&h.scrollWidth>h.clientWidth+1){f-=1;h.style.fontSize=f+'px'}if(h.scrollWidth>h.clientWidth+1)h.style.whiteSpace='normal'})}{const n=$('#wishN'),L=(it.name||'').length;n.style.fontSize=(L<=4?30:L<=6?25:L<=9?21:L<=14?17:14)+'px';requestAnimationFrame(()=>{let f=parseFloat(n.style.fontSize);while(f>11&&(n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1)){f-=1;n.style.fontSize=f+'px'}})}w.querySelectorAll('*').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});try{navigator.vibrate?.([30,60,40])}catch(_){}
@@ -4253,7 +4253,7 @@ $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{l
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
 $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.href=a.getAttribute('href').split('?')[0]+'?lang='+LANG},true);
-const APP_VER='2026.12.11-r113';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r114';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
