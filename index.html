@@ -5,11 +5,11 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>收尬意 ShouGaYi</title>
+<title>收尬意｜ShouGaYi</title>
 <meta name="description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="收尬意 ShouGaYi">
-<meta name="application-name" content="收尬意 ShouGaYi">
+<meta property="og:site_name" content="收尬意｜ShouGaYi">
+<meta name="application-name" content="收尬意｜ShouGaYi">
 <meta name="apple-mobile-web-app-title" content="收尬意">
 <meta property="og:title" content="收尬意｜來看我的收藏圖鑑">
 <meta property="og:description" content="來看看我的 3D 收藏圖鑑，也來打造你的吧！">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 活潑、好玩，像貼滿貼紙的收藏手帳
    IDEA: 拼貼手帳——每個系列是一塊形狀不同的彩色紙片，展台是一塊不規則色塊
@@ -1660,6 +1660,8 @@ html.pop .sh-by{font-weight:800;color:#111}
 #fxUi #fxEye{order:-1}
 #fxUi input[type=range]{width:84px;margin:0 14px 0 8px!important}
 html.pop #fxUi .fx-bar{padding:5px 6px}
+/* r93：頁首字標 [icon] SHOUGAYI——偏窄粗體、字高約 icon 一半、字距微開 */
+.top #hTitle,html.pop .top #hTitle{font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;font-stretch:condensed;font-weight:800;font-size:31px;line-height:1;letter-spacing:.09em;transform:none;-webkit-text-stroke:0;color:#111;text-transform:uppercase;padding-top:2px}
 /* r91：展覽頁兩顆按鈕同寬同高 */
 html.pop .ed-row .ed-show,html.pop .ed-row .ed-share{flex:0 0 auto;width:min(160px,calc(50% - 6px));height:48px;padding:0 10px;justify-content:center;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;font-weight:900;border-radius:14px;box-sizing:border-box}
 /* 新增/編輯預覽：圓形改成黑框圓角方展示盒 */
@@ -1686,7 +1688,7 @@ html.pop .px-row>span{color:#111;font-weight:800}
 <div class="app">
   <div class="top">
     <div class="ava" id="hAva" aria-hidden="true"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNmMyZTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImJnZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJmNmJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyYjhkZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjAuNSIgY3k9IjAuNDIiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U2ZjZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXR0ZXJuIGlkPSJicCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNNjQgMEgwVjY0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjZiZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDciIHN0cm9rZS13aWR0aD0iMiIvPjwvcGF0dGVybj4KPC9kZWZzPjxyZWN0IGZpbGw9InVybCgjZ2xvdykiLz48cmVjdCBmaWxsPSJ1cmwoI2JwKSIvPjxyZWN0IHg9IjE2Mi4wIiB5PSIxNjIuMCIgd2lkdGg9IjcwMCIgaGVpZ2h0PSI3MDAiIHJ4PSI3Ny4wIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjE2LjgiLz48ZyBzdHJva2U9IiMyZjZiZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjQyIiBzdHJva2Utd2lkdGg9IjcuMCIgc3Ryb2tlLWRhc2hhcnJheT0iMjMuOCAxOC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSI1MTIuMCIgeTE9IjE2Mi4wIiB4Mj0iNTEyLjAiIHkyPSI4NjIuMCIvPjxsaW5lIHgxPSIxNjIuMCIgeTE9IjUxMi4wIiB4Mj0iODYyLjAiIHkyPSI1MTIuMCIvPjwvZz48cGF0aCBkPSJNNTYyIDY3NEg5NzZWNTM3SDU2MlpNNTc0IDg1NiA3MjQgODMyUTcwOCA3MzAgNjgwLjUgNjMzLjVRNjUzIDUzNyA2MTMuNSA0NTQuNVE1NzQgMzcyIDUyMSAzMTFRNTExIDMyNyA0OTMuNSAzNTEuNVE0NzYgMzc2IDQ1Ni41IDQwMC41UTQzNyA0MjUgNDIxIDQzOVE0NjMgNDg2IDQ5My4wIDU1Mi4wUTUyMyA2MTggNTQzLjAgNjk1LjVRNTYzIDc3MyA1NzQgODU2Wk03OTEgNTk3IDkzMyA1NzlROTA4IDQxNiA4NjAuMCAyODYuNVE4MTIgMTU3IDczMy41IDYxLjBRNjU1IC0zNSA1MzkgLTEwMFE1MzEgLTg1IDUxNC41IC02Mi41UTQ5OCAtNDAgNDc5LjUgLTE3LjVRNDYxIDUgNDQ2IDE5UTU1MyA3MCA2MjMuMCAxNTEuMFE2OTMgMjMyIDczMy4wIDM0My41UTc3MyA0NTUgNzkxIDU5N1pNNjIyIDU1NVE2NTAgNDQxIDY5OC4wIDMzOS4wUTc0NiAyMzcgODE3LjAgMTU3LjBRODg4IDc3IDk4NCAyOVE5NjggMTYgOTQ5LjAgLTUuMFE5MzAgLTI2IDkxMy4wIC00OS4wUTg5NiAtNzIgODg1IC05MVE3ODMgLTMwIDcxMC41IDYyLjBRNjM4IDE1NCA1ODguNSAyNzIuNVE1MzkgMzkxIDUwNSA1MjlaTTMwMCA4NDBINDQ0Vi05NkgzMDBaTTk0IDYxIDc2IDE5NyAxMjkgMjQzIDM2OCAzMTBRMzc1IDI4MSAzODYuNSAyNDUuNVEzOTggMjEwIDQwOCAxODdRMzE4IDE1OCAyNjEuNSAxMzguMFEyMDUgMTE4IDE3Mi41IDEwNC4wUTE0MCA5MCAxMjIuNSA4MC4wUTEwNSA3MCA5NCA2MVpNOTQgNjFROTAgODAgODEuNSAxMDUuMFE3MyAxMzAgNjIuNSAxNTQuNVE1MiAxNzkgNDEgMTk0UTU2IDIwMyA2Ny4wIDIyMC4wUTc4IDIzNyA3OCAyNjhWNzQ5SDIyMVYxNjhRMjIxIDE2OCAyMDIuMCAxNTguNVExODMgMTQ5IDE1Ny41IDEzMy4wUTEzMiAxMTcgMTEzLjAgOTguMFE5NCA3OSA5NCA2MVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxMiA1MTIpIHNjYWxlKDAuNTQxOCAtMC41NDE4KSB0cmFuc2xhdGUoLTUxMi41IC0zNzguMCkiIGZpbGw9InVybCgjZykiLz48L3N2Zz4="></div>
-    <div class="hi"><small id="status" hidden></small><b id="hTitle">我的收藏</b></div>
+    <div class="hi"><small id="status" hidden></small><b id="hTitle" aria-label="收尬意 ShouGaYi">我的收藏</b></div>
     <button class="dot" id="bSet" aria-label="設定與說明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
 
@@ -3611,7 +3613,7 @@ const setMode=m=>{try{localStorage.setItem('cv.mode',m)}catch(_){}};
 function paintProf(){
   const p=prof();
   $('#hAva img').src=APP_ICON;
-  $('#hTitle').textContent='收尬意';
+  $('#hTitle').textContent='SHOUGAYI';
   if(document.activeElement!==$('#pfName'))$('#pfName').value=p.name||'';
   $('#pfReset').hidden=!p.name;
   const g=getMode()==='google'&&typeof GAuth!=='undefined'&&GAuth.linked();
@@ -3878,7 +3880,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r92';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r93';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
