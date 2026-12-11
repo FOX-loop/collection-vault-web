@@ -1243,6 +1243,11 @@ html.viewer .sp-chips{display:none}
 .slot .ex-b.on{background:#2f6bff;color:#fff}
 .slot.txt .ex-b{bottom:4%}
 body:has(#pSeries.on) .tabbar #bAdd{display:grid!important}body:has(#pSeries.on) #addMenu:not([hidden]){display:flex!important}
+
+/* r78：展台分頁固定一屏、不捲動（收藏分頁照常捲動） */
+html:not(.tab-col) #pHome.on:not(.blank){min-height:0}
+html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{padding-bottom:0!important}
+html:not(.tab-col):has(#pHome.on:not(.blank)),html:not(.tab-col) body:has(#pHome.on:not(.blank)){overflow:hidden;overscroll-behavior:none;height:100%}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -2521,7 +2526,7 @@ const stripEl=$('#strip');
 function stripFade(){const el=stripEl;el.classList.toggle('fl',el.scrollLeft>4);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-4)}
 function stageEdge(){const k=$('#hmStick'),st=k?.querySelector('.stage');if(!st||!k.clientWidth)return;st.style.setProperty('--edge',Math.max(0,(k.clientWidth-st.offsetWidth)/2-6)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(stageEdge));
-function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=Math.min(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight,$('#tabbar')?.offsetParent?$('#tabbar').getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(120,st.offsetHeight-over)+'px')}
+function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=$('#edShow')?.offsetParent?$('#edShow'):stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=Math.min(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight,$('#tabbar')?.offsetParent?$('#tabbar').getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(90,st.offsetHeight-over)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(fitStage));
 function stripFocus(smooth){const el=stripEl,b=el.querySelector('.on');if(b){const x=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2;el.scrollTo({left:Math.max(0,x),behavior:smooth&&!reduce?'smooth':'auto'})}stripFade()}
 stripEl.addEventListener('scroll',stripFade,{passive:true});addEventListener('resize',stripFade);
@@ -3242,7 +3247,7 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   if(it.want){$('#dDet').close();markGot(it);return}
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
-const APP_VER='2026.12.11-r77';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r78';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
