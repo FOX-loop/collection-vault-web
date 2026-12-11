@@ -1458,6 +1458,13 @@ html.pop.vit:root[data-skin][data-light=night] .hm-stick .label h1{color:#111}ht
 html.pop #lkGo{width:auto;padding:0 16px 0 12px;gap:6px;display:flex;align-items:center;background:#d8ff3d!important;color:#111!important;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:14px;font-weight:900;border-radius:14px}
 html.pop #lkGo span{display:inline}html.pop #lkGo svg{width:20px;height:20px}
 html.pop #lkGo:disabled{opacity:1;background:#e4e6dc!important;color:#8c8f97!important;box-shadow:none;border-color:#b9bcb2}
+
+/* r89：＋選單靠右對齊在＋正上方，不擋中間的展覽徽章；潮玩風樣式 */
+#addMenu{left:auto!important;right:calc(50% - min(100vw - 28px,360px)/2 + 4px)!important;bottom:calc(var(--tbB) + var(--tbH) + 34px)!important;align-items:flex-end!important}
+html.pop #addMenu button{background:#fff;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-weight:900;border-radius:16px}
+html.pop #addMenu button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+html.pop #addMenu button:first-child{background:#d8ff3d}
+html.pop #addMenu svg{color:#111}
 /* ===== 收藏月報／年度回顧（故事卡，吉祥物播報） ===== */
 .rp-row{display:flex;gap:10px;margin:-2px 0 16px}
 .rp-row[hidden]{display:none}
@@ -3745,7 +3752,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r88';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r89';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
