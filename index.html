@@ -1790,9 +1790,12 @@ for(const el of [$('#fxBar'),$('#fxEye')])el.addEventListener('beforexrselect',e
 
 /* ---------- AR：Android 用 WebXR（hit-test 放到桌面），iPhone 用 Quick Look（即時轉 .usdz） ---------- */
 const arQL=(()=>{const a=document.createElement('a');return !!a.relList?.supports?.('ar')})();
+// iPhone 上的 Chrome 等瀏覽器：不支援 rel="ar"，但下載 .usdz 會交給蘋果 AR 開。有登入就把 .usdz 暫放自己的雲端硬碟再打開
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const qlCloud=()=>isIOS&&!arQL&&typeof GAuth!=='undefined'&&GAuth.linked();
 let arXR=false;navigator.xr?.isSessionSupported?.('immersive-ar').then(v=>{arXR=!!v;paintAR()}).catch(()=>{});
 let arIt=null;
-function paintAR(){paintHomeAR?.();$('#bAR').hidden=!(arIt&&(arIt.kind==='glb'||(arIt.kind==='img'&&arIt.file))&&(arXR||arQL||svOK()))}
+function paintAR(){paintHomeAR?.();$('#bAR').hidden=!(arIt&&(arIt.kind==='glb'||(arIt.kind==='img'&&arIt.file))&&(arXR||arQL||svOK()||qlCloud()))}
 function arSize(o){// 掃描檔多半是公尺；太大或太小就當成 15 公分
   const b=new THREE.Box3().setFromObject(o),v=b.getSize(new THREE.Vector3()),m=Math.max(v.x,v.y,v.z);return m>.02&&m<1.5?1:.15/Math.max(m,1e-6)}
 function arTex(o,max=2048){const seen=new Set();o.traverse(m=>{for(const mt of [].concat(m.material||[]))for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap']){const tx=mt?.[k],im=tx?.image;if(!im||seen.has(tx))continue;seen.add(tx);const w=im.width,h=im.height;if(!(w>max||h>max))continue;
@@ -1801,10 +1804,11 @@ async function arObj(it){const o=await fxBuild(it);arTex(o);const r=o.userData.r
   const g=new THREE.Group();g.add(o);g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());o.position.set(-c.x,-b.min.y,-c.z);
   // 照片／正反面徽章：預設最長邊 10 公分，可再用手勢縮放
   g.scale.setScalar((it.kind==='img'?.1/Math.max(...b.getSize(new THREE.Vector3()).toArray(),1e-6):arSize(o))*(o.userData.sz||1));return g}
-async function arQuick(it){const g=await arObj(it);
+async function usdzBuf(it){const g=await arObj(it);
   // Quick Look 只吃 MeshStandardMaterial：照片用的 MeshBasicMaterial 轉成自發光的 Standard，顏色不受燈光影響
   g.traverse(m=>{if(m.material?.isMeshBasicMaterial){const b=m.material;m.material=new THREE.MeshStandardMaterial({map:b.map,color:b.color,emissive:b.map?0xffffff:b.color,emissiveMap:b.map||null,emissiveIntensity:.9,roughness:1,metalness:0,transparent:b.transparent,alphaTest:b.alphaTest||.5,side:b.side})}});const {USDZExporter}=await import('three/addons/exporters/USDZExporter.js');
-  const buf=await new USDZExporter().parseAsync(g,{quickLookCompatible:true,ar:{anchoring:{type:'plane'},planeAnchoring:{alignment:'horizontal'}}});
+  return new USDZExporter().parseAsync(g,{quickLookCompatible:true,ar:{anchoring:{type:'plane'},planeAnchoring:{alignment:'horizontal'}}})}
+async function arQuick(it){const buf=await usdzBuf(it);
   const a=document.createElement('a');a.rel='ar';a.href=URL.createObjectURL(new Blob([buf],{type:'model/vnd.usdz+zip'}));a.append(document.createElement('img'));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 async function arWeb(it){
   const ui=$('#arUi'),msg=$('#arMsg');let ses;
@@ -1893,15 +1897,28 @@ async function sceneViewer(it,btn,msgEl){const mp=arvMap(),c=mp[it.id],ver=Strin
     mp[it.id]={id,v:ver,t:Date.now()};try{localStorage.setItem('cv.arv',JSON.stringify(mp))}catch(_){}
     msgEl.textContent='';svGo(it,id)}
   finally{btn.classList.remove('busy');if(msgEl.textContent===t('準備 AR 中…'))msgEl.textContent=''}}
-async function cleanArv(){const mp=arvMap(),old=Object.entries(mp).filter(([,v])=>Date.now()-(v.t||0)>864e5);if(!old.length||!svOK())return;const tok=await GAuth.token().catch(()=>null);if(!tok)return;
+async function qlDrive(it,btn,msgEl){const mp=arvMap(),k='q:'+it.id,c=mp[k],ver=String(it.upd||it.created||0);
+  if(c&&c.v===ver){c.t=Date.now();try{localStorage.setItem('cv.arv',JSON.stringify(mp))}catch(_){}location.href=svUrl(c.id);return}
+  const tok=await GAuth.token().catch(()=>null);if(!tok)throw new Error('auth');
+  btn.classList.add('busy');msgEl.textContent=t('準備 AR 中…');
+  try{const buf=await usdzBuf(it),ty='model/vnd.usdz+zip';
+    const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:`shougayi-ar-${it.id}.usdz`,mimeType:ty})],{type:'application/json'}));fd.append('file',new Blob([buf],{type:ty}));
+    const id=(await xhr('POST','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',tok,fd,null)).id;
+    await xhr('POST',`https://www.googleapis.com/drive/v3/files/${id}/permissions`,tok,JSON.stringify({role:'reader',type:'anyone'}),'application/json');
+    if(c?.id)fetch(`https://www.googleapis.com/drive/v3/files/${c.id}`,{method:'DELETE',headers:{Authorization:'Bearer '+tok}}).catch(()=>{});
+    mp[k]={id,v:ver,t:Date.now()};try{localStorage.setItem('cv.arv',JSON.stringify(mp))}catch(_){}
+    msgEl.textContent='';location.href=svUrl(id)}
+  finally{btn.classList.remove('busy');if(msgEl.textContent===t('準備 AR 中…'))msgEl.textContent=''}}
+async function cleanArv(){const mp=arvMap(),old=Object.entries(mp).filter(([,v])=>Date.now()-(v.t||0)>864e5);if(!old.length||!(svOK()||qlCloud()))return;const tok=await GAuth.token().catch(()=>null);if(!tok)return;
   for(const [k,v] of old){try{const r=await fetch(`https://www.googleapis.com/drive/v3/files/${v.id}`,{method:'DELETE',headers:{Authorization:'Bearer '+tok}});if(r.ok||r.status===404)delete mp[k]}catch(_){}}try{localStorage.setItem('cv.arv',JSON.stringify(mp))}catch(_){}}
 $('#bAR').onclick=async()=>{const it=arIt;if(!it)return;
   if(svOK()&&it.kind!=='gs'){try{await sceneViewer(it,$('#bAR'),$('#fullMsg'));return}catch(e){console.warn(e)}}
+  if(qlCloud()){try{await qlDrive(it,$('#bAR'),$('#fullMsg'))}catch(e){console.warn(e);$('#fullMsg').textContent=t('這個環境無法使用 AR')}return}
   if(!arXR&&!arQL){$('#fullMsg').textContent=t('這個環境無法使用 AR');return}
   $('#bAR').disabled=true;
   try{if(arXR)await arWeb(it);else await arQuick(it)}catch(e){console.warn(e);$('#fullMsg').textContent=t('這個環境無法使用 AR')}finally{$('#bAR').disabled=false}};
 // 首頁展台右下：直接進 AR（全螢幕檢視改由系列頁的眼睛開）
-const arOK=it=>!!it&&(it.kind==='glb'||(it.kind==='img'&&!!it.file))&&(arXR||arQL||svOK())&&!main?.flat;
+const arOK=it=>!!it&&(it.kind==='glb'||(it.kind==='img'&&!!it.file))&&(arXR||arQL||svOK()||qlCloud())&&!main?.flat;
 function paintHomeAR(){const id=main?.showing,it=I().find(i=>i.id===id)||(id===DEMO_I?.id?DEMO_I:null);$('#bFull').hidden=!it||!!main?.flat;vwSet(false)}
 // 首頁「檢視」鈕：可以 AR 的藏品展開選單（全螢幕／AR），其他直接進全螢幕
 const vwSet=on=>{$('#vwMenu').hidden=!on;$('#bFull').setAttribute('aria-expanded',String(on));$('#bFull').classList.toggle('on',on)};
@@ -1910,6 +1927,7 @@ $('#vwMenu').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;e.sto
 document.addEventListener('pointerdown',e=>{if(!$('#vwMenu').hidden&&!e.target.closest('#vwMenu,#bFull'))vwSet(false)},true);
 async function arHome(it){if(!arOK(it))return;
   if(svOK()){try{await sceneViewer(it,$('#bFull'),$('#mainMsg'));return}catch(err){console.warn(err);$('#mainMsg').textContent=''}}
+  if(qlCloud()){try{await qlDrive(it,$('#bFull'),$('#mainMsg'))}catch(err){console.warn(err);$('#mainMsg').textContent=t('這個環境無法使用 AR');setTimeout(()=>$('#mainMsg').textContent='',3000)}return}
   if(!arXR&&!arQL)return;
   if(!arXR){try{await arQuick(it)}catch(err){console.warn(err)}return}
   $('#fullName').textContent=it.name;$('#fullMsg').textContent='';arIt=it;paintAR();fxInit(it);$('#dFull').showModal();addEventListener('arend',()=>$('#dFull').close(),{once:true});
@@ -2887,7 +2905,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.10-r65';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r66';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
