@@ -1652,6 +1652,14 @@ html.pop .gate-note{border:2px dashed #111;border-radius:14px;background:#fff}
 html.pop #soonT{display:inline-block;background:#111;color:#d8ff3d;padding:4px 14px;border-radius:99px;font-weight:900}
 /* 分享檢視頁 */
 html.pop .sh-by{font-weight:800;color:#111}
+/* r92：全螢幕／AR 底部工具列——眼睛鈕和風格列排成同一列置中、留間距，滑桿圓點收進膠囊 */
+#fxUi{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 12px;pointer-events:none}
+#fxUi[hidden]{display:none}
+#fxUi>*{pointer-events:auto}
+#fxUi .fx-bar,#fxUi #fxEye{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;flex:none}
+#fxUi #fxEye{order:-1}
+#fxUi input[type=range]{width:84px;margin:0 14px 0 8px!important}
+html.pop #fxUi .fx-bar{padding:5px 6px}
 /* r91：展覽頁兩顆按鈕同寬同高 */
 html.pop .ed-row .ed-show,html.pop .ed-row .ed-share{flex:0 0 auto;width:min(160px,calc(50% - 6px));height:48px;padding:0 10px;justify-content:center;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;font-weight:900;border-radius:14px;box-sizing:border-box}
 /* 新增/編輯預覽：圓形改成黑框圓角方展示盒 */
@@ -3870,7 +3878,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r91';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r92';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
