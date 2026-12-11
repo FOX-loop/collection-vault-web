@@ -1291,24 +1291,29 @@ class Viewer{
     this.dl=new THREE.DirectionalLight(0xffffff,1.2);this.dl.position.set(2,3,4);this.scene.add(this.dl);this.light(LIGHT());
     this.cam=new THREE.PerspectiveCamera(30,1,.01,100);this.cam.position.set(0,.15,3.4);
     this.ctl=new OrbitControls(this.cam,this.r.domElement);Object.assign(this.ctl,{enablePan:false,enableDamping:true,autoRotate:!reduce,autoRotateSpeed:1.8,minDistance:1.6,maxDistance:7});
-    this.ctl.addEventListener('start',()=>{this.ctl.autoRotate=false;clearTimeout(this.t)});
-    this.ctl.addEventListener('end',()=>{this.t=setTimeout(()=>{this.ctl.autoRotate=this.spin()},3000)});
+    this.ctl.addEventListener('start',()=>{this.ctl.autoRotate=false;this.swOff=true;clearTimeout(this.t)});
+    this.ctl.addEventListener('end',()=>{this.t=setTimeout(()=>{this.ctl.autoRotate=this.spin();this.swOff=false},3000)});
     {let t0=0,x0=0,y0=0,dn=null;const el=this.r.domElement;
      el.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,t:performance.now()}});
      el.addEventListener('pointerup',e=>{if(!dn)return;const now=performance.now(),still=Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<12&&now-dn.t<300;dn=null;if(!still){t0=0;return}
        if(now-t0<350&&Math.hypot(e.clientX-x0,e.clientY-y0)<40){t0=0;this.home()}else{t0=now;x0=e.clientX;y0=e.clientY}});}
     this.obj=null;const ro=new ResizeObserver(()=>this.size());ro.observe(host);this.size();
-    this.loop=()=>{if(!this.live)return;this.ctl.update();this.r.render(this.scene,this.cam);requestAnimationFrame(this.loop)};this.live=true;this.loop();
+    this.loop=()=>{if(!this.live)return;
+      // 立體化照片：不整圈轉，左右擺動約 ±30°（背面沒有內容）
+      if(this.rel&&this.obj&&!this.turbo&&!reduce){const tg=this.swOff?this.obj.rotation.y:.52*Math.sin(performance.now()/1000*2*Math.PI/7);this.obj.rotation.y+=(tg-this.obj.rotation.y)*.06}
+      this.ctl.update();this.r.render(this.scene,this.cam);requestAnimationFrame(this.loop)};this.live=true;this.loop();
   }
   home(){const c=this.cam,t=this.ctl.target,p0=c.position.clone(),q0=t.clone(),p1=new THREE.Vector3(0,.15,3.4),T=performance.now();this.ctl.autoRotate=false;clearTimeout(this.t);
     const step=()=>{const k=Math.min(1,(performance.now()-T)/350),e=1-Math.pow(1-k,3);c.position.lerpVectors(p0,p1,e);t.lerpVectors(q0,new THREE.Vector3(),e);if(k<1)requestAnimationFrame(step);else this.t=setTimeout(()=>{this.ctl.autoRotate=this.spin()},3000)};step()}
   size(){const w=this.host.clientWidth||1,h=this.host.clientHeight||1;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
-  spin(){return !reduce&&(!!this.turbo||!this.still&&(!this.noSpin||this.two))}
+  spin(){return !reduce&&(!!this.turbo||!this.rel&&!this.still&&(!this.noSpin||this.two))}
+  azLim(on){const c=this.ctl;c.minAzimuthAngle=on?-1.05:-Infinity;c.maxAzimuthAngle=on?1.05:Infinity}
   // 彩蛋：高速旋轉（約 0.375 秒一圈，看得出是什麼），速度用緩動加減速
-  setTurbo(on){this.turbo=on;const c=this.ctl,v0=c.autoRotateSpeed,v1=on?160:1.8,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
-    const st=()=>{const k=Math.min(1,(performance.now()-T)/(on?900:600)),e=on?k*k:1-Math.pow(1-k,3);c.autoRotateSpeed=v0+(v1-v0)*e;if(k<1)this.tq=requestAnimationFrame(st);else c.autoRotate=this.spin()};st()}
+  setTurbo(on){this.turbo=on;if(on&&this.rel)this.azLim(false);const c=this.ctl,v0=c.autoRotateSpeed,v1=on?160:1.8,T=performance.now();cancelAnimationFrame(this.tq);c.autoRotate=this.spin();clearTimeout(this.t);
+    const st=()=>{const k=Math.min(1,(performance.now()-T)/(on?900:600)),e=on?k*k:1-Math.pow(1-k,3);c.autoRotateSpeed=v0+(v1-v0)*e;if(k<1)this.tq=requestAnimationFrame(st);else{c.autoRotate=this.spin();if(!on&&this.rel){this.home();setTimeout(()=>{if(this.rel&&!this.turbo)this.azLim(true)},400)}}};st()}
   set(o){
     if(this.turbo){this.turbo=false;cancelAnimationFrame(this.tq);this.ctl.autoRotateSpeed=1.8}
+    this.rel=!!o?.userData?.rel;this.swOff=false;this.azLim(this.rel);
     this.still=!!o?.userData?.still;this.two=!!o?.userData?.two;clearTimeout(this.t);this.ctl.autoRotate=this.spin();
     if(o){const an=this.r.capabilities.getMaxAnisotropy();o.traverse(m=>{for(const mt of [].concat(m.material||[]))for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','specularColorMap','specularIntensityMap'])if(mt[k]){mt[k].anisotropy=an;mt[k].needsUpdate=true}})}this.ctl.autoRotate=this.spin();clearTimeout(this.t);
     if(o?.userData?.gs&&!this.spark&&sparkMod){this.spark=new sparkMod.SparkRenderer({renderer:this.r});this.scene.add(this.spark)}
@@ -1558,7 +1563,7 @@ async function relief(img,rel){const dm=await loadImg(rel);if(!dm)return null;
   const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;
   const grp=new THREE.Group();
   const f=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,color:0x8a8a8a,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.5,roughness:.8,metalness:0,alphaTest:cut?.5:0,side:THREE.FrontSide}));f.position.z=.004;
-  const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,color:0x6b7280,roughness:.9,alphaTest:cut?.5:0,side:THREE.FrontSide}));b.rotation.y=Math.PI;
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,alphaTest:cut?.5:0,side:THREE.FrontSide,toneMapped:false}));b.rotation.y=Math.PI;
   grp.add(f,b);grp.userData.two=true;grp.userData.rel=true;return grp}
 // 深度模型：Depth Anything V2 Small（Apache-2.0），transformers.js 在瀏覽器裡跑，第一次下載後由瀏覽器快取
 let DEPTH=null;
@@ -2938,7 +2943,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.11-r68';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r69';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
