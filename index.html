@@ -3905,7 +3905,17 @@ function repSlides(d,R){
 function repDecoHTML(s){return (s.deco||[]).map((o,k)=>{const st=`left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%;width:${Math.round(o.w)}px;--r:${o.r.toFixed(1)}deg;animation-delay:${(.12+k*.07).toFixed(2)}s`;
   if(o.b)return `<i class="rp-st br" style="${st}"><img alt="" src="${REP_STK}"></i>`;const v=repStk(o.it);return `<i class="rp-st ${v.cut?'cut':'sq'}" data-sk="${esc(v.k)}" style="${st}"><img alt="" src="${esc(v.u)}"></i>`}).join('')}
 let RP=null;
-function openRep(k,demo){REPSRC=demo?repDemo():null;const key=repDefault(k);if(!key){REPSRC=null;return}RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
+/* 固定日期自動播放：每月第一次打開 → 上個月月報；12/25～1/31 第一次打開 → 年報。每期只自動跳一次（cv.repSeen），沒收藏的期別不跳 */
+const repSeen=()=>{try{return JSON.parse(localStorage.getItem('cv.repSeen')||'[]')}catch(_){return []}};
+const repMark=(k,key)=>{try{const a=repSeen();if(!a.includes(k+':'+key)){a.push(k+':'+key);localStorage.setItem('cv.repSeen',JSON.stringify(a.slice(-40)))}}catch(_){}};
+function repDue(){const td=today(),y=+td.slice(0,4),mo=+td.slice(5,7),d=+td.slice(8,10),seen=repSeen(),has=(k,key)=>!seen.includes(k+':'+key)&&repGot().some(i=>dOf(i).startsWith(key));
+  const yk=mo===12&&d>=25?String(y):mo===1?String(y-1):null;if(yk&&has('y',yk))return ['y',yk];
+  const mk=repPrev('m',td.slice(0,7));if(has('m',mk))return ['m',mk];return null}
+let repAutoN=0;
+function repAuto(){if(VIEW||REPSRC||RP||repAutoN>6)return;const due=repDue();if(!due)return;
+  if(document.querySelector('dialog[open]')||!$('#gate').hidden||!$('#guide').hidden||document.documentElement.classList.contains('prelaunch')){repAutoN++;setTimeout(repAuto,5000);return}
+  repAutoN=99;openRep(due[0],false,due[1])}
+function openRep(k,demo,key0){REPSRC=demo?repDemo():null;const key=key0||repDefault(k);if(!key){REPSRC=null;return}if(!demo)repMark(k,key);RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
 function repBuild(){RP.d=repData(RP.k,RP.key);RP.sl=repSlides(RP.d,repRng(repHash([RP.k,RP.key,mascIt()?.id||'',LANG,...RP.d.got.map(i=>i.id+':'+(i.upd||0))].join('|'))));RP.sl.forEach(s=>s.deco.forEach(o=>o.it&&repStk(o.it)));$('#rpBars').innerHTML=RP.sl.map(()=>'<i><b></b></i>').join('');$('#rpMi').src=$('#mascImg').getAttribute('src')||APP_ICON}
 function repGo(i){if(!RP)return;RP.i=Math.max(0,Math.min(RP.sl.length-1,i));RP.el=0;const s=RP.sl[RP.i],rp=$('#rp');
   rp.className='rp '+s.c+' m-'+(s.m||'r');$('#rpCard').innerHTML=s.h;$('#rpDeco').innerHTML=repDecoHTML(s);
@@ -3923,7 +3933,7 @@ function repLoop(){let last=performance.now();const f=now=>{if(!RP||!$('#dRep').
  const up=()=>{clearTimeout(hold);if(RP&&held)RP.pause=false};
  rp.addEventListener('pointerup',up);rp.addEventListener('pointercancel',()=>{clearTimeout(hold);held=false;RP&&(RP.pause=false)});
  rp.addEventListener('click',e=>{if(!RP)return;const b=e.target.closest('button');
-   if(b){if(b.dataset.p){const ks=repKeys(RP.k),k=ks.indexOf(RP.key)+(+b.dataset.p);if(ks[k]){RP.key=ks[k];repBuild();repGo(0)}return}
+   if(b){if(b.dataset.p){const ks=repKeys(RP.k),k=ks.indexOf(RP.key)+(+b.dataset.p);if(ks[k]){RP.key=ks[k];if(!REPSRC)repMark(RP.k,RP.key);repBuild();repGo(0)}return}
      if(b.dataset.act==='again'){repGo(0);return}if(b.dataset.act==='share'){repShare();return}return}
    if(held){held=false;return}const r=rp.getBoundingClientRect();repGo(RP.i+(e.clientX-r.left<r.width*.3?-1:1))});
  rp.addEventListener('contextmenu',e=>e.preventDefault())}
@@ -3974,7 +3984,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r96';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r97';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -3992,7 +4002,7 @@ const APP_VER='2026.12.11-r96';$('#appVer').textContent='v'+APP_VER;
    el.addEventListener('dblclick',e=>e.preventDefault())}
   if(VITRINE&&main.ctl){const a=Math.atan2(3.4,.15);Object.assign(main.ctl,{minPolarAngle:a,maxPolarAngle:a,enableZoom:false})}
   if(shId){try{await openShared(shId)}catch(e){console.warn(e);VIEW=true;document.documentElement.classList.add('viewer');const net=!e?.expired&&!/share 40[34]|^bad$|nokey/.test(String(e?.message||''));const em=e?.expired?t('這個分享已過期'):net?t('載入失敗，請檢查網路後重試'):t('找不到這個分享，可能已被移除');$('#shRetry').hidden=!net;$('#mainMsg').textContent=em;document.documentElement.classList.remove('sharing');$('#shLoad').classList.add('bad');$('#shLoadT').textContent=em;$('#shCta2').href=location.pathname;$('#shCta2').hidden=false;document.documentElement.classList.add('sharing')}}
-  else{await reload();BOOTED=true;if(realS().length)keepData();if(window.__afterShare){window.__afterShare=0;setTimeout(()=>{if(realI().some(i=>!i.want))linkPick()},400)}Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);setTimeout(()=>cleanArv().catch(()=>{}),6000);
+  else{await reload();BOOTED=true;setTimeout(()=>{try{repAuto()}catch(_){}},2500);if(realS().length)keepData();if(window.__afterShare){window.__afterShare=0;setTimeout(()=>{if(realI().some(i=>!i.want))linkPick()},400)}Cloud.soon(1500);if(isFresh()&&!(typeof GAuth!=='undefined'&&GAuth.linked()))showGate(true);setTimeout(()=>cleanShares().catch(()=>{}),4000);setTimeout(()=>cleanArv().catch(()=>{}),6000);
     // 重新整理後回到原本的頁面與捲動位置
     try{const pg=sessionStorage.getItem('cv.page')||'',y=+sessionStorage.getItem('cv.y')||0;
       if(pg==='pSet')go('pSet');else if(pg.startsWith('pSeries:')&&series.some(x=>x.id===pg.slice(8)))openSP(pg.slice(8));
