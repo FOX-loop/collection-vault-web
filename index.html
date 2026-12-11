@@ -1272,6 +1272,13 @@ body:not(.has-items) .ed-share{display:none}
 /* r80：展台分頁的展台大小直接依可視高度計算（Chrome 網址列伸縮也跟著變），JS fitStage 只再往下微調 */
 html:not(.tab-col) .hm-stick{--sw:min(100vw - 36px,460px,max(90px,100vh - 480px));--sw:min(100vw - 36px,460px,max(90px,100dvh - 480px))}
 html:not(.tab-col) .hm-stick.mini .stage{transform:none;margin-bottom:0}
+
+/* r81：展覽分頁——銘牌「品名／第 i / n 件」，系列名只在上方膠囊；純文字藏品時展台縮矮 */
+html.vit .hm-stick #lProg,html.vit .hm-stick #lNo{display:none!important}
+html.vit .hm-stick #lPos{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700;color:#536275}
+html.vit .hm-stick #lPos::before{display:none}
+html.vit #pHome.nmcard .hm-stick .nm-row{display:flex}
+html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,100vh - 480px));--sw:min(100vw - 36px,230px,max(90px,100dvh - 480px))}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1323,7 +1330,7 @@ html:not(.tab-col) .hm-stick.mini .stage{transform:none;margin-bottom:0}
     </div>
     <div class="label">
       <div class="nm-row"><h1 id="lName">　</h1><button type="button" id="lMore" aria-label="完整名稱" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg></button><div class="nm-pop" id="lPop" hidden></div></div>
-      <div class="meta"><p id="lProg"></p><p id="lNo" hidden></p><p id="lDate" hidden></p></div>
+      <div class="meta"><p id="lProg"></p><p id="lNo" hidden></p><p id="lPos" hidden></p><p id="lDate" hidden></p></div>
     </div>
     </div>
     <div class="strip" id="strip"></div>
@@ -1408,7 +1415,7 @@ html:not(.tab-col) .hm-stick.mini .stage{transform:none;margin-bottom:0}
 <div class="syspop" id="sysPop" hidden role="dialog"><div class="sysit"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 11v3.2M12 16.8v.01"/></svg></span><span class="grow"><b>雲端同步暫停</b><small>Google 登入已過期</small></span><button type="button" class="sgo" id="sysGo">登入</button></div></div>
 <div class="adbar" id="adBar" aria-label="廣告"><span>廣告</span></div>
 <div class="tabbar" id="tabbar" role="navigation" aria-label="主選單">
-  <button type="button" data-tab="stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>展台</span></button>
+  <button type="button" data-tab="stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>展覽</span></button>
   <button type="button" data-tab="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>收藏</span></button>
   <span class="tb-add" id="tbAdd"></span>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>設定</span></button>
@@ -1512,6 +1519,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'展覽':'Display','第 {i} / {n} 件':'{i} of {n}',
 '展出中':'On display','分享展台':'Share display',
 '收藏':'Collection','編輯展覽':'Edit display','缺款':'Missing','可交換 {n}':'Tradable {n}','缺款 {n}':'Missing {n}',
 '入手日期':'Collected','重試':'Retry','載入失敗，請檢查網路後重試':'Couldn\'t load. Check your connection and retry','已同步到 Google 雲端硬碟':'Synced to Google Drive',
@@ -1521,6 +1529,7 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'展覽':'展览','第 {i} / {n} 件':'第 {i} / {n} 件',
 '展出中':'展出中','分享展台':'分享展台',
 '收藏':'收藏','編輯展覽':'编辑展览','缺款':'缺款','可交換 {n}':'可交换 {n}','缺款 {n}':'缺款 {n}',
 '入手日期':'入手日期','重試':'重试','載入失敗，請檢查網路後重試':'加载失败，请检查网络后重试','已同步到 Google 雲端硬碟':'已同步到 Google 云端硬盘',
@@ -1955,7 +1964,7 @@ function renderHome(){
   $('#lProg').textContent=s?(VITRINE?s.name:(p.t?t('已收藏 {n} / {t} 件',{n:p.n,t:p.t}):t('已收藏 {n} 件',{n:p.n}))):'';$('#lProg').hidden=!s;{const no=it?.slot&&!it.want?'No.'+String(it.slot).padStart(2,'0'):'';$('#lNo').textContent=no;$('#lNo').hidden=!no}$('#lDate').textContent=it?.date?t('收藏於 {d}',{d:fmtD(it.date)}):'';$('#lDate').hidden=!it?.date;
   $('#arc').style.strokeDashoffset=String(100-p.p*100);$('#arc').style.display=p.t&&p.n?'':'none';
   $('#bPrev').hidden=$('#bNext').hidden=list.length<2;
-  $('#strip').innerHTML=list.length>1?list.map(x=>`<button aria-label="${esc(x.name)}" data-i="${esc(x.id)}" class="${x===it?'on':''}" style="${bg(thumb(x))};--lc:${esc(S().find(y=>y.id===x.seriesId)?.color||'#2f6bff')}"></button>`).join(''):'';requestAnimationFrame(()=>{fitStage();stripFocus(true)});
+  {const k=it?list.indexOf(it):-1,nn=k>=0&&list.length>1?t('第 {i} / {n} 件',{i:k+1,n:list.length}):'';$('#lPos').textContent=nn;$('#lPos').hidden=!nn}$('#strip').innerHTML=list.length>1?list.map(x=>`<button aria-label="${esc(x.name)}" data-i="${esc(x.id)}" class="${x===it?'on':''}" style="${bg(thumb(x))};--lc:${esc(S().find(y=>y.id===x.seriesId)?.color||'#2f6bff')}"></button>`).join(''):'';requestAnimationFrame(()=>{fitStage();stripFocus(true)});
   $('#exShow').hidden=!exAvail()||!series.length;
   {const gl=$('#grid .gchips')?.scrollLeft||0;$('#grid').innerHTML=homeGrid();const gc=$('#grid .gchips');if(gc){gc.scrollLeft=gl;const on=gc.querySelector('.on');if(on&&(on.offsetLeft<gc.scrollLeft||on.offsetLeft+on.offsetWidth>gc.scrollLeft+gc.clientWidth))gc.scrollLeft=on.offsetLeft-gc.clientWidth/2+on.offsetWidth/2}}requestAnimationFrame(shArrows);
   if(it?.id!==cur.i||!main?.obj||main.showing!==it?.id){cur.i=it?.id||null;showMain(it)}
@@ -3245,11 +3254,11 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
 
 /* ---------- 底部導覽（展台／我的收藏／＋／設定）：展台與我的收藏共用首頁，用 html.tab-col 切換 ---------- */
-let TAB=(()=>{try{return sessionStorage.getItem('cv.tab')==='col'?'col':'stage'}catch(_){return 'stage'}})();
+let TAB=(()=>{try{const v=sessionStorage.getItem('cv.tab')||localStorage.getItem('cv.tab');return v==='stage'?'stage':'col'}catch(_){return 'col'}})();
 $('#tbAdd').append($('#bAdd'));
 function paintTabs(){const pg=document.querySelector('.page.on')?.id,k=pg==='pSet'?'set':pg==='pSeries'?'col':TAB;
   document.documentElement.classList.toggle('tab-col',TAB==='col');document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')})}
-function setTab(k){TAB=k;if(k!=='col')$('#hmStick')?.classList.remove('mini');try{sessionStorage.setItem('cv.tab',k)}catch(_){}paintTabs();requestAnimationFrame(fitStage)}
+function setTab(k){TAB=k;try{localStorage.setItem('cv.tab',k)}catch(_){}if(k!=='col')$('#hmStick')?.classList.remove('mini');try{sessionStorage.setItem('cv.tab',k)}catch(_){}paintTabs();requestAnimationFrame(fitStage)}
 $('#tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab,home=$('#pHome').classList.contains('on');
   if(k==='set'){if(!$('#pSet').classList.contains('on'))go('pSet');return}
   const same=home&&TAB===k;setTab(k);if(!home)goHome();else scrollTo({top:0,behavior:same?'smooth':'auto'})};
@@ -3274,7 +3283,7 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   if(it.want){$('#dDet').close();markGot(it);return}
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
-const APP_VER='2026.12.11-r80';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r81';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
