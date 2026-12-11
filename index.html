@@ -1268,6 +1268,10 @@ body:not(.has-items) .ed-share{display:none}
 .strip button::after,.strip button.on::after{display:none!important}
 .strip{padding-bottom:8px}
 .sc .th.txt{background-position:center 8%!important;background-size:cover!important}
+
+/* r80：展台分頁的展台大小直接依可視高度計算（Chrome 網址列伸縮也跟著變），JS fitStage 只再往下微調 */
+html:not(.tab-col) .hm-stick{--sw:min(100vw - 36px,460px,max(90px,100vh - 480px));--sw:min(100vw - 36px,460px,max(90px,100dvh - 480px))}
+html:not(.tab-col) .hm-stick.mini .stage{transform:none;margin-bottom:0}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1828,8 +1832,8 @@ async function photoCard(blob,back,adj,rel){
   if(back&&hasAlpha(img)){const bi=await blobImg(back).catch(()=>null);if(bi&&hasAlpha(bi))return twoSided(img,bi,adj)}
   const t=new THREE.Texture(texSrc(img));t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;const a=img.width/img.height;
   // 去背圖（PNG／WebP 有透明）：做成像壓克力立牌的雙面薄片，不畫外框
-  if(hasAlpha(img)){const w=a>=1?1:a,h=a>=1?1/a:1,g=new THREE.Group();
-    const mat=()=>new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:THREE.FrontSide,toneMapped:false});
+  if(hasAlpha(img)){const ci=cropAlpha(texSrc(img)),ca=ci.width/ci.height,w=ca>=1?1:ca,h=ca>=1?1/ca:1,g=new THREE.Group(),tc=new THREE.Texture(ci);tc.colorSpace=THREE.SRGBColorSpace;tc.needsUpdate=true;
+    const mat=()=>new THREE.MeshBasicMaterial({map:tc,transparent:true,alphaTest:.04,side:THREE.FrontSide,toneMapped:false});
     const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat());f.position.z=.003;const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat());b.rotation.y=Math.PI;b.position.z=-.003;
     g.add(f,b);g.userData.still=true;g.userData.cut=true;return g}
   const m=new THREE.Mesh(new THREE.BoxGeometry(a>=1?1:a,a>=1?1/a:1,.02),[...Array(4)].map(()=>new THREE.MeshStandardMaterial({color:0xdddddd})).concat([new THREE.MeshBasicMaterial({map:t,toneMapped:false}),new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.8})]));
@@ -2046,8 +2050,8 @@ function pxFlat(o,T,l){
   y.drawImage(r.domElement,0,0,N*4,N*4);x.drawImage(u,0,0,N,N);const D=x.getImageData(0,0,N,N),p=D.data,on=new Uint8Array(N*N),q=v=>Math.min(255,Math.round(v/28)*28);
   for(let i=0;i<N*N;i++){const a=p[i*4+3];if(a>110){on[i]=1;const A=p[i*4],G=p[i*4+1],B=p[i*4+2],L=(A+G+B)/3;p[i*4]=q(Math.max(0,(L+(A-L)*1.35)*1.08));p[i*4+1]=q(Math.max(0,(L+(G-L)*1.35)*1.08));p[i*4+2]=q(Math.max(0,(L+(B-L)*1.35)*1.08));p[i*4+3]=255}else p[i*4+3]=0}
   for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const i=yy*N+xx;if(on[i])continue;const n=[xx>0&&i-1,xx<N-1&&i+1,yy>0&&i-N,yy<N-1&&i+N].find(k=>k!==false&&on[k]);if(n===undefined)continue;p[i*4]=p[n*4]*.3;p[i*4+1]=p[n*4+1]*.3;p[i*4+2]=p[n*4+2]*.35;p[i*4+3]=255}
-  x.putImageData(D,0,0);const tex=new THREE.CanvasTexture(t);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.colorSpace=THREE.SRGBColorSpace;
-  const geo=new THREE.PlaneGeometry(V,V),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat}}
+  x.putImageData(D,0,0);const tc=cropAlpha(t),tex=new THREE.CanvasTexture(tc);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.colorSpace=THREE.SRGBColorSpace;
+  const geo=new THREE.PlaneGeometry(V*tc.width/N,V*tc.height/N),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false});return {geo,mat}}
 // 3D 像素：表面依面積取樣（含貼圖顏色）→ 格子平均色 → 只產生朝外的面
 function pxVox(o,l){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3()),N=PX_VOX[l-1],cell=Math.max(sz.x,sz.y,sz.z)/N||1;
   const cnt=[Math.ceil(sz.x/cell)+1,Math.ceil(sz.y/cell)+1,Math.ceil(sz.z/cell)+1],acc=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),P=new THREE.Vector3(),uv=new THREE.Vector2(),E1=new THREE.Vector3(),E2=new THREE.Vector3();
@@ -2330,7 +2334,7 @@ function render(){document.body.classList.toggle('has-items',realI().length>0);p
 /* ---------- 互動 ---------- */
 let homePos=null;
 function go(p,o={}){const fromHome=$('#pHome').classList.contains('on');if(fromHome&&p!=='pHome')homePos={y:scrollY,rows:Object.fromEntries([...document.querySelectorAll('#grid .shelf')].map(sh=>[sh.dataset.g,sh.querySelector('.sh-row')?.scrollLeft||0]))};if(!VIEW&&p!=='pHome'&&!o.noHist)navPush({cv:p});if(!VIEW)try{sessionStorage.setItem('cv.page',p==='pSeries'?'pSeries:'+spS:p);sessionStorage.removeItem('cv.y')}catch(_){}$('#hmStick')?.classList.remove('mini');$('#spStick')?.classList.remove('mini');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));requestAnimationFrame(fitStage);$('#bSet').classList.toggle('on',p==='pSet');if(p==='pSet')renderShl();if(p==='pHome'&&homePos&&!o.top){const hp=homePos;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#grid .shelf').forEach(sh=>{const r=sh.querySelector('.sh-row');if(r&&hp.rows[sh.dataset.g])r.scrollLeft=hp.rows[sh.dataset.g]});const hs=$('#hmStick');if(hp.y>90){hs.classList.add('notr','mini');void hs.offsetHeight}scrollTo(0,hp.y);requestAnimationFrame(()=>hs.classList.remove('notr'));typeof shArrows==='function'&&shArrows()}))}else scrollTo(0,0);if(p==='pHome')homePos=null}
-function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}if(on!==el.classList.contains('mini')){$('#lPop').hidden=true;requestAnimationFrame(nmCheck)}}
+function miniTick(){const el=$('#pHome').classList.contains('on')?$('#hmStick'):null;if(!el)return;if(!document.documentElement.classList.contains('tab-col')){if(el.classList.contains('mini'))el.classList.remove('mini');if(scrollY>0)scrollTo(0,0);return}const on=el.classList.contains('mini');if(!on&&scrollY>90)el.classList.add('mini');else if(on&&scrollY<12){el.classList.remove('mini');fitStage()}if(on!==el.classList.contains('mini')){$('#lPop').hidden=true;requestAnimationFrame(nmCheck)}}
 let miniRaf=0;addEventListener('scroll',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(()=>{miniRaf=0;miniTick()})},{passive:true});
 /* 瀏覽器歷史：每換一頁、每開一個視窗都記一筆，返回鍵／側滑回上一層，在首頁才離開 */
 const PAGE_ST=c=>c&&c!=='dlg'&&c!=='base';
@@ -2550,7 +2554,7 @@ function stripFade(){const el=stripEl;el.classList.toggle('fl',el.scrollLeft>4);
 function stageEdge(){const k=$('#hmStick'),st=k?.querySelector('.stage');if(!st||!k.clientWidth)return;st.style.setProperty('--edge',Math.max(0,(k.clientWidth-st.offsetWidth)/2-6)+'px')}
 addEventListener('resize',()=>requestAnimationFrame(stageEdge));
 function fitStage(){requestAnimationFrame(stageEdge);const k=$('#hmStick');if(!k||!$('#pHome').classList.contains('on')||k.classList.contains('mini'))return;k.style.removeProperty('--sw');const st=k.querySelector('.stage'),e=$('#edShow')?.offsetParent?$('#edShow'):stripEl.children.length?stripEl:(k.querySelector('.label')||k),ad=$('#adBar'),lim=Math.min(ad&&!ad.hidden?ad.getBoundingClientRect().top:innerHeight,$('#tabbar')?.offsetParent?$('#tabbar').getBoundingClientRect().top:innerHeight)-14,over=e.getBoundingClientRect().bottom-lim;if(over>0)k.style.setProperty('--sw',Math.max(90,st.offsetHeight-over)+'px')}
-addEventListener('resize',()=>requestAnimationFrame(fitStage));
+addEventListener('resize',()=>requestAnimationFrame(fitStage));visualViewport?.addEventListener('resize',()=>requestAnimationFrame(fitStage));addEventListener('load',()=>setTimeout(fitStage,50));document.fonts?.ready?.then(()=>fitStage());
 function stripFocus(smooth){const el=stripEl,b=el.querySelector('.on');if(b){const x=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2;el.scrollTo({left:Math.max(0,x),behavior:smooth&&!reduce?'smooth':'auto'})}stripFade()}
 stripEl.addEventListener('scroll',stripFade,{passive:true});addEventListener('resize',stripFade);
 stripEl.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&stripEl.scrollWidth>stripEl.clientWidth){stripEl.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -3245,7 +3249,7 @@ let TAB=(()=>{try{return sessionStorage.getItem('cv.tab')==='col'?'col':'stage'}
 $('#tbAdd').append($('#bAdd'));
 function paintTabs(){const pg=document.querySelector('.page.on')?.id,k=pg==='pSet'?'set':pg==='pSeries'?'col':TAB;
   document.documentElement.classList.toggle('tab-col',TAB==='col');document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')})}
-function setTab(k){TAB=k;try{sessionStorage.setItem('cv.tab',k)}catch(_){}paintTabs();requestAnimationFrame(fitStage)}
+function setTab(k){TAB=k;if(k!=='col')$('#hmStick')?.classList.remove('mini');try{sessionStorage.setItem('cv.tab',k)}catch(_){}paintTabs();requestAnimationFrame(fitStage)}
 $('#tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab,home=$('#pHome').classList.contains('on');
   if(k==='set'){if(!$('#pSet').classList.contains('on'))go('pSet');return}
   const same=home&&TAB===k;setTab(k);if(!home)goHome();else scrollTo({top:0,behavior:same?'smooth':'auto'})};
@@ -3270,7 +3274,7 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   if(it.want){$('#dDet').close();markGot(it);return}
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
-const APP_VER='2026.12.11-r79';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r80';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
