@@ -1382,6 +1382,105 @@ html.pop .ed-share{width:auto;padding:0 14px;gap:6px;display:flex;align-items:ce
 html.pop .grid>.sc:not(.add):nth-child(n){transform:none}
 html.pop body{background:var(--bg)}
 html.pop .slot.txt .sc-c{box-shadow:3px 3px 0 #111!important}
+/* ===== 收藏月報／年度回顧（故事卡，吉祥物播報） ===== */
+.rp-row{display:flex;gap:10px;margin:-2px 0 16px}
+.rp-row[hidden]{display:none}
+.rp-row button{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;border:2.5px solid #111;background:#fff;box-shadow:3px 3px 0 #111;color:#111;text-align:left;font:inherit;cursor:pointer}
+.rp-row button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.rp-row .rp-ic{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid #111;display:grid;place-items:center;font:900 19px/1 "Space Grotesk","Noto Sans TC",sans-serif;font-style:normal;background:#d8ff3d}
+.rp-row .rp-ic small{font-size:10px;font-weight:900;margin-top:-6px}
+.rp-row button+button .rp-ic{background:#ff7ad9}
+.rp-row .rp-tx{display:flex;flex-direction:column;min-width:0}
+.rp-row .rp-tx b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-row .rp-tx small{font-size:12px;font-weight:700;color:#4b4f57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.viewer .rp-row{display:none!important}
+#dRep{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none!important;margin:0;padding:0;border:0!important;border-radius:0;background:#111;overflow:hidden;color:#111}
+#dRep::backdrop{background:#111}
+#dRep .rp{position:absolute;inset:0;margin:0 auto;max-width:520px;overflow:hidden;background:var(--rb,#d8ff3d);transition:background .35s;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:"Noto Sans TC",system-ui,sans-serif}
+#dRep .rp::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.5) 0 10px,transparent 11px),radial-gradient(circle at 82% 12%,rgba(255,255,255,.45) 0 6px,transparent 7px),radial-gradient(circle at 70% 64%,rgba(255,255,255,.35) 0 14px,transparent 15px),repeating-linear-gradient(-32deg,rgba(17,18,20,.07) 0 3px,transparent 3px 22px);pointer-events:none;animation:rpDrift 18s linear infinite}
+@keyframes rpDrift{to{transform:translate(40px,-30px)}}
+#dRep .rp.lime{--rb:#d8ff3d}#dRep .rp.org{--rb:#ff6b2c}#dRep .rp.pink{--rb:#ff7ad9}#dRep .rp.vio{--rb:#8f6bff}#dRep .rp.paper{--rb:#fff8e7}#dRep .rp.ink{--rb:#151619;color:#fff}
+#dRep .rp-bars{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
+#dRep .rp-bars i{flex:1;height:4px;border-radius:4px;background:rgba(17,18,20,.22);overflow:hidden}
+#dRep .rp.ink .rp-bars i{background:rgba(255,255,255,.25)}
+#dRep .rp-bars b{display:block;height:100%;width:0;background:#111;border-radius:4px}
+#dRep .rp.ink .rp-bars b{background:#d8ff3d}
+#dRep .rp-top{position:absolute;z-index:3;top:calc(22px + env(safe-area-inset-top));left:14px;right:10px;display:flex;align-items:center;gap:8px}
+#dRep .rp-brand{font:900 13px/1 "Space Grotesk","Noto Sans TC",sans-serif;padding:5px 10px;border-radius:99px;background:#111;color:#d8ff3d}
+#dRep .rp.ink .rp-brand{background:#d8ff3d;color:#111}
+#dRep .rp-x{margin-left:auto;width:40px;height:40px;border-radius:12px;border:2.5px solid #111;background:#fff;box-shadow:2px 2px 0 #111;display:grid;place-items:center;color:#111;padding:0;cursor:pointer}
+#dRep .rp-x svg{width:20px;height:20px}
+#dRep .rp-card{position:absolute;inset:calc(76px + env(safe-area-inset-top)) 24px calc(190px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:2}
+#dRep .rp.m-big .rp-card{bottom:calc(300px + env(safe-area-inset-bottom));justify-content:flex-end}
+#dRep .rp.m-none .rp-card{bottom:calc(30px + env(safe-area-inset-bottom))}
+#dRep .rp-card>*{animation:rpIn .55s cubic-bezier(.25,1.3,.5,1) both}
+#dRep .rp-card>*:nth-child(2){animation-delay:.12s}#dRep .rp-card>*:nth-child(3){animation-delay:.24s}#dRep .rp-card>*:nth-child(4){animation-delay:.36s}#dRep .rp-card>*:nth-child(5){animation-delay:.48s}#dRep .rp-card>*:nth-child(n+6){animation-delay:.6s}
+@keyframes rpIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+#dRep .rp-k{margin:0;font-size:20px;font-weight:900;display:inline-block;width:max-content;max-width:100%;padding:3px 12px;background:#111;color:#fff;border-radius:10px;transform:rotate(-2deg)}
+#dRep .rp.ink .rp-k{background:#d8ff3d;color:#111}
+#dRep .rp-big{margin:0;font-size:52px;line-height:1.02;font-weight:900;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+#dRep .rp-t{margin:0;font-size:38px;line-height:1.1;font-weight:900;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#dRep .rp-num{display:block;font:900 150px/.9 "Space Grotesk","Noto Sans TC",sans-serif;letter-spacing:-.04em;-webkit-text-stroke:3px #111;color:#fff;text-shadow:8px 8px 0 #111}
+#dRep .rp.ink .rp-num{color:#d8ff3d;-webkit-text-stroke:0;text-shadow:8px 8px 0 #ff6b2c}
+#dRep .rp-u{margin:0;font-size:22px;font-weight:900}
+#dRep .rp-tag{display:inline-block;width:max-content;max-width:100%;padding:6px 12px;border-radius:12px;border:2.5px solid #111;background:#fff;box-shadow:3px 3px 0 #111;font-size:16px;font-weight:900;transform:rotate(1.5deg);color:#111}
+#dRep .rp-tag.up{background:#d8ff3d}
+#dRep .rp-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#dRep .rp-thumbs i{width:64px;height:64px;border-radius:14px;border:2.5px solid #111;background:#fff center/cover no-repeat;box-shadow:3px 3px 0 #111}
+#dRep .rp-thumbs i:nth-child(odd){transform:rotate(-4deg)}#dRep .rp-thumbs i:nth-child(even){transform:rotate(3deg)}
+#dRep .rp-rank{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#dRep .rp-rank li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2.5px solid #111;background:#fff;box-shadow:3px 3px 0 #111;font-weight:900;font-size:17px;color:#111}
+#dRep .rp-rank em{font:900 20px/1 "Space Grotesk",sans-serif;font-style:normal;width:26px}
+#dRep .rp-rank span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dRep .rp-rank small{font-size:14px;font-weight:800}
+#dRep .rp-bar{height:22px;border-radius:12px;border:2.5px solid #111;background:#fff;overflow:hidden;box-shadow:3px 3px 0 #111}
+#dRep .rp-bar b{display:block;height:100%;width:var(--p);background:#d8ff3d;border-right:2.5px solid #111;animation:rpGrow 1.1s .4s cubic-bezier(.3,1,.4,1) both}
+@keyframes rpGrow{from{width:0}}
+#dRep .rp-pair{display:flex;gap:14px;align-items:flex-start}
+#dRep .rp-pol{flex:1;min-width:0;max-width:62%;padding:10px 10px 12px;background:#fff;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:8px;color:#111}
+#dRep .rp-pol:first-child{transform:rotate(-3deg)}#dRep .rp-pol:last-child{transform:rotate(3deg);margin-top:26px}
+#dRep .rp-pol i{display:block;aspect-ratio:1;border-radius:4px;background:#f1f1ea center/cover no-repeat;border:2px solid #111}
+#dRep .rp-pol small{display:block;margin-top:8px;font-size:12px;font-weight:900;color:#ff6b2c}
+#dRep .rp-pol b{display:block;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dRep .rp-pol span{display:block;font-size:12px;font-weight:700;color:#4b4f57}
+#dRep .rp-mo{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:8px;padding:10px 10px 0;border:2.5px solid #111;border-radius:16px;background:#fff;box-shadow:4px 4px 0 #111}
+#dRep .rp-mo div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+#dRep .rp-mo b{width:100%;min-height:3px;height:var(--h);background:#e3e5dc;border:2px solid #111;border-bottom:0;border-radius:6px 6px 0 0;animation:rpUp .9s cubic-bezier(.3,1.2,.4,1) both;animation-delay:calc(var(--k)*50ms + .3s)}
+#dRep .rp-mo b.hot{background:#ff6b2c}#dRep .rp-mo b.has{background:#d8ff3d}
+#dRep .rp-mo small{font:800 10px/1 "Space Grotesk",sans-serif;color:#111;padding-bottom:5px}
+@keyframes rpUp{from{height:0}}
+#dRep .rp-pers{display:inline-block;width:max-content;max-width:100%;padding:10px 18px;border-radius:18px;background:#d8ff3d;color:#111;border:3px solid #d8ff3d;box-shadow:6px 6px 0 #ff7ad9;font-size:40px;line-height:1.1;font-weight:900;transform:rotate(-3deg)}
+#dRep .rp-d{margin:0;font-size:18px;font-weight:700;line-height:1.5}
+#dRep .rp-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#dRep .rp-sum div{padding:10px 12px;border-radius:16px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;min-width:0;color:#111}
+#dRep .rp-sum div.w{grid-column:1/-1}
+#dRep .rp-sum small{display:block;font-size:12px;font-weight:800;color:#4b4f57}
+#dRep .rp-sum b{display:block;font-size:22px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dRep .rp-sum div.n b{font:900 40px/1 "Space Grotesk","Noto Sans TC",sans-serif}
+#dRep .rp-acts{display:flex;gap:10px;margin-top:6px}
+#dRep .rp-acts button{flex:1;height:52px;border-radius:16px;border:2.5px solid #111;font:900 17px "Noto Sans TC",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#111;background:#fff}
+#dRep .rp-acts .pri{background:#111;color:#d8ff3d;box-shadow:3px 3px 0 #ff6b2c}
+#dRep .rp-acts svg{width:20px;height:20px}
+#dRep .rp-sw{display:flex;align-items:center;gap:8px;margin-top:4px}
+#dRep .rp-sw button{width:38px;height:38px;border-radius:12px;border:2.5px solid #111;background:#fff;box-shadow:2px 2px 0 #111;display:grid;place-items:center;padding:0;color:#111;cursor:pointer}
+#dRep .rp-sw button:disabled{opacity:.3;box-shadow:none}
+#dRep .rp-sw button svg{width:18px;height:18px}
+#dRep .rp-sw span{font-weight:900;font-size:15px}
+#dRep .rp-m{position:absolute;z-index:2;bottom:calc(26px + env(safe-area-inset-bottom));right:18px;width:150px;height:150px;transition:all .5s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+#dRep .rp.m-l .rp-m{right:calc(100% - 168px)}
+#dRep .rp.m-big .rp-m{width:240px;height:240px;right:calc(50% - 120px);bottom:calc(40px + env(safe-area-inset-bottom))}
+#dRep .rp.m-none .rp-m{opacity:0;transform:translateY(60px)}
+#dRep .rp-m img{width:100%;height:100%;object-fit:contain;animation:mBob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 0 rgba(17,18,20,.2))}
+#dRep .rp-m.talk img{animation:mJump .55s cubic-bezier(.3,1.4,.5,1),mBob 2.6s .55s ease-in-out infinite}
+#dRep .rp-say{position:absolute;bottom:calc(100% - 10px);right:30px;width:max-content;max-width:min(260px,calc(100vw - 60px));padding:9px 14px;border-radius:18px 18px 4px 18px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;font-weight:900;line-height:1.35;color:#111;animation:hiPop .45s .25s cubic-bezier(.3,1.5,.5,1) both;transform-origin:100% 100%}
+#dRep .rp.m-l .rp-say{right:auto;left:30px;border-radius:18px 18px 18px 4px;transform-origin:0 100%}
+#dRep .rp.m-big .rp-say{right:-24px;bottom:calc(100% - 24px)}
+#dRep .rp-say:empty{display:none}
+#dRep .rp-conf{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#dRep .rp-conf i{position:absolute;top:-20px;width:12px;height:18px;border:2px solid #111;border-radius:3px;animation:rpFall linear infinite}
+@keyframes rpFall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-height:700px){#dRep .rp-num{font-size:112px}#dRep .rp-big{font-size:42px}#dRep .rp-t{font-size:30px}#dRep .rp-m{width:120px;height:120px}#dRep .rp.m-big .rp-m{width:190px;height:190px;right:calc(50% - 95px)}#dRep .rp.m-big .rp-card{bottom:calc(240px + env(safe-area-inset-bottom))}#dRep .rp-card{bottom:calc(160px + env(safe-area-inset-bottom))}#dRep .rp-mo{height:130px}#dRep .rp-thumbs i{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){#dRep .rp::before,#dRep .rp-m img,#dRep .rp-conf{animation:none}}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1442,6 +1541,7 @@ html.pop .slot.txt .sc-c{box-shadow:3px 3px 0 #111!important}
     <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋藏品、系列、備註" aria-label="搜尋"></label>
     <div id="seriesBlock"><div class="sh col-h"><div class="sh-t"><h2>我的收藏</h2><small class="mc-s" id="mcStat"></small></div><button type="button" class="masc" id="masc" aria-label="吉祥物"><img id="mascImg" alt=""><span class="hi" id="mascHi">hi!</span></button><button id="bNewSeries">＋ 新系列</button></div>
+    <div class="rp-row" id="rpRow" hidden></div>
     <div class="grid" id="grid"></div></div>
     <div id="searchBlock" hidden><div class="sh"><h2 id="tTitle">搜尋結果</h2><span class="hint" id="tHint"></span></div>
     <div class="tiles" id="tiles"></div></div>
@@ -1577,6 +1677,7 @@ html.pop .slot.txt .sc-c{box-shadow:3px 3px 0 #111!important}
     <input type="range" id="oRange" min="-180" max="180" step="1" value="0">
   </div>
 </dialog>
+<dialog id="dRep" aria-label="收藏回顧"><div class="rp lime m-big" id="rp"><div class="rp-conf" id="rpConf"></div><div class="rp-bars" id="rpBars"></div><div class="rp-top"><span class="rp-brand" data-i18n-skip>ShouGaYi</span><button type="button" class="rp-x" id="rpX" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rp-card" id="rpCard"></div><div class="rp-m" id="rpM"><img id="rpMi" alt=""><span class="rp-say" id="rpSay"></span></div></div></dialog>
 <dialog id="dMasc"><div class="dm-in"><h3>選擇吉祥物</h3><div class="dm-g" id="dmGrid"></div><div class="foot"><button type="button" class="btn" id="dmOff">不顯示</button><span style="flex:1"></span><button type="button" class="btn" data-close>取消</button></div></div></dialog>
 <dialog id="dDet" class="det"><div class="det-in">
   <div class="det-top"><button type="button" class="dot" data-close aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><h3>藏品詳情</h3><button type="button" class="dot" id="detFull" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -1648,6 +1749,11 @@ en:{
 '資料只存在這台裝置':'数据只存在这台设备','上次備份 {d}':'上次备份 {d}','還沒備份過':'还没备份过','備份失敗，可重試':'备份失败，可重试','雲端備份失敗，可重試':'云端备份失败，可重试','已備份到 Google 雲端硬碟':'已备份到 Google 云端硬盘','今天 {t}':'今天 {t}','重試':'重试','示範系列':'示范系列','示範：金色星星徽章':'示范：金色星星徽章','已購買，感謝支持':'已购买，感谢支持','已購買':'已购买','還沒有系列':'还没有系列','藏':'藏','這個系列還沒有藏品':'这个系列还没有藏品','按下方「新增」開始收藏':'按下方“新增”开始收藏','已收藏 {n} / {t} 件':'已收藏 {n} / {t} 件','已收藏 {n} 件':'已收藏 {n} 件','收藏於 {d}':'收藏于 {d}','打開系列展示頁':'打开系列展示页','新增這個系列的藏品':'新增这个系列的藏品','尚無藏品':'暂无藏品','這個模型讀不出來':'这个模型读不出来','{s} 的藏品':'{s} 的藏品','藏品':'藏品','{n} 件':'{n} 件','編輯':'编辑','放上展台':'放上展台','找不到符合的藏品':'找不到符合的藏品','還沒有藏品':'还没有藏品','{n} / {t} 件':'{n} / {t} 件','{n} 件藏品':'{n} 件藏品','件':'件','已收藏':'已收藏','開始於':'开始于','完成於':'完成于','新增第 {n} 件':'新增第 {n} 件','完成':'完成','調整位置':'调整位置','圖釘外框':'图钉外框','圖釘大小':'图钉大小','我的圖鑑':'我的图鉴','尚未收藏':'尚未收藏','確定？':'确定？','自訂顏色':'自定义颜色','更換地圖':'更换地图','請先刪除或移走藏品':'请先删除或移走藏品','確定刪除？':'确定删除？','＋ 新增系列…':'＋ 新增系列…','編輯藏品':'编辑藏品','.usdz 是蘋果 AR 專用格式，網頁無法顯示。請從掃描 App 改匯出 .glb。':'.usdz 是苹果 AR 专用格式，网页无法显示。请从扫描 App 改导出 .glb。','請選擇 .glb、.obj、.usdz 模型或照片。':'请选择 .glb、.obj、.usdz 模型或照片。','讀取中…':'读取中…','四角微調':'四角微调','這個瀏覽器無法顯示 3D，只能看照片':'这个浏览器无法显示 3D，只能看照片','立體化':'立体化','立體化中…':'立体化中…','下載立體化模型中… {p}%':'下载立体化模型中… {p}%','這個瀏覽器無法立體化':'这个浏览器无法立体化','已關閉':'已关闭','已復原':'已撤销','已恢復展出':'已恢复展出','已取消加入展覽':'已取消加入展览','已選 {n} 件':'已选 {n} 件','{n} / {m} 件上展':'{n} / {m} 件上展','選擇展品':'选择展品','加入展覽':'加入展览','移出展覽':'移出展览','「{n}」已加入展覽':'「{n}」已加入展览','「{n}」已移出展覽':'「{n}」已移出展览','檢視':'查看','全螢幕':'全屏','完整名稱':'完整名称','標記已收':'标记已收','「{n}」已收進圖鑑':'「{n}」已收进图鉴','復原':'撤销','隱藏按鈕':'隐藏按钮','顯示風格':'显示风格','左右翻轉':'左右翻转','原本':'原本','平面像素':'平面像素','3D 像素':'3D 像素','像素大小':'像素大小','儲存圖片':'保存图片','登入 Google 建立連結':'登录 Google 创建链接','標記為已收藏':'标记为已收藏','網頁版提供':'网页版提供','這個版本沒有雲端備份，資料只存在這個瀏覽器。到網頁版登入 Google 才能自動備份與同步，搬資料可以用匯出／匯入。':'这个版本没有云端备份，数据只存在这个浏览器。到网页版登录 Google 才能自动备份与同步，搬数据可以用导出／导入。','目前資料只存在這個瀏覽器。登入 Google 即可自動備份與同步；不登入的話，換裝置前請先匯出備份。':'目前数据只存在这个浏览器。登录 Google 即可自动备份与同步；不登录的话，换设备前请先导出备份。','已登入 Google，藏品會自動備份到你的雲端硬碟，並在其他裝置同步。':'已登录 Google，藏品会自动备份到你的云端硬盘，并在其他设备同步。','追蹤不穩，手機拿遠一點、慢慢移動':'追踪不稳，手机拿远一点、慢慢移动','準備 AR 中…':'准备 AR 中…','自動旋轉':'自动旋转','這個檔案讀不出來':'这个文件读不出来','原圖':'原图','去背照片':'去背照片','這個瀏覽器無法去背':'这个浏览器无法去背','這裡找不到物體，換個地方點點看':'这里找不到物体，换个地方点点看','去背中…':'去背中…','下載去背模型中… {p}%':'下载去背模型中… {p}%','下載去背模型中…':'下载去背模型中…','拍照':'拍照','去背':'去背','看範例圖鑑':'看范例图鉴','愛心':'爱心','範例：小精靈徽章':'范例：小精灵徽章','星星徽章':'星星徽章','雲朵':'云朵','甜甜圈':'甜甜圈','彩虹':'彩虹','移除範例':'移除范例','範例':'范例','還缺':'还缺','已經集滿':'已经集满','沒有':'没有','新增收藏':'新增收藏','厚度':'厚度','減少':'减少','增加':'增加','對齊正反面':'对齐正反面','只看正面':'只看正面','旋轉':'旋转','分類選項':'分类选项','解散分類':'解散分类','系列和藏品都保留，移到未分類':'系列和藏品都保留，移到未分类','刪除整個分類':'删除整个分类','連同 {s} 個系列、{n} 件藏品一起刪除，無法復原':'连同 {s} 个系列、{n} 件藏品一起删除，无法恢复','再按一次確定刪除':'再按一次确定删除','{s} 個系列・{n} 件藏品':'{s} 个系列・{n} 件藏品','缺少雲端硬碟權限，點這裡重新登入':'缺少云端硬盘权限，点这里重新登录','點這裡重試':'点这里重试','網路':'网络','展示櫃燈光':'展示柜灯光','科技白':'科技白','木櫃':'木柜','玻璃櫃':'玻璃柜','夜間聚光燈':'夜间聚光灯','同步中…':'同步中…','同步失敗':'同步失败','已同步 {t}':'已同步 {t}','背面':'背面','移除背面':'移除背面','背面也要是去背圖（PNG）':'背面也要是去背图（PNG）','{n} / {t} 個系列':'{n} / {t} 个系列','選擇檔案':'选择文件','更換檔案':'更换文件','{n} 個檔案':'{n} 个文件','往左':'往左','往右':'往右','不分類':'不分类','＋ 新增分類…':'＋ 新增分类…','新分類名稱':'新分类名称','選擇展示系列':'选择展示系列','點這裡把系列放上展台':'点这里把系列放上展台','全部':'全部','未分類':'未分类','確定收回？':'确定收回？','已收回連結':'已收回链接','{n} 個系列':'{n} 个系列','分類':'分类','回到首頁':'回到首页','讀取失敗':'读取失败','載入中…':'加载中…','已分享的連結':'已分享的链接','{n} 個有效連結':'{n} 个有效链接','已過期':'已过期','{n} 天':'{n} 天','複製連結':'复制链接','收回連結':'收回链接','收回？':'收回？','收回失敗，請再試一次':'收回失败，请再试一次','這次分享':'本次分享','連結好了，點我分享':'链接好了，点我分享','連結好了，點我複製':'链接好了，点我复制','收尬意':'收尬意','分享連結已準備好':'分享链接已准备好','產生分享連結中 {p}%':'产生分享链接中 {p}%','產生分享連結中…':'产生分享链接中…','分享連結需要先登入 Google 雲端硬碟':'分享链接需要先登录 Google','更新中…':'更新中…','準備中…':'准备中…','已選擇 {n} / {m} 件':'已选择 {n} / {m} 件','一次最多分享 {n} 件':'一次最多分享 {n} 件','永久':'永久','7 天':'7 天','1 天':'1 天','1 小時':'1 小时','這個分享已過期':'这个分享已过期','一次最多分享 {n} 個系列':'一次最多分享 {n} 个系列','產生連結':'产生链接','分享':'分享','全部系列':'全部系列','用"收尬意"打造你的圖鑑!':'用"收尬意"打造你的图鉴!','有人跟你分享了收藏':'有人跟你分享了收藏','{n} 跟你分享了他的收藏':'{n} 跟你分享了他的收藏','略過':'跳过','新增第一件藏品':'新增第一件藏品','建立第一個系列':'建立第一个系列','首頁旋轉展示，系列頁看收集進度':'首页旋转展示，系列页看收集进度','展示與圖鑑':'展示与图鉴','支援 3D 模型（.glb、OBJ、USDZ）、高斯潑濺（.ply、.spz）和照片':'支持 3D 模型（.glb、OBJ、USDZ）、高斯泼溅（.ply、.spz）和照片','新增藏品':'新增藏品','例如「寶可夢徽章」，可設定總數與代表色':'例如「宝可梦徽章」，可设置总数与代表色','建立系列':'建立系列','開始你的收藏':'开始你的收藏','分享連結':'分享链接','找不到這個分享，可能已被移除':'找不到这个分享，可能已被移除','上傳失敗，請再試一次':'上传失败，请再试一次','需要重新授權 Google 雲端硬碟':'需要重新授权 Google 云端硬盘','已複製連結':'已复制链接','上傳中…':'上传中…','分享連結需要先登入 Google 帳號':'分享链接需要先登录 Google 账号','這個環境無法使用 AR':'当前环境无法使用 AR','自動輪播':'自动轮播','每 8 秒換一件':'每 8 秒换一件','展覽中':'展览中','擺正':'摆正','復原':'撤销','重做':'重做','重設':'重置','往前翻':'往前翻','水平轉':'水平转','往側邊翻':'往侧边翻','這個 .ply 不是 3D 高斯潑濺（3DGS）檔。':'这个 .ply 不是 3D 高斯泼溅（3DGS）文件。','這個 3DGS 檔讀不出來。':'这个 3DGS 文件读不出来。','壓縮貼圖':'压缩贴图','保留原畫質':'保留原画质','貼圖最大 2K，節省空間':'贴图最大 2K，节省空间','想要':'想要','價格':'价格','重複（可交換）':'重复（可交换）','購買地點':'购买地点','總花費':'总花费','可交換':'可交换','往前翻 90°':'往前翻 90°','水平轉 90°':'水平转 90°','往側邊翻 90°':'往侧边翻 90°','大小':'大小','資料備份':'数据备份','尚未備份':'尚未备份','上次備份：{d}':'上次备份：{d}','匯出':'导出','匯入':'导入','匯出中…':'导出中…','匯入中…':'导入中…','匯出失敗：':'导出失败：','匯入失敗：':'导入失败：','這不是收尬意的備份檔':'这不是收尬意的备份文件','已匯入 {n} 件藏品':'已导入 {n} 件藏品','這個 .usdz 讀不出來，請改匯出 .glb 或 .obj 再試。':'这个 .usdz 读不出来，请改导出 .glb 或 .obj 再试。','這張 HEIC 照片讀不出來，請先轉成 JPG 再試。':'这张 HEIC 照片读不出来，请先转成 JPG 再试。','儲存中…':'保存中…','找不到 .obj 檔，請一起選 .obj、.mtl 和貼圖圖片（或整包 .zip）。':'找不到 .obj 文件，请一起选 .obj、.mtl 和贴图图片（或整包 .zip）。','缺少貼圖檔 {f}，請和 .obj 一起選。':'缺少贴图文件 {f}，请和 .obj 一起选。','這個 .obj 裡沒有模型。':'这个 .obj 里没有模型。','這個檔案讀不出來。若是 Draco 壓縮過的模型，請匯出時關閉壓縮再試。':'这个文件读不出来。若是 Draco 压缩过的模型，请导出时关闭压缩再试。','請輸入名稱':'请输入名称','請先選擇或新增一個系列':'请先选择或新增一个系列','請選擇 .glb、.obj、.usdz 模型或照片':'请选择 .glb、.obj、.usdz 模型或照片','儲存失敗：':'保存失败：','暫存模式':'临时模式','資料只存在這個瀏覽器裡，不會上傳到任何伺服器。換手機或清除瀏覽器資料前，請記得備份（之後版本會加上雲端備份）。':'数据只存在这个浏览器里，不会上传到任何服务器。换手机或清除浏览器数据前，请记得备份（之后版本会加上云端备份）。','這個瀏覽器不能長期存資料，重新整理後藏品會消失。':'这个浏览器不能长期保存数据，刷新后藏品会消失。','3D 引擎載入失敗，請重新整理':'3D 引擎加载失败，请刷新','移除':'移除','請先移走藏品':'请先移走藏品',
 'g1':'<b>iPhone：</b>用 Polycam、KIRI Engine 或 RealityScan 的“照片／物体模式”绕着藏品拍一圈，导出 <b>.glb</b>。iPhone 内置物体捕捉导出的 .usdz 也可以直接上传。','g2':'<b>Android：</b>在 Google Play 下载 Polycam、RealityScan（Epic Games，免费）或 KIRI Engine，同样导出 <b>.glb</b>。','g3':'<b>拍摄小技巧：</b>徽章这类又薄又亮的东西，请在雾面背景、柔和光线下拍，正反面都要拍到。还没扫描的藏品，也可以先上传一张照片。'
 }};
+/* 收藏月報／年度回顧字串 */
+Object.assign(I18N.en,{'{m} 月':'{m}','{m}是你的收藏旺季！':'{m} was your peak collecting month!','{m}月報':'{m} Recap','{n} / {t} 件，只差 {m} 件':'{n} / {t} — only {m} to go','{n} 件在這裡入手':'{n} items found here','{n} 套系列全部到齊':'{n} series fully complete','{n} 的':"{n}'s",'{y} 年度回顧':'{y} Wrapped','一共跑了 {n} 個地方':'{n} places in total','一天收了 {n} 件':'{n} items in one day','一心一意，很可以！':'Devoted. I like it!','一日爆收派':'The Haul Hunter','一步一步，慢慢把圖鑑填滿。':'Step by step, filling up the book.','上一期':'Previous','下一期':'Next','下次也帶我去！':'Take me next time!','什麼都想收，興趣超級廣。':'You want it all — such wide taste.','今天由我來播報！':"I'll be your host today!",'件藏品':'items','件還在等你帶回家':'still waiting to come home','你的收藏人格':'Your collector type','入手總花費':'Total spent','再加把勁就集滿了！':'Almost there!','再看一次':'Replay','分享圖卡':'Share card','分散在 {n} 天':'Active days: {n}','唯一的一件':'The only one','專一派':'The Devotee','少而精，我喜歡。':'Few but fine. Nice.','平常很低調，出手就是一整批。':'Quiet most days, then a whole haul at once.','心裡只有「{s}」。':'Only “{s}” on your mind.','想要清單':'Wishlist','我幫你記著了。':"I'm keeping track for you.",'我是「{m}」，今天由我來播報！':"I'm {m}, and I'll be your host today!",'手速也太快了吧！':'Whoa, that was fast!','收了 {n} 件':'Collected: {n}','收得很穩喔！':'Nice and steady!','收藏人格':'Collector type','收藏回顧':'Wrapped','收藏月報':'Recap','收進':'Collected','收進 {n} 件':'{n} collected','最常入手的地方':'Favorite place to buy','最常收的系列':'Top series','最新一件':'Latest','最瘋狂的一天':'Your wildest day','月':'','每個月的收藏':'Month by month','活躍天數':'Active days','看得出來你真的很愛它！':'You clearly love this one!','穩定收集者':'The Steady Collector','第一件':'First','說到做到，一套一套收齊。':'You finish what you start, set after set.','這一套，圓滿了！':'This set is complete!','這就是你！':"That's you!",'那天一定很開心吧！':'That must have been a good day!','錢包辛苦了！':'Your wallet worked hard!','集滿':'Completed','集滿了！':'Completed!','集滿達人':'The Completionist','雜食收藏家':'The Explorer','離集滿最近':'Closest to complete',
+ '這個月你收進了':'This month you collected','今年你收進了':'This year you collected','比上個月多 {n} 件':'{n} more than last month','比上個月少 {n} 件':'{n} fewer than last month','跟上個月一樣多':'Same as last month','比去年多 {n} 件':'{n} more than last year','比去年少 {n} 件':'{n} fewer than last year','跟去年一樣多':'Same as last year','這個月新增 {n} 件':'{n} added this month','今年新增 {n} 件':'{n} added this year','這個月的收藏':'This month','今年的收藏':'This year','{y} 年報':'{y} Wrapped'});
+Object.assign(I18N['zh-CN'],{'{m} 月':'{m} 月','{m}是你的收藏旺季！':'{m}是你的收藏旺季！','{m}月報':'{m}月报','{n} / {t} 件，只差 {m} 件':'{n} / {t} 件，只差 {m} 件','{n} 件':'{n} 件','{n} 件在這裡入手':'{n} 件在这里入手','{n} 套系列全部到齊':'{n} 套系列全部到齐','{n} 的':'{n} 的','{y} 年度回顧':'{y} 年度回顾','一共跑了 {n} 個地方':'一共跑了 {n} 个地方','一天收了 {n} 件':'一天收了 {n} 件','一心一意，很可以！':'一心一意，很可以！','一日爆收派':'一日爆收派','一步一步，慢慢把圖鑑填滿。':'一步一步，慢慢把图鉴填满。','上一期':'上一期','下一期':'下一期','下次也帶我去！':'下次也带我去！','什麼都想收，興趣超級廣。':'什么都想收，兴趣超级广。','今天由我來播報！':'今天由我来播报！','件藏品':'件藏品','件還在等你帶回家':'件还在等你带回家','你的收藏人格':'你的收藏人格','入手總花費':'入手总花费','再加把勁就集滿了！':'再加把劲就集满了！','再看一次':'再看一次','分享圖卡':'分享图卡','分散在 {n} 天':'分散在 {n} 天','唯一的一件':'唯一的一件','專一派':'专一派','少而精，我喜歡。':'少而精，我喜欢。','平常很低調，出手就是一整批。':'平常很低调，出手就是一整批。','心裡只有「{s}」。':'心里只有「{s}」。','想要清單':'想要清单','我幫你記著了。':'我帮你记着了。','我是「{m}」，今天由我來播報！':'我是「{m}」，今天由我来播报！','手速也太快了吧！':'手速也太快了吧！','收了 {n} 件':'收了 {n} 件','收得很穩喔！':'收得很稳哦！','收藏人格':'收藏人格','收藏回顧':'收藏回顾','收藏月報':'收藏月报','收進':'收进','收進 {n} 件':'收进 {n} 件','最常入手的地方':'最常入手的地方','最常收的系列':'最常收的系列','最新一件':'最新一件','最瘋狂的一天':'最疯狂的一天','月':'月','每個月的收藏':'每个月的收藏','活躍天數':'活跃天数','看得出來你真的很愛它！':'看得出来你真的很爱它！','穩定收集者':'稳定收集者','第一件':'第一件','說到做到，一套一套收齊。':'说到做到，一套一套收齐。','這一套，圓滿了！':'这一套，圆满了！','這就是你！':'这就是你！','那天一定很開心吧！':'那天一定很开心吧！','錢包辛苦了！':'钱包辛苦了！','集滿':'集满','集滿了！':'集满了！','集滿達人':'集满达人','雜食收藏家':'杂食收藏家','離集滿最近':'离集满最近',
+ '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏','關閉':'关闭','{y} 年報':'{y} 年报'});
 
 const LANGS=['zh-TW','zh-CN','en'];
 function pickLang(){try{const v=localStorage.getItem('cv.lang');if(LANGS.includes(v))return v}catch(_){}for(const l of (navigator.languages||[navigator.language||''])){const x=(l||'').toLowerCase();if(/^zh-(cn|sg|hans)/.test(x)||x==='zh-hans')return 'zh-CN';if(x.startsWith('zh'))return 'zh-TW';if(x.startsWith('en'))return 'en'}return 'en'}
@@ -3398,6 +3504,138 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
 
+/* ---------- 收藏月報／年度回顧：Spotify Wrapped 式故事卡，吉祥物當播報主角 ---------- */
+const REP_SPEND=false; // 總花費頁（等使用者決定要不要出現）
+const isoOf=ms=>{const n=new Date(ms);return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
+const dOf=i=>i.date||(i.created?isoOf(i.created):'');
+const repGot=()=>realI().filter(i=>!i.want&&!i.ghost&&dOf(i));
+const repKeys=k=>[...new Set(repGot().map(i=>dOf(i).slice(0,k==='m'?7:4)))].sort().reverse();
+function repDefault(k){const now=today().slice(0,k==='m'?7:4),ks=repKeys(k);return ks.includes(now)?now:ks[0]||null}
+const repPrev=(k,key)=>{if(k==='y')return String(+key-1);let [y,m]=key.split('-').map(Number);if(!--m){m=12;y--}return `${y}-${String(m).padStart(2,'0')}`};
+const monName=key=>{const [y,m]=key.split('-');return LANG==='en'?new Date(+y,+m-1,1).toLocaleDateString('en-US',{month:'long'}):t('{m} 月',{m:+m})};
+const repTitle=(k,key)=>k==='m'?t('{m}月報',{m:monName(key)}):t('{y} 年度回顧',{y:key});
+function repData(k,key){
+  const inP=d=>!!d&&d.startsWith(key),srt=(a,b)=>dOf(a).localeCompare(dOf(b))||(a.created||0)-(b.created||0);
+  const got=repGot().filter(i=>inP(dOf(i))).sort(srt),pk=repPrev(k,key),prevN=repGot().filter(i=>dOf(i).startsWith(pk)).length;
+  const bs=new Map();for(const i of got)bs.set(i.seriesId,(bs.get(i.seriesId)||0)+1);
+  const top=[...bs].map(([id,n])=>({s:S().find(x=>x.id===id),n,its:got.filter(i=>i.seriesId===id)})).filter(x=>x.s).sort((a,b)=>b.n-a.n||b.its.at(-1).created-a.its.at(-1).created);
+  const bd=new Map();for(const i of got)bd.set(dOf(i),(bd.get(dOf(i))||0)+1);
+  const busy=[...bd].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]||null;
+  const done=realS().filter(s=>{const q=prog(s);if(!q.t||q.n<q.t)return false;return inP(inS(s.id).filter(i=>!i.want).map(dOf).sort().pop())});
+  const near=top.map(x=>({...x,q:prog(x.s)})).filter(x=>x.q.t&&x.q.n<x.q.t).sort((a,b)=>(a.q.t-a.q.n)-(b.q.t-b.q.n)||b.q.p-a.q.p)[0]||null;
+  const pm=new Map();for(const i of got){const p=(i.place||'').trim();if(p)pm.set(p,(pm.get(p)||0)+1)}
+  const place=[...pm].sort((a,b)=>b[1]-a[1])[0]||null;
+  const wantAll=realI().filter(i=>i.want).length,wantNew=realI().filter(i=>i.want&&i.created&&inP(isoOf(i.created))).length;
+  const spend=got.reduce((a,i)=>a+(+i.price||0),0),hasPrice=got.some(i=>i.price!=null);
+  const months=k==='y'?Array.from({length:12},(_,m)=>got.filter(i=>+dOf(i).slice(5,7)===m+1).length):null;
+  const d={k,key,got,n:got.length,prevN,top,busy,days:bd.size,done,near,place,plN:pm.size,wantAll,wantNew,spend,hasPrice,months};
+  const sh=top[0]?top[0].n/(d.n||1):0;
+  d.pers=done.length?{t:t('集滿達人'),d:t('說到做到，一套一套收齊。')}
+    :top.length>=4?{t:t('雜食收藏家'),d:t('什麼都想收，興趣超級廣。')}
+    :busy&&busy[1]>=3&&busy[1]/d.n>=.5?{t:t('一日爆收派'),d:t('平常很低調，出手就是一整批。')}
+    :sh>=.7&&d.n>=2?{t:t('專一派'),d:t('心裡只有「{s}」。',{s:top[0].s.name})}
+    :{t:t('穩定收集者'),d:t('一步一步，慢慢把圖鑑填滿。')};
+  return d}
+const ICO={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>'};
+const thI=it=>`<i style="${bg(thumb(it))}"></i>`;
+function repSlides(d){
+  const M=mascIt(),mn=M?.name||t('收尬意'),m=d.k==='m',L=[],nm=prof().name;
+  const ks=repKeys(d.k),ix=ks.indexOf(d.key);
+  // 1 封面
+  L.push({c:'lime',m:'big',say:M?t('我是「{m}」，今天由我來播報！',{m:mn}):t('今天由我來播報！'),
+    h:`${nm?`<p class="rp-k">${esc(t('{n} 的',{n:nm}))}</p>`:''}<h2 class="rp-big">${m?esc(monName(d.key))+'<br>'+esc(t('收藏月報')):esc(d.key)+'<br>'+esc(t('收藏回顧'))}</h2>${ks.length>1?`<div class="rp-sw"><button type="button" data-p="1" aria-label="${esc(t('上一期'))}" ${ix>=ks.length-1?'disabled':''}>${ICO.l}</button><span>${esc(m?d.key.replace('-','/'):d.key)}</span><button type="button" data-p="-1" aria-label="${esc(t('下一期'))}" ${ix<=0?'disabled':''}>${ICO.r}</button></div>`:''}`});
+  // 2 件數
+  const df=d.n-d.prevN,cmp=d.prevN?(df>0?t(m?'比上個月多 {n} 件':'比去年多 {n} 件',{n:df}):df<0?t(m?'比上個月少 {n} 件':'比去年少 {n} 件',{n:-df}):t(m?'跟上個月一樣多':'跟去年一樣多')):'';
+  L.push({c:'org',m:'r',say:d.n>=10?t('手速也太快了吧！'):d.n>=3?t('收得很穩喔！'):t('少而精，我喜歡。'),
+    h:`<p class="rp-k">${esc(t(m?'這個月你收進了':'今年你收進了'))}</p><b class="rp-num" data-n="${d.n}">0</b><p class="rp-u">${esc(t('件藏品'))}</p>${cmp?`<span class="rp-tag${df>0?' up':''}">${esc(cmp)}</span>`:''}<span class="rp-tag">${esc(t('分散在 {n} 天',{n:d.days}))}</span>`});
+  // 3 年報：每月長條
+  if(d.months){const mx=Math.max(...d.months,1),hot=d.months.indexOf(Math.max(...d.months));
+    L.push({c:'vio',m:'l',say:t('{m}是你的收藏旺季！',{m:monName(d.key+'-'+String(hot+1).padStart(2,'0'))}),
+      h:`<p class="rp-k">${esc(t('每個月的收藏'))}</p><div class="rp-mo">${d.months.map((v,k)=>`<div><b class="${k===hot?'hot':v?'has':''}" style="--h:${Math.round(v/mx*100)}%;--k:${k}"></b><small>${k+1}</small></div>`).join('')}</div>`})}
+  // 4 最常收的系列
+  if(d.top[0]){const x=d.top[0];
+    L.push({c:'pink',m:'r',say:d.top.length>1?t('看得出來你真的很愛它！'):t('一心一意，很可以！'),
+      h:`<p class="rp-k">${esc(t('最常收的系列'))}</p><h2 class="rp-t">${esc(x.s.name)}</h2><p class="rp-u">${esc(t('收了 {n} 件',{n:x.n}))}</p>${d.top.length>1?`<ol class="rp-rank">${d.top.slice(1,m?3:4).map((y,k)=>`<li><em>${k+2}</em><span>${esc(y.s.name)}</span><small>${esc(t('{n} 件',{n:y.n}))}</small></li>`).join('')}</ol>`:`<div class="rp-thumbs">${x.its.slice(-6).map(thI).join('')}</div>`}`})}
+  // 5 集滿／離集滿最近
+  if(d.done.length)L.push({c:'lime',m:'l',conf:1,say:t('這一套，圓滿了！'),
+    h:`<p class="rp-k">${esc(t('集滿了！'))}</p><h2 class="rp-t">${d.done.slice(0,3).map(s=>esc(s.name)).join('<br>')}</h2><span class="rp-tag up">${esc(t('{n} 套系列全部到齊',{n:d.done.length}))}</span>`});
+  else if(d.near)L.push({c:'paper',m:'r',say:t('再加把勁就集滿了！'),
+    h:`<p class="rp-k">${esc(t('離集滿最近'))}</p><h2 class="rp-t">${esc(d.near.s.name)}</h2><div class="rp-bar" style="--p:${Math.round(d.near.q.p*100)}%"><b></b></div><p class="rp-u">${esc(t('{n} / {t} 件，只差 {m} 件',{n:d.near.q.n,t:d.near.q.t,m:d.near.q.t-d.near.q.n}))}</p>`});
+  // 6 第一件／最新一件
+  if(d.n){const a=d.got[0],b=d.got.at(-1),pol=(it,lb)=>`<div class="rp-pol">${thI(it)}<small>${esc(lb)}</small><b>${esc(it.name)}</b><span>${esc(fmtD(dOf(it)))}</span></div>`;
+    L.push({c:'paper',m:'none',h:`<p class="rp-k">${esc(t(m?'這個月的收藏':'今年的收藏'))}</p><div class="rp-pair">${d.n>1?pol(a,t('第一件'))+pol(b,t('最新一件')):pol(a,t('唯一的一件'))}</div>`})}
+  // 7 最瘋狂的一天
+  if(d.busy&&d.busy[1]>=2)L.push({c:'org',m:'l',say:t('那天一定很開心吧！'),
+    h:`<p class="rp-k">${esc(t('最瘋狂的一天'))}</p><h2 class="rp-big">${esc(fmtD(d.busy[0]).replace(/^\d{4}\//,''))}</h2><p class="rp-u">${esc(t('一天收了 {n} 件',{n:d.busy[1]}))}</p>`});
+  // 8 入手地點
+  if(d.place)L.push({c:'pink',m:'r',say:t('下次也帶我去！'),
+    h:`<p class="rp-k">${esc(t('最常入手的地方'))}</p><h2 class="rp-t">${esc(d.place[0])}</h2><p class="rp-u">${esc(t('{n} 件在這裡入手',{n:d.place[1]}))}</p>${d.plN>1?`<span class="rp-tag">${esc(t('一共跑了 {n} 個地方',{n:d.plN}))}</span>`:''}`});
+  // 9 總花費（預設不出現）
+  if(REP_SPEND&&d.hasPrice)L.push({c:'vio',m:'l',say:t('錢包辛苦了！'),h:`<p class="rp-k">${esc(t('入手總花費'))}</p><h2 class="rp-big">${esc(fmtMoney(d.spend))}</h2>`});
+  // 10 想要清單
+  if(d.wantAll)L.push({c:'vio',m:'r',say:t('我幫你記著了。'),
+    h:`<p class="rp-k">${esc(t('想要清單'))}</p><b class="rp-num" data-n="${d.wantAll}">0</b><p class="rp-u">${esc(t('件還在等你帶回家'))}</p>${d.wantNew?`<span class="rp-tag">${esc(t(m?'這個月新增 {n} 件':'今年新增 {n} 件',{n:d.wantNew}))}</span>`:''}`});
+  // 11 收藏人格
+  L.push({c:'ink',m:'l',say:t('這就是你！'),h:`<p class="rp-k">${esc(t('你的收藏人格'))}</p><div><span class="rp-pers">${esc(d.pers.t)}</span></div><p class="rp-d">${esc(d.pers.d)}</p>`});
+  // 12 總結＋分享
+  L.push({c:'lime',m:'none',end:1,say:'',h:`<p class="rp-k">${esc(repTitle(d.k,d.key))}</p><div class="rp-sum"><div class="n"><small>${esc(t('收進'))}</small><b>${d.n}</b></div><div class="n"><small>${esc(t('集滿'))}</small><b>${d.done.length}</b></div>${d.top[0]?`<div class="w"><small>${esc(t('最常收的系列'))}</small><b>${esc(d.top[0].s.name)}</b></div>`:''}${d.place?`<div class="w"><small>${esc(t('最常入手的地方'))}</small><b>${esc(d.place[0])}</b></div>`:''}<div class="w"><small>${esc(t('收藏人格'))}</small><b>${esc(d.pers.t)}</b></div></div><div class="rp-acts"><button type="button" class="pri" data-act="share">${ICO.sh}${esc(t('分享圖卡'))}</button><button type="button" data-act="again">${ICO.re}${esc(t('再看一次'))}</button></div>`});
+  return L}
+let RP=null;
+function openRep(k){const key=repDefault(k);if(!key)return;RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
+function repBuild(){RP.d=repData(RP.k,RP.key);RP.sl=repSlides(RP.d);$('#rpBars').innerHTML=RP.sl.map(()=>'<i><b></b></i>').join('');$('#rpMi').src=$('#mascImg').getAttribute('src')||APP_ICON}
+function repGo(i){if(!RP)return;RP.i=Math.max(0,Math.min(RP.sl.length-1,i));RP.el=0;const s=RP.sl[RP.i],rp=$('#rp');
+  rp.className='rp '+s.c+' m-'+(s.m||'r');$('#rpCard').innerHTML=s.h;
+  const say=$('#rpSay');say.textContent=s.say||'';const mm=$('#rpM');mm.classList.remove('talk');void mm.offsetWidth;if(s.say)mm.classList.add('talk');
+  $('#rpConf').innerHTML=s.conf&&!reduce?Array.from({length:26},(_,k)=>`<i style="left:${(k*37)%100}%;background:${['#d8ff3d','#ff6b2c','#ff7ad9','#8f6bff','#fff'][k%5]};animation-duration:${2.4+(k%7)*.35}s;animation-delay:${-(k%9)*.4}s"></i>`).join(''):'';
+  [...$('#rpBars').children].forEach((b,k)=>b.firstChild.style.width=k<RP.i?'100%':'0');
+  $('#rpCard').querySelectorAll('.rp-num[data-n]').forEach(el=>{const n=+el.dataset.n;if(reduce||n<2){el.textContent=n;return}const t0=performance.now()+250;const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/900));el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  try{navigator.vibrate?.(8)}catch(_){}}
+function repLoop(){let last=performance.now();const f=now=>{if(!RP||!$('#dRep').open)return;const dt=now-last;last=now;const s=RP.sl[RP.i];
+  if(!RP.pause&&!s.end&&!document.hidden){RP.el+=dt;const D=RP.i===0?4200:5600,b=$('#rpBars').children[RP.i]?.firstChild;if(b)b.style.width=Math.min(100,RP.el/D*100)+'%';if(RP.el>=D)repGo(RP.i+1)}
+  if(s.end){const b=$('#rpBars').children[RP.i]?.firstChild;if(b)b.style.width='100%'}
+  requestAnimationFrame(f)};requestAnimationFrame(f)}
+{const rp=$('#rp');let hold=null,held=false;
+ rp.addEventListener('pointerdown',e=>{held=false;if(e.target.closest('button'))return;clearTimeout(hold);hold=setTimeout(()=>{held=true;RP&&(RP.pause=true)},220)});
+ const up=()=>{clearTimeout(hold);if(RP&&held)RP.pause=false};
+ rp.addEventListener('pointerup',up);rp.addEventListener('pointercancel',()=>{clearTimeout(hold);held=false;RP&&(RP.pause=false)});
+ rp.addEventListener('click',e=>{if(!RP)return;const b=e.target.closest('button');
+   if(b){if(b.dataset.p){const ks=repKeys(RP.k),k=ks.indexOf(RP.key)+(+b.dataset.p);if(ks[k]){RP.key=ks[k];repBuild();repGo(0)}return}
+     if(b.dataset.act==='again'){repGo(0);return}if(b.dataset.act==='share'){repShare();return}return}
+   if(held){held=false;return}const r=rp.getBoundingClientRect();repGo(RP.i+(e.clientX-r.left<r.width*.3?-1:1))});
+ rp.addEventListener('contextmenu',e=>e.preventDefault())}
+$('#rpX').onclick=()=>$('#dRep').close();
+$('#dRep').addEventListener('close',()=>{RP=null});
+$('#dRep').addEventListener('keydown',e=>{if(!RP)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();repGo(RP.i+1)}if(e.key==='ArrowLeft'){e.preventDefault();repGo(RP.i-1)}});
+$('#rpRow').onclick=e=>{const b=e.target.closest('[data-rk]');if(b)openRep(b.dataset.rk)};
+function paintRep(){const row=$('#rpRow');if(!row)return;const mk=repDefault('m'),yk=repDefault('y');row.hidden=!mk||VIEW;if(!mk)return;
+  const cnt=(k,key)=>repGot().filter(i=>dOf(i).startsWith(key)).length;
+  const [,mm]=mk.split('-');
+  row.innerHTML=`<button type="button" data-rk="m"><i class="rp-ic">${+mm}<small>${esc(LANG==='en'?new Date(2000,+mm-1,1).toLocaleDateString('en-US',{month:'short'}).toUpperCase():t('月'))}</small></i><span class="rp-tx"><b>${esc(repTitle('m',mk))}</b><small>${esc(t('收進 {n} 件',{n:cnt('m',mk)}))}</small></span></button><button type="button" data-rk="y"><i class="rp-ic">${esc(yk.slice(2))}</i><span class="rp-tx"><b>${esc(t('{y} 年報',{y:yk}))}</b><small>${esc(t('收進 {n} 件',{n:cnt('y',yk)}))}</small></span></button>`}
+/* 分享圖卡：1080×1920 直式，適合限時動態 */
+async function repCard(){const d=RP.d;try{await document.fonts.ready}catch(_){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",system-ui,sans-serif',G='"Space Grotesk","Noto Sans TC",sans-serif';
+  x.fillStyle='#d8ff3d';x.fillRect(0,0,W,H);x.save();x.strokeStyle='rgba(17,18,20,.07)';x.lineWidth=8;for(let k=-H;k<W+H;k+=56){x.beginPath();x.moveTo(k,0);x.lineTo(k+H*.62,H);x.stroke()}x.restore();
+  for(const [cx,cy,r,f] of [[930,300,210,'#ff7ad9'],[120,1500,170,'#ff6b2c'],[980,1640,120,'#8f6bff']]){x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=7;x.strokeStyle='#111';x.stroke()}
+  const box=(bx,by,bw,bh,fill,r=34)=>{x.fillStyle='#111';x.beginPath();x.roundRect(bx+12,by+12,bw,bh,r);x.fill();x.fillStyle=fill;x.beginPath();x.roundRect(bx,by,bw,bh,r);x.fill();x.lineWidth=7;x.strokeStyle='#111';x.stroke()};
+  const fit=(s,w)=>{let n=s;while(x.measureText(n).width>w&&n.length>1)n=n.slice(0,-1);return n===s?s:n+'…'};
+  x.font=`900 40px ${F}`;const bw=x.measureText(t('收尬意')).width+64;x.fillStyle='#111';x.beginPath();x.roundRect(80,90,bw,74,37);x.fill();x.fillStyle='#d8ff3d';x.fillText(t('收尬意'),112,142);
+  const nm=prof().name;x.fillStyle='#111';if(nm){x.font=`900 46px ${F}`;x.fillText(fit(t('{n} 的',{n:nm}),560),84,270)}
+  x.font=`900 116px ${F}`;const l1=d.k==='m'?monName(d.key):d.key,l2=d.k==='m'?t('收藏月報'):t('收藏回顧');x.fillText(fit(l1,600),76,nm?400:360);x.fillText(fit(l2,640),76,nm?530:490);
+  const mi=await loadImg($('#rpMi').src);if(mi){const s=Math.min(380/mi.width,380/mi.height),w=mi.width*s,h=mi.height*s;x.save();x.translate(830,470);x.rotate(.08);x.shadowColor='rgba(17,18,20,.25)';x.shadowOffsetY=18;x.drawImage(mi,-w/2,-h/2,w,h);x.restore()}
+  let y=640;box(80,y,920,270,'#fff');x.fillStyle='#4b4f57';x.font=`800 40px ${F}`;x.fillText(t(d.k==='m'?'這個月你收進了':'今年你收進了'),130,y+76);
+  x.fillStyle='#111';x.font=`900 170px ${G}`;const ns=String(d.n);x.fillText(ns,124,y+234);const nw=x.measureText(ns).width;x.font=`900 56px ${F}`;x.fillText(t('件藏品'),150+nw,y+228);
+  y+=310;const half=(W-160-40)/2;
+  box(80,y,half,190,'#ff7ad9');box(80+half+40,y,half,190,'#ff6b2c');x.fillStyle='#111';x.font=`800 36px ${F}`;x.fillText(t('集滿'),120,y+62);x.fillText(t('活躍天數'),120+half+40,y+62);
+  x.font=`900 96px ${G}`;x.fillText(String(d.done.length),118,y+164);x.fillText(String(d.days),118+half+40,y+164);
+  y+=230;if(d.top[0]){box(80,y,920,166,'#fff');x.fillStyle='#4b4f57';x.font=`800 34px ${F}`;x.fillText(t('最常收的系列'),130,y+58);x.fillStyle='#111';x.font=`900 60px ${F}`;x.fillText(fit(d.top[0].s.name,820),130,y+132);y+=206}
+  box(80,y,920,166,'#151619');x.fillStyle='#d8ff3d';x.font=`800 34px ${F}`;x.fillText(t('收藏人格'),130,y+58);x.font=`900 62px ${F}`;x.fillText(fit(d.pers.t,820),130,y+134);y+=210;
+  const th=d.got.slice(-5);let tx=80;for(const it of th){const im=await loadImg(thumb(it));x.save();x.translate(tx+80,y+80);x.rotate((th.indexOf(it)%2?1:-1)*.06);x.fillStyle='#111';x.beginPath();x.roundRect(-74,-74,160,160,28);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(-80,-80,160,160,28);x.fill();x.save();x.clip();if(im){const s=Math.max(160/im.width,160/im.height);x.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s)}x.restore();x.lineWidth=6;x.strokeStyle='#111';x.stroke();x.restore();tx+=186}
+  x.fillStyle='#111';x.font=`700 32px ${G}`;x.fillText('ShouGaYi · '+fmtD(today()),84,H-44);
+  return c}
+async function repShare(){if(!RP)return;$('#shImg').removeAttribute('src');$('#shMsg').hidden=false;$('#shGo').hidden=true;$('#dShare').showModal();
+  const c=await repCard();$('#shImg').src=c.toDataURL('image/png');$('#shMsg').hidden=true;shBlob=await new Promise(r=>c.toBlob(r,'image/png'));
+  try{const f=new File([shBlob],'recap.png',{type:'image/png'});$('#shGo').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(_){}}
 /* ---------- 吉祥物：使用者自選一件藏品當主角（cv.mascot＝藏品 id，'0'＝不顯示；沒選時用最近一件有照片/模型的藏品） ---------- */
 const mascPool=()=>realI().filter(i=>!i.want&&i.file&&!i.ghost);
 function mascIt(){let v=null;try{v=localStorage.getItem('cv.mascot')}catch(_){}if(v==='0')return null;const P=mascPool();return P.find(i=>i.id===v)||P.slice().sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
@@ -3405,14 +3643,14 @@ let mascU=null;const mascSrc=it=>{if(!it)return '';if(it.kind==='img'&&it.file){
 const mascCut=new Map();
 function paintMasc(){const it=mascIt();let u=it&&mascCut.get(it.id+':'+(it.upd||0))||mascSrc(it);
   if(it&&it.kind==='img'&&it.file&&!mascCut.has(it.id+':'+(it.upd||0))){const k=it.id+':'+(it.upd||0);mascCut.set(k,null);blobImg(it.file).then(im=>{const c=cropAlpha(texSrc(im,800));const d=c.toDataURL('image/png');mascCut.set(k,d);if(mascIt()?.id===it.id)paintMasc()}).catch(()=>{})}$('#mascImg').src=u||'';$('#masc').hidden=!u;$('#mascSetImg').src=u||'';$('#mascSetImg').hidden=!u;$('#mascSetSub').textContent=it?it.name:t('還沒有選');
-  $('#mcStat').textContent=realS().length?t('{s} 個系列 · {n} 件藏品',{s:realS().length,n:realI().filter(i=>!i.want).length}):''}
+  $('#mcStat').textContent=realS().length?t('{s} 個系列 · {n} 件藏品',{s:realS().length,n:realI().filter(i=>!i.want).length}):'';try{paintRep()}catch(_){}}
 const HI=['hi!','嗨～','yo!','♥'];
 $('#masc').onclick=()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');$('#mascHi').textContent=HI[(HI.indexOf($('#mascHi').textContent)+1)%HI.length];try{navigator.vibrate?.(15)}catch(_){}};
 $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascPool().map(i=>`<button type="button" class="${i.id===cur0?'on':''}" data-m="${esc(i.id)}"><i style="${bg(thumb(i))}"></i><b>${esc(i.name)}</b></button>`).join('');$('#dMasc').showModal()};
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r83';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r84';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
