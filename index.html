@@ -814,7 +814,7 @@ button.sw[aria-checked=true]{background:var(--acc)}
 html.fxh #fxBar,html.fxh .fv-top,html.fxh #arSpin,html.fxh #arX{visibility:hidden!important}
 #fxUi[hidden]{display:none}
 #arUi small{bottom:calc(env(safe-area-inset-bottom) + 76px)!important}
-#fullMsg{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);text-align:center;font-size:13px;color:#d33;pointer-events:none}
+#fullMsg{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);text-align:center;font-size:13px;color:#d33;pointer-events:none}html.noGL #fullMsg{color:#8a94a6;font-weight:600}
 
 .alb-sum{position:relative}
 .stamp{position:absolute;left:74px;bottom:6px;width:78px;height:78px;border-radius:50%;border:3.5px solid var(--acc,#e5484d);color:var(--acc,#e5484d);display:grid;place-items:center;transform:rotate(-14deg);background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 4px rgba(255,255,255,.75),inset 0 0 0 5.5px currentColor;pointer-events:none;z-index:2}
@@ -2951,7 +2951,7 @@ $('#gdDel').onclick=async()=>{const d=$('#gdDel');if(!d.dataset.armed||Date.now(
 /* ---------- 啟動 ---------- */
 // 首頁展示櫃風格（底座＋展品標籤）；改成 false 就回到原本的樣子
 const VITRINE=true;document.documentElement.classList.toggle('vit',VITRINE);
-const APP_VER='2026.12.11-r71';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r72';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
