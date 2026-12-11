@@ -1248,6 +1248,26 @@ body:has(#pSeries.on) .tabbar #bAdd{display:grid!important}body:has(#pSeries.on)
 html:not(.tab-col) #pHome.on:not(.blank){min-height:0}
 html:not(.tab-col) body:has(#pHome.on:not(.blank)) .app{padding-bottom:0!important}
 html:not(.tab-col):has(#pHome.on:not(.blank)),html:not(.tab-col) body:has(#pHome.on:not(.blank)){overflow:hidden;overscroll-behavior:none;height:100%}
+
+/* r79：分享放到對應內容旁、系列卡精簡、展出中標籤 */
+nav div>#spLink,#spLink{display:none!important}
+.ed-row{display:none;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+html:not(.tab-col) #pHome:not(.blank) .ed-row{display:flex}
+.ed-row .ed-show{margin:0;display:flex!important}
+html.viewer .ed-row{display:none!important}
+.ed-share{width:46px;height:46px;min-height:0;padding:0;border-radius:14px;display:grid;place-items:center;background:var(--card);color:#2f6bff;box-shadow:inset 0 0 0 1.5px #2f6bff}
+.ed-share svg{width:20px;height:20px}
+body:not(.has-items) .ed-share{display:none}
+.sc .lr-p{display:none}
+.grid>.sc:not(.add) .lr{grid-template-columns:1fr}
+.sc .live,.grid>.sc:not(.add) .live{right:auto;width:auto;height:auto;border-radius:8px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 5px;background:#2f6bff;color:#fff;font-size:11px;font-weight:800;line-height:1.2;box-shadow:0 2px 6px rgba(47,107,255,.3)}
+.sc .live svg{width:13px;height:13px}
+.sc .live{left:12px!important;top:12px!important}
+.grid>.sc:not(.add) .live{left:16px!important;top:16px!important}
+/* 首頁縮圖只用藍框 */
+.strip button::after,.strip button.on::after{display:none!important}
+.strip{padding-bottom:8px}
+.sc .th.txt{background-position:center 8%!important;background-size:cover!important}
 </style>
 <script>
 /* Google 背景續期：在隱藏框裡被載入時，把網址上的通行證交給主頁面就停下來（同伴獸筆記做法） */
@@ -1303,7 +1323,7 @@ html:not(.tab-col):has(#pHome.on:not(.blank)),html:not(.tab-col) body:has(#pHome
     </div>
     </div>
     <div class="strip" id="strip"></div>
-    <button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button>
+    <div class="ed-row"><button type="button" class="ed-show" id="edShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>編輯展覽</span></button><button type="button" class="ed-share" id="edShare" aria-label="分享展台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button></div>
     <svg class="wave" viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋藏品、系列、備註" aria-label="搜尋"></label>
     <div id="seriesBlock"><div class="sh"><h2>我的收藏</h2><button id="bNewSeries">＋ 新系列</button></div>
@@ -1488,6 +1508,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'展出中':'On display','分享展台':'Share display',
 '收藏':'Collection','編輯展覽':'Edit display','缺款':'Missing','可交換 {n}':'Tradable {n}','缺款 {n}':'Missing {n}',
 '入手日期':'Collected','重試':'Retry','載入失敗，請檢查網路後重試':'Couldn\'t load. Check your connection and retry','已同步到 Google 雲端硬碟':'Synced to Google Drive',
 '展台':'Display','狀態':'Status','帳號':'Account','資料':'Data','其他':'Other','已收 {n} / {t}':'Got {n} / {t}','藏品詳情':'Item details','編號':'No.','共 {t} 款':'of {t}','系列':'Series','已收':'Got','全螢幕':'Full screen',
@@ -1496,6 +1517,7 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'展出中':'展出中','分享展台':'分享展台',
 '收藏':'收藏','編輯展覽':'编辑展览','缺款':'缺款','可交換 {n}':'可交换 {n}','缺款 {n}':'缺款 {n}',
 '入手日期':'入手日期','重試':'重试','載入失敗，請檢查網路後重試':'加载失败，请检查网络后重试','已同步到 Google 雲端硬碟':'已同步到 Google 云端硬盘',
 '展台':'展台','狀態':'状态','帳號':'账号','資料':'数据','其他':'其他','已收 {n} / {t}':'已收 {n} / {t}','藏品詳情':'藏品详情','編號':'编号','共 {t} 款':'共 {t} 款','系列':'系列','已收':'已收','全螢幕':'全屏',
@@ -1863,7 +1885,7 @@ function nmWrap(x,nm,maxW){const L=[];let ln='';const push=()=>{if(ln.trim())L.p
     if(x.measureText(tk).width<=maxW){ln=tk;continue}
     for(const ch of tk){if(x.measureText(ln+ch).width>maxW&&ln){push();ln=ch}else ln+=ch}}
   push();return L}
-function nameCv(it,W=480,H=600){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sr=S().find(v=>v.id===it.seriesId),cl=sr?.color||'#2f6bff',F='"Noto Sans TC","Space Grotesk",sans-serif',big=W>=400;
+function nameCv(it,W=480,H=600,cap){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sr=S().find(v=>v.id===it.seriesId),cl=sr?.color||'#2f6bff',F='"Noto Sans TC","Space Grotesk",sans-serif',big=W>=400;
   // 純文字藏品卡（玩具選物店風格）：系列色淡色底＋淡色邊框，左上編號，中間最多兩行品名（大卡四行），完整名稱放卡片下方
   const mx=(h,k)=>{const n=parseInt((h||'#2f6bff').slice(1),16),f=v=>Math.round(v+(255-v)*k);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
   const lw=Math.max(2,W*.016),m=lw/2+1,r=W*.13;
@@ -1871,13 +1893,14 @@ function nameCv(it,W=480,H=600){const c=document.createElement('canvas');c.width
   const no=it.slot?'No.'+String(it.slot).padStart(2,'0'):'',pad=W*.09,nf=Math.round(W*(big?.06:.085));let top=m+W*.06;
   if(no){x.font=`800 ${nf}px "Space Grotesk",${F}`;x.textBaseline='middle';const tw=x.measureText(no).width,ph=nf*1.7;x.beginPath();x.roundRect(pad-nf*.55,top,tw+nf*1.1,ph,ph/2);x.fillStyle=mx(cl,.62);x.fill();x.fillStyle='#1d2a3a';x.textAlign='left';x.fillText(no,pad,top+ph/2+1);top+=ph}
   // 品名：從大字開始縮，直到行數內放得下
-  const nm=(it.name||'?').trim(),bw=W*.8,t0=top+H*.04,bh=H-m-H*.07-t0;let fs=W*.26,L=[];
-  const mxL=big?4:2,mnF=big?W*.055:W*.13;for(;;fs*=.92){if(fs<mnF)fs=mnF;x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=mxL&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break;if(fs<=mnF)break}
+  const nm=(it.name||'?').trim(),bw=W*.8,t0=top+H*.04,bh=H-m-H*.07-t0;let fs=W*(cap||.26),L=[];
+  const mxL=big?4:2,mnF=Math.min(big?W*.055:W*.13,W*(cap||1));for(;;fs*=.92){if(fs<mnF)fs=mnF;x.font=`900 ${fs}px ${F}`;L=nmWrap(x,nm,bw);if(L.length<=mxL&&L.length*fs*1.22<=bh&&L.every(l=>x.measureText(l).width<=bw))break;if(fs<=mnF)break}
   // 圖鑑小卡最多兩行，超過就省略（完整品名在卡片下方）
   if(L.length>mxL){L=L.slice(0,mxL);let z=L[mxL-1];while(z&&x.measureText(z+'…').width>bw)z=z.slice(0,-1);L[mxL-1]=z+'…'}
   x.fillStyle='#1d2a3a';x.textAlign='center';x.textBaseline='middle';const lh=fs*1.22,cy=t0+bh/2;L.forEach((l,i)=>x.fillText(l,W/2,cy+(i-(L.length-1)/2)*lh));
   return c}
-const nmCache=new Map();
+const nmCache=new Map(),nmCovC=new Map();
+function nameCover(it){const sr=S().find(v=>v.id===it.seriesId),k=it.name+'|'+(sr?.color||'')+'|'+(it.slot||'');let u=nmCovC.get(it.id);if(u?.k===k)return u.u;try{u={k,u:nameCv(it,288,360,.085).toDataURL('image/png')}}catch(_){return ''}nmCovC.set(it.id,u);return u.u}
 function nameThumb(it){const sr=S().find(v=>v.id===it.seriesId),k=it.name+'|'+it.seriesId+'|'+(sr?.color||'')+'|'+(sr?.name||'')+'|'+(it.slot||'');let u=nmCache.get(it.id);if(u?.k===k)return u.u;try{u={k,u:nameCv(it,288,360).toDataURL('image/png')}}catch(_){return ''}nmCache.set(it.id,u);return u.u}
 const bg=u=>u?`background-image:url('${esc(u)}')`:'';
 function prog(s){const n=inS(s.id).filter(i=>!i.want).length;return s.total>0?{n,t:s.total,p:Math.min(1,n/s.total)}:{n,t:0,p:0}}
@@ -1936,7 +1959,7 @@ function renderHome(){
 }
 
 /* 首頁系列分類（卡片疊）：series.group 相同的系列疊成一疊，點一下攤開 */
-const scCard=x=>{const q=prog(x),f=inS(x.id).find(i=>!i.ghost);const live=cur.sh.includes(x.id);return `<div class="sc${live?' on':''}" data-s="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)}" style="--c:${col(x.id)}">${x.ex?`<span class="ex-tag">${t('範例')}</span>`:''}${live&&series.length?`<span class="live" aria-label="${t('展覽中')}"></span>`:''}<div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/>${q.t&&q.n?`<circle class="fg" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-q.p*100}"${x.color?` style="stroke:${x.color};filter:drop-shadow(0 0 4px ${x.color}80)"`:''}/>`:''}</svg><div class="th${f?'':' none'}" style="${f?bg(thumb(f)):''}">${f?'':t('＋')}</div></div><b>${esc(x.name)}</b><span class="ct">${q.t?`<em>${q.n}</em> / ${q.t}`:t('{n} 件',{n:q.n})}</span><span class="lr"><span class="lr-n">${q.t?t('已收 {n} / {t}',{n:q.n,t:q.t}):t('{n} 件',{n:q.n})}</span>${q.t?`<span class="lr-b"><i style="width:${Math.round(q.p*100)}%;${x.color?`background:${x.color}`:''}"></i></span><span class="lr-p">${Math.round(q.p*100)}%</span>`:''}${(()=>{const L=inS(x.id).filter(i=>!i.ghost&&!i.want).sort((a,b)=>(a.slot||99)-(b.slot||99));return L.length?`<span class="lr-t">${L.slice(0,4).map(i=>`<i style="${bg(thumb(i))}"></i>`).join('')}${L.length>4?`<em>+${L.length-4}</em>`:''}</span>`:''})()}</span></div>`};
+const scCard=x=>{const q=prog(x),f=inS(x.id).find(i=>!i.ghost);const live=cur.sh.includes(x.id);return `<div class="sc${live?' on':''}" data-s="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)}" style="--c:${col(x.id)}">${x.ex?`<span class="ex-tag">${t('範例')}</span>`:''}${live&&series.length?`<span class="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 15.5h14M6.5 15.5 7.5 20h9l1-4.5"/></svg>${t('展出中')}</span>`:''}<div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/>${q.t&&q.n?`<circle class="fg" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-q.p*100}"${x.color?` style="stroke:${x.color};filter:drop-shadow(0 0 4px ${x.color}80)"`:''}/>`:''}</svg><div class="th${f?'':' none'}${f&&!f.file&&!f.thumb&&!f.demo?' txt':''}" style="${f?bg(!f.file&&!f.thumb&&!f.demo?nameCover(f):thumb(f)):''}">${f?'':t('＋')}</div></div><b>${esc(x.name)}</b><span class="ct">${q.t?`<em>${q.n}</em> / ${q.t}`:t('{n} 件',{n:q.n})}</span><span class="lr"><span class="lr-n">${q.t?t('已收 {n} / {t}',{n:q.n,t:q.t}):t('{n} 件',{n:q.n})}</span>${q.t?`<span class="lr-b"><i style="width:${Math.round(q.p*100)}%;${x.color?`background:${x.color}`:''}"></i></span><span class="lr-p">${Math.round(q.p*100)}%</span>`:''}${(()=>{const L=inS(x.id).filter(i=>!i.ghost&&!i.want).sort((a,b)=>(a.slot||99)-(b.slot||99));return L.length?`<span class="lr-t">${L.slice(0,4).map(i=>`<i style="${bg(thumb(i))}"></i>`).join('')}${L.length>4?`<em>+${L.length-4}</em>`:''}</span>`:''})()}</span></div>`};
 let openG=new Set((()=>{try{return JSON.parse(sessionStorage.getItem('cv.og')||'[]')}catch(_){return []}})());
 const saveOG=()=>{try{sessionStorage.setItem('cv.og',JSON.stringify([...openG]))}catch(_){}};
 function stackHTML(g,l){const open=openG.has(g),f=l.map(x=>inS(x.id).find(i=>!i.ghost&&!i.want)).find(Boolean),c0=col(l[0].id);
@@ -1977,7 +2000,7 @@ function renderPick(){const L=S(),gs=[...new Set(L.map(grpOf).filter(Boolean))],
     return `<div class="pk-g">`+pkRow(k,g||t('未分類'),f,n,m,all?'on':(n||l.some(x=>cur.sh.includes(x.id)))?'part':'',op,`data-pg="${esc(k)}"`,`data-gx="${esc(k)}"`)+(op?`<div class="pk-sub">${l.map(pkSer).join('')}</div>`:'')+`</div>`}).join('')}
 function tipSeen(){try{localStorage.setItem('cv.tipShow','1')}catch(_){}$('#showTip').hidden=true}
 $('#showTip').onclick=e=>{if(e.target.closest('.st-x')){e.stopPropagation();tipSeen()}else $('#lSeriesB').click()};
-$('#lSeriesB').onclick=()=>{if(!series.length)return;tipSeen();renderPick();$('#dShow').showModal()};$('#edShow').onclick=()=>$('#lSeriesB').click();
+$('#lSeriesB').onclick=()=>{if(!series.length)return;tipSeen();renderPick();$('#dShow').showModal()};$('#edShow').onclick=()=>$('#lSeriesB').click();$('#edShare').onclick=e=>{e.stopPropagation();$('#spLink').click()};
 $('#pkList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,tg=k=>pkOpen.has(k)?pkOpen.delete(k):pkOpen.add(k);
   if(d.gx){tg('g:'+d.gx);renderPick();return}
   if(d.sx){tg('s:'+d.sx);renderPick();return}
@@ -2868,7 +2891,7 @@ function cardFor(){let sid=spS&&$('#pSeries').classList.contains('on')?spS:null;
 $('#lkMenu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;e.stopPropagation();lmSet(false);if(b.dataset.m==='card'){cardFor();return}if(GAuth.linked())linkPick();else GAuth.login('share').catch(()=>{})};
 document.addEventListener('pointerdown',e=>{if(!$('#lkMenu').hidden&&!e.target.closest('#lkMenu,#spLink'))lmSet(false)},true);
 $('#spLink').onclick=e=>{if(upBusy){$('#upPill').click();return}if(typeof GAuth!=='undefined'&&GAuth.linked()){linkPick();return}e?.stopPropagation?.();if(!gaOn){cardFor();return}lmSet($('#lkMenu').hidden)};
-function linkPick(){shSel=new Map();shOpen=new Set();if(spS&&$('#pSeries').classList.contains('on')){const l=shAll(spS).slice(0,SH_MAX);shSel.set(spS,new Set(l.map(i=>i.id)))}$('#lkMsg').hidden=true;renderShare();$('#dSh').showModal();shFocus()};
+function linkPick(){shSel=new Map();shOpen=new Set();if(spS&&$('#pSeries').classList.contains('on')){const l=shAll(spS).slice(0,SH_MAX);shSel.set(spS,new Set(l.map(i=>i.id)))}else if($('#pHome').classList.contains('on')){let n=0;for(const x of S()){if(x.ex)continue;const l=shAll(x.id).filter(onShow).slice(0,SH_MAX-n);if(l.length){shSel.set(x.id,new Set(l.map(i=>i.id)));n+=l.length}}}$('#lkMsg').hidden=true;renderShare();$('#dSh').showModal();shFocus()};
 // 從系列頁開啟：把預設勾選的系列（連同它的分類標題）捲到清單最上面
 function shFocus(){const L=$('#lkList');L.scrollTop=0;const id=[...shSel.keys()][0];if(!id)return;const row=L.querySelector(`[data-s="${CSS.escape(id)}"]`)?.closest('.sh-g');if(!row)return;let el=row;const pr=row.previousElementSibling;if(pr?.classList.contains('pk-gh'))el=pr;requestAnimationFrame(()=>{const sc=[L,...(function*(){let e=L.parentElement;while(e){yield e;e=e.parentElement}})()].find(e=>e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))||L;sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-6})}
 $('#lkExp').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;shExp=b.dataset.e;renderShare()};
@@ -3142,7 +3165,7 @@ const setMode=m=>{try{localStorage.setItem('cv.mode',m)}catch(_){}};
 function paintProf(){
   const p=prof();
   $('#hAva img').src=APP_ICON;
-  $('#hTitle').textContent=p.name?t('{n}的收藏',{n:p.name}):t('我的收藏');
+  $('#hTitle').textContent='收尬意';
   if(document.activeElement!==$('#pfName'))$('#pfName').value=p.name||'';
   $('#pfReset').hidden=!p.name;
   const g=getMode()==='google'&&typeof GAuth!=='undefined'&&GAuth.linked();
@@ -3247,7 +3270,7 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   if(it.want){$('#dDet').close();markGot(it);return}
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
-const APP_VER='2026.12.11-r78';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r79';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
