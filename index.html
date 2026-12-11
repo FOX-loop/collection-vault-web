@@ -1691,7 +1691,7 @@ html.pop .sh-by{font-weight:800;color:#111}
 #wish{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer}
 #wish[hidden]{display:none}
 body:has(#wish:not([hidden])) #confetti{z-index:71}
-#wish .w-bg{position:absolute;inset:0;background:rgba(17,17,17,.22);animation:wFade .3s ease-out both}
+#wish .w-bg{position:absolute;inset:0;background:rgba(10,10,12,.58);animation:wFade .3s ease-out both}
 #wish .w-t{position:absolute;left:5%;right:5%;transform-origin:0 50%;top:calc(13% + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;gap:6px;transform:rotate(-7deg);z-index:3}
 #wish .w-t1{display:inline-block;padding:6px 18px;background:#ff7ad9;color:#fff;font-size:clamp(22px,6.4vw,32px);font-weight:900;letter-spacing:.06em;border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;-webkit-text-stroke:1.2px #111;paint-order:stroke fill;animation:wSlamL .5s cubic-bezier(.2,1.6,.4,1) .05s both}
 #wish .w-t2{display:block;max-width:100%;white-space:nowrap;color:#fff;font-size:clamp(30px,9.6vw,54px);line-height:1.12;font-weight:900;-webkit-text-stroke:7px #111;paint-order:stroke fill;text-shadow:5px 5px 0 #111;overflow-wrap:anywhere;animation:wSlamL .55s cubic-bezier(.2,1.6,.4,1) .18s both}
@@ -3092,7 +3092,7 @@ function wishClose(){const w=$('#wish');if(!w||w.hidden)return;clearTimeout(wish
 $('#wish').onclick=wishClose;
 
 // 底部「復原」提示：幾秒後自動收起
-function undoShow(msg,fn,done){let u=$('#undoBar');if(!u){u=document.createElement('div');u.id='undoBar';u.setAttribute('role','status');u.innerHTML='<span></span><button type="button"></button>';document.body.append(u)}
+function undoShow(msg,fn,done){{const w=$('#wish');if(w&&!w.hidden){const ck=()=>{if(w.hidden)undoShow(msg,fn,done);else setTimeout(ck,200)};clearTimeout(undoShow.wt);undoShow.wt=setTimeout(ck,200);return}}let u=$('#undoBar');if(!u){u=document.createElement('div');u.id='undoBar';u.setAttribute('role','status');u.innerHTML='<span></span><button type="button"></button>';document.body.append(u)}
   {const dl=[...document.querySelectorAll('dialog[open]')].pop();const host=dl||document.body;if(u.parentElement!==host)host.append(u);u.classList.toggle('in-dlg',!!dl)}
   u.querySelector('span').textContent=msg;const b=u.querySelector('button');b.textContent=t('復原');b.hidden=false;b.disabled=false;
   // 按下復原：舊提示換成「已恢復」確認（不再有復原鈕），1.6 秒後收起
@@ -4253,7 +4253,7 @@ $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{l
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
 $('#legalL').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.href=a.getAttribute('href').split('?')[0]+'?lang='+LANG},true);
-const APP_VER='2026.12.11-r112';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r113';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
