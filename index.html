@@ -1283,7 +1283,7 @@ html:not(.tab-col) #pHome.nmcard .hm-stick{--sw:min(100vw - 36px,230px,max(90px,
 /* ===== 吉祥物（兩種風格共用的結構；暖白版預設隱藏橫幅） ===== */
 .masc-card[hidden],html:not(.pop) .masc-card{display:none!important}
 html:not(.pop) #pSet .masc-row{display:none}
-#pSet .masc-row{order:9}#pSet .masc-row .acct-av img{width:40px;height:40px;object-fit:contain}
+#pSet .masc-row{order:9}#pSet .rp-test{order:0;border:2.5px dashed #ff6b2c;box-shadow:none!important}#pSet .masc-row .acct-av img{width:40px;height:40px;object-fit:contain}
 #dMasc .dm-in{padding:20px 18px calc(16px + env(safe-area-inset-bottom))}#dMasc h3{margin:0 0 14px;font-size:20px;font-weight:900}
 .dm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:56vh;overflow:auto;padding:4px}
 .dm-g button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;min-height:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -1584,6 +1584,7 @@ html.viewer .rp-row{display:none!important}
       <div class="acct-tx"><b id="gaName">Google 帳號</b><span id="gaSub">尚未連接</span></div>
       <button type="button" class="acct-b" id="gaBtn" disabled>網頁版提供</button>
     </div>
+    <div class="acct rp-test" id="rpTestRow"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></div><div class="acct-tx"><b>月報測試</b><span>用示範資料播放</span></div><div class="bak-b" id="rpTest"><button type="button" class="acct-b" data-rt="m">月報</button><button type="button" class="acct-b" data-rt="y">年報</button></div></div>
     <div class="acct masc-row"><div class="acct-av"><img id="mascSetImg" alt=""></div><div class="acct-tx"><b>吉祥物</b><span id="mascSetSub"></span></div><button type="button" class="acct-b" id="mascPick">更換</button></div>
     <div class="acct lang"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div class="acct-tx"><b>語言</b></div><div class="seg lang-seg" id="langSeg"><button type="button" data-l="zh-TW">繁中</button><button type="button" data-l="zh-CN">简中</button><button type="button" data-l="en">EN</button></div></div>
     <div class="acct sq"><div class="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M10 9l5 3-5 3z"/></svg></div><div class="acct-tx"><b>自動輪播</b><span id="apSt">關閉</span></div>
@@ -1751,9 +1752,9 @@ en:{
 }};
 /* 收藏月報／年度回顧字串 */
 Object.assign(I18N.en,{'{m} 月':'{m}','{m}是你的收藏旺季！':'{m} was your peak collecting month!','{m}月報':'{m} Recap','{n} / {t} 件，只差 {m} 件':'{n} / {t} — only {m} to go','{n} 件在這裡入手':'{n} items found here','{n} 套系列全部到齊':'{n} series fully complete','{n} 的':"{n}'s",'{y} 年度回顧':'{y} Wrapped','一共跑了 {n} 個地方':'{n} places in total','一天收了 {n} 件':'{n} items in one day','一心一意，很可以！':'Devoted. I like it!','一日爆收派':'The Haul Hunter','一步一步，慢慢把圖鑑填滿。':'Step by step, filling up the book.','上一期':'Previous','下一期':'Next','下次也帶我去！':'Take me next time!','什麼都想收，興趣超級廣。':'You want it all — such wide taste.','今天由我來播報！':"I'll be your host today!",'件藏品':'items','件還在等你帶回家':'still waiting to come home','你的收藏人格':'Your collector type','入手總花費':'Total spent','再加把勁就集滿了！':'Almost there!','再看一次':'Replay','分享圖卡':'Share card','分散在 {n} 天':'Active days: {n}','唯一的一件':'The only one','專一派':'The Devotee','少而精，我喜歡。':'Few but fine. Nice.','平常很低調，出手就是一整批。':'Quiet most days, then a whole haul at once.','心裡只有「{s}」。':'Only “{s}” on your mind.','想要清單':'Wishlist','我幫你記著了。':"I'm keeping track for you.",'我是「{m}」，今天由我來播報！':"I'm {m}, and I'll be your host today!",'手速也太快了吧！':'Whoa, that was fast!','收了 {n} 件':'Collected: {n}','收得很穩喔！':'Nice and steady!','收藏人格':'Collector type','收藏回顧':'Wrapped','收藏月報':'Recap','收進':'Collected','收進 {n} 件':'{n} collected','最常入手的地方':'Favorite place to buy','最常收的系列':'Top series','最新一件':'Latest','最瘋狂的一天':'Your wildest day','月':'','每個月的收藏':'Month by month','活躍天數':'Active days','看得出來你真的很愛它！':'You clearly love this one!','穩定收集者':'The Steady Collector','第一件':'First','說到做到，一套一套收齊。':'You finish what you start, set after set.','這一套，圓滿了！':'This set is complete!','這就是你！':"That's you!",'那天一定很開心吧！':'That must have been a good day!','錢包辛苦了！':'Your wallet worked hard!','集滿':'Completed','集滿了！':'Completed!','集滿達人':'The Completionist','雜食收藏家':'The Explorer','離集滿最近':'Closest to complete',
- '這個月你收進了':'This month you collected','今年你收進了':'This year you collected','比上個月多 {n} 件':'{n} more than last month','比上個月少 {n} 件':'{n} fewer than last month','跟上個月一樣多':'Same as last month','比去年多 {n} 件':'{n} more than last year','比去年少 {n} 件':'{n} fewer than last year','跟去年一樣多':'Same as last year','這個月新增 {n} 件':'{n} added this month','今年新增 {n} 件':'{n} added this year','這個月的收藏':'This month','今年的收藏':'This year','{y} 年報':'{y} Wrapped'});
+ '這個月你收進了':'This month you collected','今年你收進了':'This year you collected','比上個月多 {n} 件':'{n} more than last month','比上個月少 {n} 件':'{n} fewer than last month','跟上個月一樣多':'Same as last month','比去年多 {n} 件':'{n} more than last year','比去年少 {n} 件':'{n} fewer than last year','跟去年一樣多':'Same as last year','這個月新增 {n} 件':'{n} added this month','今年新增 {n} 件':'{n} added this year','這個月的收藏':'This month','今年的收藏':'This year','月報測試':'Recap test','用示範資料播放':'Play with sample data','月報':'Recap','年報':'Wrapped','寶可夢中心徽章':'Pokémon Center pins','吉伊卡哇吊飾':'Chiikawa charms','扭蛋小物':'Capsule toys','台北寶可夢中心':'Pokémon Center Taipei','網路拍賣':'Online auction','誠品':'Eslite','扭蛋':'Capsule','{y} 年報':'{y} Wrapped'});
 Object.assign(I18N['zh-CN'],{'{m} 月':'{m} 月','{m}是你的收藏旺季！':'{m}是你的收藏旺季！','{m}月報':'{m}月报','{n} / {t} 件，只差 {m} 件':'{n} / {t} 件，只差 {m} 件','{n} 件':'{n} 件','{n} 件在這裡入手':'{n} 件在这里入手','{n} 套系列全部到齊':'{n} 套系列全部到齐','{n} 的':'{n} 的','{y} 年度回顧':'{y} 年度回顾','一共跑了 {n} 個地方':'一共跑了 {n} 个地方','一天收了 {n} 件':'一天收了 {n} 件','一心一意，很可以！':'一心一意，很可以！','一日爆收派':'一日爆收派','一步一步，慢慢把圖鑑填滿。':'一步一步，慢慢把图鉴填满。','上一期':'上一期','下一期':'下一期','下次也帶我去！':'下次也带我去！','什麼都想收，興趣超級廣。':'什么都想收，兴趣超级广。','今天由我來播報！':'今天由我来播报！','件藏品':'件藏品','件還在等你帶回家':'件还在等你带回家','你的收藏人格':'你的收藏人格','入手總花費':'入手总花费','再加把勁就集滿了！':'再加把劲就集满了！','再看一次':'再看一次','分享圖卡':'分享图卡','分散在 {n} 天':'分散在 {n} 天','唯一的一件':'唯一的一件','專一派':'专一派','少而精，我喜歡。':'少而精，我喜欢。','平常很低調，出手就是一整批。':'平常很低调，出手就是一整批。','心裡只有「{s}」。':'心里只有「{s}」。','想要清單':'想要清单','我幫你記著了。':'我帮你记着了。','我是「{m}」，今天由我來播報！':'我是「{m}」，今天由我来播报！','手速也太快了吧！':'手速也太快了吧！','收了 {n} 件':'收了 {n} 件','收得很穩喔！':'收得很稳哦！','收藏人格':'收藏人格','收藏回顧':'收藏回顾','收藏月報':'收藏月报','收進':'收进','收進 {n} 件':'收进 {n} 件','最常入手的地方':'最常入手的地方','最常收的系列':'最常收的系列','最新一件':'最新一件','最瘋狂的一天':'最疯狂的一天','月':'月','每個月的收藏':'每个月的收藏','活躍天數':'活跃天数','看得出來你真的很愛它！':'看得出来你真的很爱它！','穩定收集者':'稳定收集者','第一件':'第一件','說到做到，一套一套收齊。':'说到做到，一套一套收齐。','這一套，圓滿了！':'这一套，圆满了！','這就是你！':'这就是你！','那天一定很開心吧！':'那天一定很开心吧！','錢包辛苦了！':'钱包辛苦了！','集滿':'集满','集滿了！':'集满了！','集滿達人':'集满达人','雜食收藏家':'杂食收藏家','離集滿最近':'离集满最近',
- '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏','關閉':'关闭','{y} 年報':'{y} 年报'});
+ '這個月你收進了':'这个月你收进了','今年你收進了':'今年你收进了','比上個月多 {n} 件':'比上个月多 {n} 件','比上個月少 {n} 件':'比上个月少 {n} 件','跟上個月一樣多':'跟上个月一样多','比去年多 {n} 件':'比去年多 {n} 件','比去年少 {n} 件':'比去年少 {n} 件','跟去年一樣多':'跟去年一样多','這個月新增 {n} 件':'这个月新增 {n} 件','今年新增 {n} 件':'今年新增 {n} 件','這個月的收藏':'这个月的收藏','今年的收藏':'今年的收藏','月報測試':'月报测试','用示範資料播放':'用示范数据播放','月報':'月报','年報':'年报','寶可夢中心徽章':'宝可梦中心徽章','吉伊卡哇吊飾':'吉伊卡哇挂饰','扭蛋小物':'扭蛋小物','台北寶可夢中心':'台北宝可梦中心','網路拍賣':'网络拍卖','誠品':'诚品','扭蛋':'扭蛋','關閉':'关闭','{y} 年報':'{y} 年报'});
 
 const LANGS=['zh-TW','zh-CN','en'];
 function pickLang(){try{const v=localStorage.getItem('cv.lang');if(LANGS.includes(v))return v}catch(_){}for(const l of (navigator.languages||[navigator.language||''])){const x=(l||'').toLowerCase();if(/^zh-(cn|sg|hans)/.test(x)||x==='zh-hans')return 'zh-CN';if(x.startsWith('zh'))return 'zh-TW';if(x.startsWith('en'))return 'en'}return 'en'}
@@ -3504,11 +3505,25 @@ $('#detEx').onclick=()=>{const it=detIt;if(!it)return;
   const on=!onShow(it),sn=shSnap();shItem(it,on);if(on){cur.s=it.seriesId;cur.i=it.id}save();renderSP();renderHome();try{navigator.vibrate?.(20)}catch(_){}paintDetEx();
   undoShow(t(on?'「{n}」已加入展覽':'「{n}」已移出展覽',{n:it.name}),()=>{Object.assign(cur,sn);save();renderSP();renderHome();paintDetEx()},t(on?'已取消加入展覽':'已恢復展出'))};
 
+/* 暫時的測試資料（設定頁「月報測試」）：正式開放時連同按鈕一起移除 */
+let REPSRC=null;const rI=()=>REPSRC?REPSRC.i:realI(),rS=()=>REPSRC?REPSRC.s:realS(),rIn=id=>rI().filter(i=>i.seriesId===id);
+const rProg=s=>{const n=rIn(s.id).filter(i=>!i.want).length;return s.total>0?{n,t:s.total,p:Math.min(1,n/s.total)}:{n,t:0,p:0}};
+function repDemo(){const y=+today().slice(0,4),mo=+today().slice(5,7),pad=n=>String(n).padStart(2,'0'),C=['#ffd23f','#ff7ad9','#8f6bff','#6bd36b','#ff6b2c','#9fd3ff','#c98b4a','#fff'];
+  const pic=(c,k)=>{const v=document.createElement('canvas');v.width=v.height=160;const x=v.getContext('2d');x.fillStyle=c;x.strokeStyle='#111';x.lineWidth=7;x.beginPath();if(k%2){for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,r=j%2?32:72;x.lineTo(80+r*Math.cos(a),80+r*Math.sin(a))}}else x.arc(80,80,62,0,7);x.closePath();x.fill();x.stroke();x.fillStyle='#111';x.beginPath();x.arc(64,74,6,0,7);x.arc(96,74,6,0,7);x.fill();return v.toDataURL()};
+  const s=[{id:'dm1',name:t('寶可夢中心徽章'),total:6},{id:'dm2',name:t('吉伊卡哇吊飾'),total:4},{id:'dm3',name:t('扭蛋小物'),total:0}],i=[];let n=0;
+  const add=(sid,nm,m,d,pl)=>{const k=n++;i.push({id:'dmi'+k,seriesId:sid,name:nm,date:`${y}-${pad(m)}-${pad(Math.min(d,28))}`,created:k,place:pl,thumb:pic(C[k%C.length],k)})};
+  const P=[t('台北寶可夢中心'),t('網路拍賣'),t('誠品')];
+  add('dm1','皮卡丘',mo,2,P[0]);add('dm1','伊布',mo,5,P[0]);add('dm1','耿鬼',mo,5,P[0]);add('dm1','卡比獸',mo,5,P[1]);
+  add('dm2','吉伊卡哇',mo,8,P[2]);add('dm2','小八貓',mo,8,'');add('dm2','烏薩奇',mo,10,'');add('dm2','栗子饅頭',mo,11,P[2]);
+  for(let m=1;m<mo;m++)for(let k=0;k<(m*7)%4;k++)add('dm3',t('扭蛋')+' #'+(n+1),m,3+k*6,k%2?P[1]:'');
+  if(mo>1){add('dm1','沙奈朵',mo-1,14,P[0])}
+  i.push({id:'dmw1',seriesId:'dm1',name:'噴火龍',want:true,created:Date.now()},{id:'dmw2',seriesId:'dm1',name:'傑尼龜',want:true,created:Date.now()});
+  return {s,i}}
 /* ---------- 收藏月報／年度回顧：Spotify Wrapped 式故事卡，吉祥物當播報主角 ---------- */
 const REP_SPEND=false; // 總花費頁（等使用者決定要不要出現）
 const isoOf=ms=>{const n=new Date(ms);return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
 const dOf=i=>i.date||(i.created?isoOf(i.created):'');
-const repGot=()=>realI().filter(i=>!i.want&&!i.ghost&&dOf(i));
+const repGot=()=>rI().filter(i=>!i.want&&!i.ghost&&dOf(i));
 const repKeys=k=>[...new Set(repGot().map(i=>dOf(i).slice(0,k==='m'?7:4)))].sort().reverse();
 function repDefault(k){const now=today().slice(0,k==='m'?7:4),ks=repKeys(k);return ks.includes(now)?now:ks[0]||null}
 const repPrev=(k,key)=>{if(k==='y')return String(+key-1);let [y,m]=key.split('-').map(Number);if(!--m){m=12;y--}return `${y}-${String(m).padStart(2,'0')}`};
@@ -3518,14 +3533,14 @@ function repData(k,key){
   const inP=d=>!!d&&d.startsWith(key),srt=(a,b)=>dOf(a).localeCompare(dOf(b))||(a.created||0)-(b.created||0);
   const got=repGot().filter(i=>inP(dOf(i))).sort(srt),pk=repPrev(k,key),prevN=repGot().filter(i=>dOf(i).startsWith(pk)).length;
   const bs=new Map();for(const i of got)bs.set(i.seriesId,(bs.get(i.seriesId)||0)+1);
-  const top=[...bs].map(([id,n])=>({s:S().find(x=>x.id===id),n,its:got.filter(i=>i.seriesId===id)})).filter(x=>x.s).sort((a,b)=>b.n-a.n||b.its.at(-1).created-a.its.at(-1).created);
+  const top=[...bs].map(([id,n])=>({s:rS().find(x=>x.id===id),n,its:got.filter(i=>i.seriesId===id)})).filter(x=>x.s).sort((a,b)=>b.n-a.n||b.its.at(-1).created-a.its.at(-1).created);
   const bd=new Map();for(const i of got)bd.set(dOf(i),(bd.get(dOf(i))||0)+1);
   const busy=[...bd].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]||null;
-  const done=realS().filter(s=>{const q=prog(s);if(!q.t||q.n<q.t)return false;return inP(inS(s.id).filter(i=>!i.want).map(dOf).sort().pop())});
-  const near=top.map(x=>({...x,q:prog(x.s)})).filter(x=>x.q.t&&x.q.n<x.q.t).sort((a,b)=>(a.q.t-a.q.n)-(b.q.t-b.q.n)||b.q.p-a.q.p)[0]||null;
+  const done=rS().filter(s=>{const q=rProg(s);if(!q.t||q.n<q.t)return false;return inP(rIn(s.id).filter(i=>!i.want).map(dOf).sort().pop())});
+  const near=top.map(x=>({...x,q:rProg(x.s)})).filter(x=>x.q.t&&x.q.n<x.q.t).sort((a,b)=>(a.q.t-a.q.n)-(b.q.t-b.q.n)||b.q.p-a.q.p)[0]||null;
   const pm=new Map();for(const i of got){const p=(i.place||'').trim();if(p)pm.set(p,(pm.get(p)||0)+1)}
   const place=[...pm].sort((a,b)=>b[1]-a[1])[0]||null;
-  const wantAll=realI().filter(i=>i.want).length,wantNew=realI().filter(i=>i.want&&i.created&&inP(isoOf(i.created))).length;
+  const wantAll=rI().filter(i=>i.want).length,wantNew=rI().filter(i=>i.want&&i.created&&inP(isoOf(i.created))).length;
   const spend=got.reduce((a,i)=>a+(+i.price||0),0),hasPrice=got.some(i=>i.price!=null);
   const months=k==='y'?Array.from({length:12},(_,m)=>got.filter(i=>+dOf(i).slice(5,7)===m+1).length):null;
   const d={k,key,got,n:got.length,prevN,top,busy,days:bd.size,done,near,place,plN:pm.size,wantAll,wantNew,spend,hasPrice,months};
@@ -3582,7 +3597,7 @@ function repSlides(d){
   L.push({c:'lime',m:'none',end:1,say:'',h:`<p class="rp-k">${esc(repTitle(d.k,d.key))}</p><div class="rp-sum"><div class="n"><small>${esc(t('收進'))}</small><b>${d.n}</b></div><div class="n"><small>${esc(t('集滿'))}</small><b>${d.done.length}</b></div>${d.top[0]?`<div class="w"><small>${esc(t('最常收的系列'))}</small><b>${esc(d.top[0].s.name)}</b></div>`:''}${d.place?`<div class="w"><small>${esc(t('最常入手的地方'))}</small><b>${esc(d.place[0])}</b></div>`:''}<div class="w"><small>${esc(t('收藏人格'))}</small><b>${esc(d.pers.t)}</b></div></div><div class="rp-acts"><button type="button" class="pri" data-act="share">${ICO.sh}${esc(t('分享圖卡'))}</button><button type="button" data-act="again">${ICO.re}${esc(t('再看一次'))}</button></div>`});
   return L}
 let RP=null;
-function openRep(k){const key=repDefault(k);if(!key)return;RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
+function openRep(k,demo){REPSRC=demo?repDemo():null;const key=repDefault(k);if(!key){REPSRC=null;return}RP={k,key,i:0,el:0,pause:false};repBuild();$('#dRep').showModal();repGo(0);repLoop()}
 function repBuild(){RP.d=repData(RP.k,RP.key);RP.sl=repSlides(RP.d);$('#rpBars').innerHTML=RP.sl.map(()=>'<i><b></b></i>').join('');$('#rpMi').src=$('#mascImg').getAttribute('src')||APP_ICON}
 function repGo(i){if(!RP)return;RP.i=Math.max(0,Math.min(RP.sl.length-1,i));RP.el=0;const s=RP.sl[RP.i],rp=$('#rp');
   rp.className='rp '+s.c+' m-'+(s.m||'r');$('#rpCard').innerHTML=s.h;
@@ -3605,10 +3620,11 @@ function repLoop(){let last=performance.now();const f=now=>{if(!RP||!$('#dRep').
    if(held){held=false;return}const r=rp.getBoundingClientRect();repGo(RP.i+(e.clientX-r.left<r.width*.3?-1:1))});
  rp.addEventListener('contextmenu',e=>e.preventDefault())}
 $('#rpX').onclick=()=>$('#dRep').close();
-$('#dRep').addEventListener('close',()=>{RP=null});
+$('#dRep').addEventListener('close',()=>{RP=null;REPSRC=null});
 $('#dRep').addEventListener('keydown',e=>{if(!RP)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();repGo(RP.i+1)}if(e.key==='ArrowLeft'){e.preventDefault();repGo(RP.i-1)}});
 $('#rpRow').onclick=e=>{const b=e.target.closest('[data-rk]');if(b)openRep(b.dataset.rk)};
-function paintRep(){const row=$('#rpRow');if(!row)return;const mk=repDefault('m'),yk=repDefault('y');row.hidden=!mk||VIEW;if(!mk)return;
+$('#rpTest').onclick=e=>{const b=e.target.closest('[data-rt]');if(b)openRep(b.dataset.rt,true)};
+function paintRep(){if(REPSRC)return;const row=$('#rpRow');if(!row)return;const mk=repDefault('m'),yk=repDefault('y');row.hidden=!mk||VIEW;if(!mk)return;
   const cnt=(k,key)=>repGot().filter(i=>dOf(i).startsWith(key)).length;
   const [,mm]=mk.split('-');
   row.innerHTML=`<button type="button" data-rk="m"><i class="rp-ic">${+mm}<small>${esc(LANG==='en'?new Date(2000,+mm-1,1).toLocaleDateString('en-US',{month:'short'}).toUpperCase():t('月'))}</small></i><span class="rp-tx"><b>${esc(repTitle('m',mk))}</b><small>${esc(t('收進 {n} 件',{n:cnt('m',mk)}))}</small></span></button><button type="button" data-rk="y"><i class="rp-ic">${esc(yk.slice(2))}</i><span class="rp-tx"><b>${esc(t('{y} 年報',{y:yk}))}</b><small>${esc(t('收進 {n} 件',{n:cnt('y',yk)}))}</small></span></button>`}
@@ -3650,7 +3666,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r84';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r85';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
