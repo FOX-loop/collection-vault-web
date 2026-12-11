@@ -1768,12 +1768,22 @@ html.pop.viewer #pSeries .sp-top{justify-content:flex-start}
 html.pop.viewer #pSeries .sp-head{text-align:left;align-items:flex-start}
 html.pop.viewer #pSeries .sp-head h1{font-size:32px;font-weight:900;line-height:1.15}
 html.pop.viewer .alb-sum{flex-wrap:wrap;justify-content:flex-start!important;margin:8px 0 18px!important;gap:8px 12px!important}
-html.pop.viewer .alb-sum .alb-ring{display:none}
+html.pop.viewer .alb-sum .alb-ring{display:none}html.pop.viewer .alb-sum.no-bar::after{display:none}
 html.pop.viewer .alb-sum::before{content:attr(data-q);font-weight:900;font-size:15px;color:#111;order:-1}
 html.pop.viewer .alb-sum::after{content:"";flex:1 0 100%;height:20px;box-sizing:border-box;border:3px solid #111;border-radius:99px;background:linear-gradient(90deg,#ff7ad9 calc(var(--p,0)*100%),#fff 0)}
 html.pop.viewer #pSeries .alb{gap:14px 12px}
 html.pop.viewer #pSeries .sh h2{font-size:22px}
 html.pop.viewer .sh-cta{border:3px solid #111;box-shadow:5px 6px 0 #111;background:#111;color:#d8ff3d}
+/* r104 新增表單精簡：日期、價格、地點、重複、備註收進「更多資料」 */
+.more-f{border:2px dashed var(--line);border-radius:16px;padding:0 14px}
+.more-f>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:800}
+.more-f>summary::-webkit-details-marker{display:none}
+.more-f>summary small{font-weight:600;color:var(--mute);font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-f>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;rotate:45deg;translate:0 -3px;transition:rotate .2s}
+.more-f[open]>summary::after{rotate:225deg;translate:0 2px}
+.more-f[open]>summary small{visibility:hidden}
+.more-b{display:grid;gap:14px;padding:2px 0 14px}
+html.pop .more-f{border-color:#111}
 /* r92：全螢幕／AR 底部工具列——眼睛鈕和風格列排成同一列置中、留間距，滑桿圓點收進膠囊 */
 #fxUi{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 12px;pointer-events:none}
 #fxUi[hidden]{display:none}
@@ -1957,12 +1967,14 @@ html.pop .px-row>span{color:#111;font-weight:800}
   <div class="fpick-row"><label class="fpick-l"><span>3D 模型或照片 <em class="opt">選填</em></span><span class="fpick"><input id="iFile" type="file" multiple><span class="fpick-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b id="iFileT">選擇檔案</b></span></label><label class="fcam" aria-label="拍照"><input id="iCam" type="file" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></label></div>
   <div class="pv-w"><div class="pv" id="pv"><div class="msg" id="pvMsg">選擇檔案後在這裡預覽</div></div><label class="pv-back" id="bBack" hidden><input id="iBack" type="file" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><i>背面</i><button type="button" class="x" id="bBackX" aria-label="移除背面">×</button></label><button type="button" class="pv-align" id="bAlign" aria-label="對齊正反面" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2" stroke-dasharray="3 2.5"/></svg></button><button type="button" class="pv-rel" id="bRel" aria-label="立體化" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 9 9l4 6 3-4 5 7z"/><path d="M3 21h18"/></svg></button><button type="button" class="pv-cut" id="bCut" aria-label="去背" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 15 9"/><path d="m13.5 7.5 3 3"/><path d="M18 2.5v3M16.5 4h3M20 8.5v2M19 9.5h2M10 3v2M9 4h2"/></svg></button><button type="button" class="pv-ori" id="bOri" aria-label="擺正" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></button></div>
   <div class="px-row" id="pxRow" hidden><span>顯示風格</span><div class="seg" id="iPx"><button type="button" data-p="0" class="on" aria-label="原本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 9.5c1-1.6 2.6-2.4 4.5-2.2"/></svg></button><button type="button" data-p="2" aria-label="平面像素"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="3"/><rect x="6" y="6" width="12" height="3"/><rect x="3" y="9" width="18" height="6"/><rect x="6" y="15" width="12" height="3"/><rect x="9" y="18" width="6" height="3"/></svg></button><button type="button" data-p="3" aria-label="3D 像素"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M4.5 7.2 12 11.4l7.5-4.2M12 11.4V20M8.2 5.1v8.6l7.6 4.2M15.8 5.1v8.6L8.2 17.9M4.5 11.5l7.5 4.2 7.5-4.2"/></svg></button></div><input type="range" id="iPxL" min="1" max="5" step="1" value="3" aria-label="像素大小" hidden></div>
+  <details class="more-f" id="iMore"><summary>更多資料<small>日期、價格、地點、重複、備註</small></summary><div class="more-b">
   <div class="own-f">
   <label>收藏日期<input id="iDate" type="date"></label>
   <div class="row2"><label>價格<input id="iPrice" type="number" inputmode="decimal" min="0" step="any"></label><label>重複（可交換）<input id="iDup" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0"></label></div>
   <label>購買地點<input id="iPlace" maxlength="60"></label>
   </div>
   <label>備註<textarea id="iNote" rows="2" maxlength="300"></textarea></label>
+  </div></details>
   <p class="hint" id="iMsg"></p>
   <div class="foot"><button type="button" class="btn del" id="bDel" hidden>刪除</button><span style="flex:1"></span><button type="button" class="btn" data-close>取消</button><button class="btn pri" id="bSave">儲存</button></div>
 </form></dialog>
@@ -2042,6 +2054,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);const I18N={
 en:{
+'分享了 {n} 件':'{n} items shared',
+'更多資料':'More details','日期、價格、地點、重複、備註':'Date, price, place, extras, notes',
 '有 {n} 件收藏！':'{n} items collected!','英雄海報':'Hero poster','適合發限動':'Great for Stories','收藏卡冊':'Card binder','適合給朋友慢慢逛':'Great for friends to browse','散落貼紙':'Sticker scatter','適合每件都想秀':'Show off every piece','更換主打藏品':'Change featured item',
 '共 {n} 件':'{n} items','件':'items',
 '下載圖片':'Download image','我的展覽':'My display','這張卡會放 {n} 件：{l}':'This card shows {n} items: {l}','這件藏品沒有照片或 3D 模型，顯示文字卡':'This item has no photo or 3D model, so its text card is shown',
@@ -2059,6 +2073,8 @@ en:{
 'g1':'<b>iPhone:</b> Use the photo/object mode in Polycam, KIRI Engine or RealityScan, walk around the item once, and export <b>.glb</b>. The .usdz from iPhone\'s built-in Object Capture works too.','g2':'<b>Android:</b> Get Polycam, RealityScan (Epic Games, free) or KIRI Engine from Google Play and export <b>.glb</b> the same way.','g3':'<b>Tip:</b> For thin, shiny things like pins, shoot on a matte background in soft light and capture both sides. Items you haven\'t scanned yet can start with a photo.'
 },
 'zh-CN':{
+'分享了 {n} 件':'分享了 {n} 件',
+'更多資料':'更多资料','日期、價格、地點、重複、備註':'日期、价格、地点、重复、备注',
 '有 {n} 件收藏！':'有 {n} 件收藏！','英雄海報':'英雄海报','適合發限動':'适合发快拍','收藏卡冊':'收藏卡册','適合給朋友慢慢逛':'适合给朋友慢慢逛','散落貼紙':'散落贴纸','適合每件都想秀':'适合每件都想秀','更換主打藏品':'更换主打藏品',
 '共 {n} 件':'共 {n} 件','件':'件',
 '下載圖片':'下载图片','我的展覽':'我的展览','這張卡會放 {n} 件：{l}':'这张卡会放 {n} 件：{l}','這件藏品沒有照片或 3D 模型，顯示文字卡':'这件藏品没有照片或 3D 模型，显示文字卡',
@@ -3001,7 +3017,7 @@ function renderSP(){
   $('#spName').textContent=s.name;$('#spCount').textContent=VIEW?(grpOf(s)||''):(grpOf(s)?grpOf(s)+'・':'')+(q.t?t('{n} / {t} 件',{n:q.n,t:q.t}):t('{n} 件藏品',{n:q.n}));
   $('#spEdit').hidden=!!(s.demo||s.ex);$('#spExDel').hidden=!s.ex;
   $('#spArc').style.strokeDashoffset=String(100-(q.t?q.p:1)*100);$('#spArc').style.display=q.n?'':'none';
-  {const as=document.querySelector('#pSeries .alb-sum');as.dataset.q=q.t?t('已收藏 {n} / {t} 件',{n:q.n,t:q.t}):t('共 {n} 件',{n:q.n});as.style.setProperty('--p',q.t?Math.min(1,q.n/q.t):1)}
+  {const as=document.querySelector('#pSeries .alb-sum');as.dataset.q=q.t?t('已收藏 {n} / {t} 件',{n:q.n,t:q.t}):VIEW?t('分享了 {n} 件',{n:q.n}):t('共 {n} 件',{n:q.n});as.classList.toggle('no-bar',!q.t);as.style.setProperty('--p',q.t?Math.min(1,q.n/q.t):0)}
   $('#spPct').innerHTML=VIEW?(q.t?`${q.n}<small>/${q.t}</small>`:`${q.n}<small>${t('件')}</small>`):q.t?`${Math.round(q.p*100)}<small>%</small>`:`${q.n}<small>${t('件')}</small>`;
   const rows=VIEW?[]:[[t('已收藏'),q.t?`${q.n} / ${q.t}`:t('{n} 件',{n:q.n})]];
   if(d.first)rows.push([t('開始於'),fmtD(d.first)]);
@@ -3138,7 +3154,7 @@ async function cardC(d){const {s,q}=d;const its=(d.all||d.l).filter(i=>!i.want&&
   // 標題＋進度
   x.save();x.translate(PX+44,PY+60);x.rotate(-.04);{const pt=s.id==='show'?t('分享收藏'):t('我的圖鑑');x.font=`900 30px ${F}`;tag(x,pt,(x.measureText(pt).width+33)/2,0,30,PINK,'#fff')};x.restore();
   x.fillStyle=K;let fs=96;x.font=`900 ${fs}px ${F}`;while(x.measureText(s.name).width>620&&fs>56){fs-=4;x.font=`900 ${fs}px ${F}`}x.fillText(s.name,PX+44,PY+120+fs);
-  const bx=PX+44,by=PY+150+fs,bw=PW-88,p=q.t&&s.id!=='show'?Math.min(1,q.n/q.t):1;x.fillStyle='#fff';rrect(x,bx,by,bw,40,20);x.fill();x.lineWidth=5;x.strokeStyle=K;x.stroke();x.save();rrect(x,bx,by,bw,40,20);x.clip();x.fillStyle=PINK;x.fillRect(bx,by,Math.max(60,bw*p),40);x.restore();rrect(x,bx,by,bw,40,20);x.stroke();
+  const bx=PX+44,by=PY+150+fs,bw=PW-88,hasT=!!(q.t&&s.id!=='show'),p=hasT?Math.min(1,q.n/q.t):0;if(hasT){x.fillStyle='#fff';rrect(x,bx,by,bw,40,20);x.fill();x.lineWidth=5;x.strokeStyle=K;x.stroke();x.save();rrect(x,bx,by,bw,40,20);x.clip();x.fillStyle=PINK;x.fillRect(bx,by,Math.max(60,bw*p),40);x.restore();rrect(x,bx,by,bw,40,20);x.stroke()}else{x.fillStyle=K;x.fillRect(bx,by+18,bw,5)}
   x.font=`900 34px ${F}`;x.fillStyle=K;x.textAlign='right';x.fillText(q.t&&s.id!=='show'?t('已收藏 {n} / {t} 件',{n:q.n,t:q.t}):t('共 {n} 件',{n:q.n}),PX+PW-44,PY+120+fs);x.textAlign='left';
   // 收藏卡格
   const top=by+80,cols=3,gw=(PW-88)/cols,ch=(PY+PH-40-top)/2,cw=gw-24;const shown=its.slice(0,6);
@@ -3366,7 +3382,7 @@ function openItem(it,opt){if(it?.ex)return;
   $('#dItem').showModal();document.activeElement?.blur?.();dirty.set($('#dItem'),false);if(!pv){pv=new Viewer($('#pv'),{keep:true,still:true});pv.guide()}pv.size();
   pvShow(null);$('#pvMsg').textContent='';relUI();matUI(!!it?.file);
   dRot=(it?.rot||[0,0,0]).map(wrap);dSz=it?.sz||1;pxSt=it?.px?{m:it.px.m,l:it.px.l||3}:{m:0,l:3};pxCh=false;oriUI();oriCh=false;
-  $('#iPrice').value=it?.price??'';$('#iPlace').value=it?.place||'';$('#iDup').value=it?.dup||'';setState(it?.want?'want':'own');
+  $('#iPrice').value=it?.price??'';$('#iPlace').value=it?.place||'';$('#iDup').value=it?.dup||'';setState(it?.want?'want':'own');$('#iMore').open=!!(it&&((it.price!=null&&it.price!=='')||it.place||it.dup||it.note));
   if(it)build(it,true).then(o=>{pvShow(o);oriUI();backUI(o?.userData.cut||o?.userData.relCut);cutUI();relUI()}).catch(()=>{});
 }
 $('#iBack').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#iMsg').textContent='';
@@ -4183,7 +4199,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r103';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r104';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
