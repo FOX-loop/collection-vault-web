@@ -1652,6 +1652,8 @@ html.pop .gate-note{border:2px dashed #111;border-radius:14px;background:#fff}
 html.pop #soonT{display:inline-block;background:#111;color:#d8ff3d;padding:4px 14px;border-radius:99px;font-weight:900}
 /* 分享檢視頁 */
 html.pop .sh-by{font-weight:800;color:#111}
+/* r91：展覽頁兩顆按鈕同寬同高 */
+html.pop .ed-row .ed-show,html.pop .ed-row .ed-share{flex:0 0 auto;width:min(160px,calc(50% - 6px));height:48px;padding:0 10px;justify-content:center;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;font-weight:900;border-radius:14px;box-sizing:border-box}
 /* 新增/編輯預覽：圓形改成黑框圓角方展示盒 */
 html.pop .pv,html.pop:root[data-skin] .pv{border-radius:26px;border:2.5px solid #111;box-shadow:4px 4px 0 #111;background:radial-gradient(60% 50% at 50% 46%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#e9ffb0 0%,#ffe0f4 60%,#d9ccff 100%)}
 html.pop .pv-w button,html.pop .pv-ori,html.pop .pv-cut,html.pop .pv-rel,html.pop .pv-align{background:#fff!important;color:#111!important;border:2.5px solid #111!important;box-shadow:2px 2px 0 #111!important}
@@ -3868,7 +3870,7 @@ $('#mascPick').onclick=()=>{const cur0=mascIt()?.id;$('#dmGrid').innerHTML=mascP
 $('#dmGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;try{localStorage.setItem('cv.mascot',b.dataset.m)}catch(_){}paintMasc();$('#dMasc').close()};
 $('#dmOff').onclick=()=>{try{localStorage.setItem('cv.mascot','0')}catch(_){}paintMasc();$('#dMasc').close()};
 paintMasc();
-const APP_VER='2026.12.11-r90';$('#appVer').textContent='v'+APP_VER;
+const APP_VER='2026.12.11-r91';$('#appVer').textContent='v'+APP_VER;
 (async()=>{if(document.documentElement.classList.contains('prelaunch'))return;
   try{const c=JSON.parse(localStorage.getItem('cv.cur')||'{}');cur.s=c.s||null;cur.i=c.i||null;cur.sh=Array.isArray(c.sh)?c.sh:(c.s?[c.s]:[]);cur.off=Array.isArray(c.off)?c.off:[];cur.m=c.m||0}catch(_){}
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
